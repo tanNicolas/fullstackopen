@@ -13,21 +13,19 @@ const App = () => {
     { part: part3, excercise: exercises3 },
   ]
 
-  const exercisesNumbers = [exercises1, exercises2, exercises3]
-
   return (
     <div>
       <Header course={course} />
       <Content contents={contents} />
-      <Total numbers={exercisesNumbers} />
+      <Total contents={contents} />
     </div>
   )
 }
 
 const Total = (props) => {
   let total = 0;
-  props.numbers.forEach(x => {
-    total += x
+  props.contents.forEach(x => {
+    total += x.excercise
   })
   return (
     <p>{"Number of exercises "} {total}</p>
@@ -42,18 +40,16 @@ const Header = (props) => {
 
 const Content = (props) => {
   return (
-    <>
-      <p>
-        {props.contents[0].part} {props.contents[0].excercise}
-      </p>
-      <p>
-        {props.contents[1].part} {props.contents[1].excercise}
-      </p>
-      <p>
-        {props.contents[2].part} {props.contents[2].excercise}
-      </p>
-    </>
+    <div>
+      <Part part={props.contents[0].part} excercise={props.contents[0].excercise} />
+      <Part part={props.contents[1].part} excercise={props.contents[1].excercise} />
+      <Part part={props.contents[2].part} excercise={props.contents[2].excercise} />
+    </div>
   )
+}
+
+const Part = ({ part, excercise }) => {
+  return <p>{part} {excercise}</p>
 }
 
 export default App
