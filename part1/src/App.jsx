@@ -1,34 +1,32 @@
 const App = () => {
   const course = 'Half Stack application development'
-  const part1 = {
-    name: 'Fundamentals of React',
-    exercises: 10
-  }
-  const part2 = {
-    name: 'Using props to pass data',
-    exercises: 7
-  }
-  const part3 = {
-    name: 'State of a component',
-    exercises: 14
-  }
-
-  const contents = [
-    part1, part2, part3
+  const parts = [
+    {
+      name: 'Fundamentals of React',
+      exercises: 10
+    },
+    {
+      name: 'Using props to pass data',
+      exercises: 7
+    },
+    {
+      name: 'State of a component',
+      exercises: 14
+    }
   ]
 
   return (
     <div>
       <Header course={course} />
-      <Content contents={contents} />
-      <Total contents={contents} />
+      <Content parts={parts} />
+      <Total parts={parts} />
     </div>
   )
 }
 
-const Total = ({ contents }) => {
+const Total = ({ parts }) => {
   let total = 0;
-  contents.forEach(x => {
+  parts.forEach(x => {
     total += x.exercises
   })
   return (
@@ -42,28 +40,15 @@ const Header = ({ course }) => {
   )
 }
 
-
-const Content = ({ contents }) => {
+const Content = ({ parts }) => {
   return (
     <div>
-      {contents.map((content) => (
-        <Part part={content.name} exercises={content.exercises} />
-      ))}
+      <Part part={parts[0].name} exercises={parts[0].exercises} />
+      <Part part={parts[1].name} exercises={parts[1].exercises} />
+      <Part part={parts[2].name} exercises={parts[2].exercises} />
     </div>
   )
 }
-
-
-// const Content = ({ contents }) => {
-//   return (
-//     <div>
-//       <Part part={contents[0].name} exercises={contents[0].exercises} />
-//       <Part part={contents[1].name} exercises={contents[1].exercises} />
-//       <Part part={contents[2].name} exercises={contents[2].exercises} />
-//     </div>
-//   )
-// }
-
 
 const Part = ({ part, exercises }) => {
   return <p>{part} {exercises}</p>
