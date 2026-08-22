@@ -31,14 +31,14 @@ const Statistics = ({ stats }) => {
   if (stats.total == 0)
     return <div>No feedback given</div>
   return (
-    <>
-      <Display text="good" value={stats.good} />
-      <Display text="neutral" value={stats.neutral} />
-      <Display text="bad" value={stats.bad} />
-      <Display text="all" value={stats.total} />
-      <Display text="average" value={stats.average} />
-      <Display text="positive" value={stats.positivePercent + " %"} />
-    </>
+    <div>
+      <StatisticLine text="good" value={stats.good} />
+      <StatisticLine text="neutral" value={stats.neutral} />
+      <StatisticLine text="bad" value={stats.bad} />
+      <StatisticLine text="all" value={stats.total} />
+      <StatisticLine text="average" value={stats.average} />
+      <StatisticLine text="positive" value={stats.positivePercent + " %"} />
+    </div>
   )
 }
 
@@ -48,7 +48,7 @@ const Button = (props) => {
   )
 }
 
-const Display = (props) => {
+const StatisticLine = (props) => {
   return <div>{props.text} {props.value}</div>
 }
 
