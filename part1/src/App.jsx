@@ -28,6 +28,8 @@ const App = () => {
 }
 
 const Statistics = ({ stats }) => {
+  if (stats.total == 0)
+    return <div>No feedback given</div>
   return (
     <>
       <Display text="good" value={stats.good} />
