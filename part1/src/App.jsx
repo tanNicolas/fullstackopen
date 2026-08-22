@@ -10,6 +10,11 @@ const App = () => {
   const onNeutral = () => setNeutral(neutral + 1)
   const onBad = () => setBad(bad + 1)
 
+  const total = good + neutral + bad
+  const average = (good - bad) / total
+  const positivePercent = good / total * 100
+
+
   return (
     <div>
       <h1>give feedback</h1>
@@ -17,11 +22,21 @@ const App = () => {
       <Button onClick={onNeutral} text="neutral" />
       <Button onClick={onBad} text="bad" />
       <h1>statistics</h1>
-      <Display text="good" value={good} />
-      <Display text="neutral" value={neutral} />
-      <Display text="bad" value={bad} />
-
+      <Statistics stats={{ good, neutral, bad, total, average, positivePercent }} />
     </div>
+  )
+}
+
+const Statistics = ({ stats }) => {
+  return (
+    <>
+      <Display text="good" value={stats.good} />
+      <Display text="neutral" value={stats.neutral} />
+      <Display text="bad" value={stats.bad} />
+      <Display text="all" value={stats.total} />
+      <Display text="average" value={stats.average} />
+      <Display text="positive" value={stats.positivePercent + " %"} />
+    </>
   )
 }
 
