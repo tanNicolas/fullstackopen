@@ -31,7 +31,7 @@ const Statistics = ({ stats }) => {
   if (stats.total == 0)
     return <div>No feedback given</div>
   return (
-    <div>
+    <table>
       <tbody>
         <StatisticLine text="good" value={stats.good} />
         <StatisticLine text="neutral" value={stats.neutral} />
@@ -40,7 +40,7 @@ const Statistics = ({ stats }) => {
         <StatisticLine text="average" value={stats.average} />
         <StatisticLine text="positive" value={stats.positivePercent + " %"} />
       </tbody>
-    </div>
+    </table>
   )
 }
 
