@@ -32,12 +32,14 @@ const Statistics = ({ stats }) => {
     return <div>No feedback given</div>
   return (
     <div>
-      <StatisticLine text="good" value={stats.good} />
-      <StatisticLine text="neutral" value={stats.neutral} />
-      <StatisticLine text="bad" value={stats.bad} />
-      <StatisticLine text="all" value={stats.total} />
-      <StatisticLine text="average" value={stats.average} />
-      <StatisticLine text="positive" value={stats.positivePercent + " %"} />
+      <tbody>
+        <StatisticLine text="good" value={stats.good} />
+        <StatisticLine text="neutral" value={stats.neutral} />
+        <StatisticLine text="bad" value={stats.bad} />
+        <StatisticLine text="all" value={stats.total} />
+        <StatisticLine text="average" value={stats.average} />
+        <StatisticLine text="positive" value={stats.positivePercent + " %"} />
+      </tbody>
     </div>
   )
 }
@@ -49,7 +51,11 @@ const Button = (props) => {
 }
 
 const StatisticLine = (props) => {
-  return <div>{props.text} {props.value}</div>
+  return (
+    <tr>
+      <td>{props.text}</td><td>{props.value}</td>
+    </tr>
+  )
 }
 
 export default App
