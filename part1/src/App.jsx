@@ -57,8 +57,6 @@ const App = () => {
 
   const { indexMostVoted, maxCount } = findMostVoted()
 
-  console.log(indexMostVoted)
-
   if (indexMostVoted === null)
     return (
       <>
