@@ -28,15 +28,22 @@ const App = () => {
     setVotes(allVotes.concat(selected))
   }
 
-  console.log(allVotes)
+  const countVotes = (index) => {
+    return allVotes.filter(x => x === index).length
+  }
+
+  const votesSelected = countVotes(selected)
 
   return (
     <>
+      <h1>Anecdote of the day</h1>
       <div>
         {anecdotes[selected]}
       </div>
+      <CounterDisplay count={votesSelected} />
       <Button onClick={vote} text="vote" />
       <Button onClick={getRandomAnecdote} text="next anecdote" />
+      <h1>Anecdote with most votes</h1>
     </>
   )
 }
@@ -44,6 +51,12 @@ const App = () => {
 const Button = (props) => {
   return (
     <button onClick={props.onClick}>{props.text}</button>
+  )
+}
+
+const CounterDisplay = (props) => {
+  return (
+    <div>Has {props.count} votes.</div>
   )
 }
 
