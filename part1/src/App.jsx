@@ -14,6 +14,8 @@ const App = () => {
 
   const [selected, setSelected] = useState(0)
 
+  const [allVotes, setVotes] = useState([])
+
   const getRandomAnecdote = () => {
     let randomIndex
     do {
@@ -22,21 +24,26 @@ const App = () => {
     setSelected(randomIndex)
   }
 
-  console.log(selected)
+  const vote = () => {
+    setVotes(allVotes.concat(selected))
+  }
+
+  console.log(allVotes)
 
   return (
     <>
       <div>
         {anecdotes[selected]}
       </div>
-      <Button onClick={getRandomAnecdote} />
+      <Button onClick={vote} text="vote" />
+      <Button onClick={getRandomAnecdote} text="next anecdote" />
     </>
   )
 }
 
 const Button = (props) => {
   return (
-    <button onClick={props.onClick}>next anecdote</button>
+    <button onClick={props.onClick}>{props.text}</button>
   )
 }
 
