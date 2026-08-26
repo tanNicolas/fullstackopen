@@ -24,4 +24,33 @@ const App = () => {
   return <Course course={course} />
 }
 
+const Course = ({ course }) => {
+  return (
+    <div className="course">
+      <Header name={course.name} />
+      <Content parts={course.parts} />
+    </div>
+  )
+}
+
+const Header = ({ name }) => {
+  return <h1>{name}</h1>
+}
+
+const Content = ({ parts }) => {
+  return (
+    <div className="course-content">
+      {parts.map(x => <Part key={x.id} part={x} />)}
+    </div>
+  )
+}
+
+const Part = ({ part }) => {
+  return (
+    <div>{part.name} {part.exercises}</div>
+  )
+}
+
+
+
 export default App
