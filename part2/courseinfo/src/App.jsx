@@ -17,6 +17,11 @@ const App = () => {
         name: 'State of a component',
         exercises: 14,
         id: 3
+      },
+      {
+        name: 'Redux',
+        exercises: 11,
+        id: 4
       }
     ]
   }
@@ -38,16 +43,22 @@ const Header = ({ name }) => {
 }
 
 const Content = ({ parts }) => {
+  let sum = 0
+  parts.forEach(x => {
+    sum += x.exercises
+  })
+
   return (
     <div className="course-content">
       {parts.map(x => <Part key={x.id} part={x} />)}
+      <p><strong>Total of {sum} exercises</strong></p>
     </div>
   )
 }
 
 const Part = ({ part }) => {
   return (
-    <div>{part.name} {part.exercises}</div>
+    <p>{part.name} {part.exercises}</p>
   )
 }
 
