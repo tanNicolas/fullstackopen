@@ -43,15 +43,15 @@ const Header = ({ name }) => {
 }
 
 const Content = ({ parts }) => {
-  let sum = 0
-  parts.forEach(x => {
-    sum += x.exercises
-  })
+
+  const total = parts.reduce(
+    (accumulator, currentValue) => accumulator + currentValue.exercises, 0
+  )
 
   return (
     <div className="course-content">
       {parts.map(x => <Part key={x.id} part={x} />)}
-      <p><strong>Total of {sum} exercises</strong></p>
+      <p><strong>Total of {total} exercises</strong></p>
     </div>
   )
 }
