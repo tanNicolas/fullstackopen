@@ -1,3 +1,5 @@
+import Course from './components/Course'
+
 const App = () => {
   const courses = [
     {
@@ -53,40 +55,5 @@ const App = () => {
     </>
   )
 }
-
-const Course = ({ course }) => {
-  return (
-    <div className="course">
-      <Header name={course.name} />
-      <Content parts={course.parts} />
-    </div>
-  )
-}
-
-const Header = ({ name }) => {
-  return <h2>{name}</h2>
-}
-
-const Content = ({ parts }) => {
-
-  const total = parts.reduce(
-    (accumulator, currentValue) => accumulator + currentValue.exercises, 0
-  )
-
-  return (
-    <div className="course-content">
-      {parts.map(x => <Part key={x.id} part={x} />)}
-      <p><strong>Total of {total} exercises</strong></p>
-    </div>
-  )
-}
-
-const Part = ({ part }) => {
-  return (
-    <p>{part.name} {part.exercises}</p>
-  )
-}
-
-
 
 export default App
