@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import Entry from './components/Entry'
+import Persons from './components/Persons'
+import PersonForm from './components/PersonForm'
+import Filter from './components/Filter'
 
 const App = () => {
   const [entries, setEntries] = useState([
@@ -45,27 +47,11 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
-      <div>
-        filter shown with <input value={filter} onChange={handleFilterChange} />
-      </div>
-      <h2>Add New</h2>
-      <form onSubmit={addEntry}>
-        <div>
-          name: <input value={newName} onChange={handleNameChange} />
-        </div>
-        <div>
-          number: <input value={newNumber} onChange={handleNumberChange} />
-        </div>
-        <div>
-          <button type="submit">add</button>
-        </div>
-      </form>
-      <h2>Numbers</h2>
-      <ul>
-        {filteredEntries.map(
-          entry => <Entry key={entry.name} entry={entry} />
-        )}
-      </ul>
+      <Filter {...{ filter, handleFilterChange }}/>
+      <h3>Add New</h3>
+      <PersonForm {...{ addEntry, newName, handleNameChange, newNumber, handleNumberChange }} />
+      <h3>Numbers</h3>
+      <Persons filteredEntries={filteredEntries} />
     </div>
   )
 }
