@@ -5,21 +5,25 @@ const App = () => {
   const [entries, setEntries] = useState([
     { name: 'Arto Hellas' }
   ])
-  const [newEntry, setNewEntry] = useState('')
+  const [newName, setNewName] = useState('')
 
 
 
   const addEntry = (event) => {
     event.preventDefault()
+    const isNamePresent = entries.some(entry => entry.name === newName)
+    if (isNamePresent) {
+      alert(`${newName} is already added to the phonebook`)
+      return
+    }
     const entryToBeAdded = {
-      name: newEntry
+      name: newName
     }
     setEntries(entries.concat(entryToBeAdded))
   }
 
   const handleNameChange = (event) => {
-    console.log(event.target.value)
-    setNewEntry(event.target.value)
+    setNewName(event.target.value)
   }
 
   return (
@@ -27,7 +31,7 @@ const App = () => {
       <h2>Phonebook</h2>
       <form onSubmit={addEntry}>
         <div>
-          name: <input value={newEntry} onChange={handleNameChange} />
+          name: <input value={newName} onChange={handleNameChange} />
         </div>
         <div>
           <button type="submit">add</button>
