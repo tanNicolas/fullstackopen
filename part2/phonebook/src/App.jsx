@@ -41,13 +41,13 @@ const App = () => {
   }
 
   const filteredEntries = Boolean(filter)
-    ? entries.filter(entry => String(entry.name).toLowerCase().includes(filter))
+    ? entries.filter(entry => String(entry.name).toLowerCase().includes(filter.toLowerCase()))
     : entries
 
   return (
     <div>
       <h2>Phonebook</h2>
-      <Filter {...{ filter, handleFilterChange }}/>
+      <Filter {...{ filter, handleFilterChange }} />
       <h3>Add New</h3>
       <PersonForm {...{ addEntry, newName, handleNameChange, newNumber, handleNumberChange }} />
       <h3>Numbers</h3>
