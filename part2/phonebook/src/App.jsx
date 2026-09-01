@@ -21,7 +21,12 @@ const App = () => {
       name: newName,
       number: newNumber
     }
-    setEntries(entries.concat(entryToBeAdded))
+
+    axios.
+      post('http://localhost:3001/persons', entryToBeAdded)
+      .then(response => {
+        setEntries(entries.concat(response.data))
+      })
   }
 
   const handleNameChange = (event) => {
