@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import Persons from './components/Persons'
 import PersonForm from './components/PersonForm'
 import Filter from './components/Filter'
-import axios from 'axios'
+import entryService from './services/entries'
 
 const App = () => {
   const [entries, setEntries] = useState([])
@@ -22,8 +22,8 @@ const App = () => {
       number: newNumber
     }
 
-    axios.
-      post('http://localhost:3001/persons', entryToBeAdded)
+    entryService.
+      create(entryToBeAdded)
       .then(response => {
         setEntries(entries.concat(response.data))
       })
@@ -42,8 +42,8 @@ const App = () => {
   }
 
   const hookEntries = () => {
-    axios
-      .get('http://localhost:3001/persons')
+    entryService
+      .getAll()
       .then(response => {
         setEntries(response.data)
       })
