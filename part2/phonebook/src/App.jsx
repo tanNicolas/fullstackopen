@@ -24,8 +24,8 @@ const App = () => {
 
     entryService.
       create(entryToBeAdded)
-      .then(response => {
-        setEntries(entries.concat(response.data))
+      .then(newEntry => {
+        setEntries(entries.concat(newEntry))
       })
   }
 
@@ -44,8 +44,8 @@ const App = () => {
   const hookEntries = () => {
     entryService
       .getAll()
-      .then(response => {
-        setEntries(response.data)
+      .then(allEntries => {
+        setEntries(allEntries)
       })
   }
 
