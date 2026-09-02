@@ -17,7 +17,7 @@ const deleteEntry = id => {
 }
 
 export default {
-  getAll: getAll,
-  create: create,
-  deleteEntry: deleteEntry
+  getAll,
+  create,
+  deleteEntry
 }
