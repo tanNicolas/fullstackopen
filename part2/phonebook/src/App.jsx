@@ -6,6 +6,7 @@ import Persons from './components/Persons'
 import toTitleCase from './helpers/helpers'
 import './index.css'
 import entryService from './services/entries'
+import ErrorMessage from './components/ErrorMessage'
 
 const App = () => {
   const [entries, setEntries] = useState([])
@@ -13,6 +14,7 @@ const App = () => {
   const [newNumber, setNewNumber] = useState('')
   const [filter, setFilter] = useState('')
   const [notificationMessage, setNotificationMessage] = useState(null)
+  const [errorMessage, setErrorMessage] = useState(null)
 
   const addEntry = (event) => {
     event.preventDefault()
@@ -23,8 +25,6 @@ const App = () => {
         return
       }
       updateNumber(entryExisting.id, toTitleCase(newName), newNumber.trim())
-      setNotificationMessage(`${entryExisting.name}'s number was successfully updated`)
-      setTimeout(() => { setNotificationMessage(null) }, 3000)
       return
     }
     const entryToBeAdded = {
@@ -87,6 +87,13 @@ const App = () => {
         .updateNumber(id, name, number)
         .then((updatedEntry) => {
           setEntries(entries.map(entry => entry.id === id ? updatedEntry : entry))
+          setNotificationMessage(`${entryExisting.name}'s number was successfully updated`)
+          setTimeout(() => { setNotificationMessage(null) }, 3000)
+        })
+        .catch(() => {
+          setEntries(entries.filter(entry => entry.id !== id))
+          setErrorMessage(`Entry for ${name} has already been removed from server`)
+          setTimeout(() => { setErrorMessage(null) }, 3000)
         })
   }
 
@@ -94,6 +101,7 @@ const App = () => {
     <div>
       <h2>Phonebook</h2>
       <Notification message={notificationMessage} />
+      <ErrorMessage message={errorMessage} />
       <Filter {...{ filter, handleFilterChange }} />
       <h3>Add New</h3>
       <PersonForm {...{ addEntry, newName, handleNameChange, newNumber, handleNumberChange }} />
