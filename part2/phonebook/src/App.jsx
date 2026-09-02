@@ -1,9 +1,9 @@
-import { useState, useEffect } from 'react'
-import Persons from './components/Persons'
-import PersonForm from './components/PersonForm'
+import { useEffect, useState } from 'react'
 import Filter from './components/Filter'
-import entryService from './services/entries'
+import PersonForm from './components/PersonForm'
+import Persons from './components/Persons'
 import toTitleCase from './helpers/helpers'
+import entryService from './services/entries'
 
 const App = () => {
   const [entries, setEntries] = useState([])
@@ -74,8 +74,7 @@ const App = () => {
 
   const updateNumber = (id, name, number) => {
     console.log(`Trying to update number ${id}, ${name}, ${number}`)
-    const confirmUpdate = window.confirm(`${name} is already added to the phonebook,
-      replace the older number with a new one?`)
+    const confirmUpdate = window.confirm(`${name} is already added to the phonebook, replace the older number with a new one?`)
     if (confirmUpdate)
       entryService
         .updateNumber(id, name, number)

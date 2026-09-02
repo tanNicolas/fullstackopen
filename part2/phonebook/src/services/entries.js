@@ -18,7 +18,7 @@ const deleteEntry = id => {
 
 const updateNumber = (id, name, number) => {
   const data = {
-    id, name, number
+    name, number
   }
   const request = axios.put(`${baseUrl}/${id}`, data)
   return request.then(response => response.data)
