@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import Filter from './components/Filter'
+import Notification from './components/Notification'
 import PersonForm from './components/PersonForm'
 import Persons from './components/Persons'
 import toTitleCase from './helpers/helpers'
+import './index.css'
 import entryService from './services/entries'
 
 const App = () => {
@@ -10,6 +12,7 @@ const App = () => {
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
   const [filter, setFilter] = useState('')
+  const [notificationMessage, setNotificationMessage] = useState(null)
 
   const addEntry = (event) => {
     event.preventDefault()
@@ -20,6 +23,8 @@ const App = () => {
         return
       }
       updateNumber(entryExisting.id, toTitleCase(newName), newNumber.trim())
+      setNotificationMessage(`${entryExisting.name}'s number was successfully updated`)
+      setTimeout(() => { setNotificationMessage(null) }, 3000)
       return
     }
     const entryToBeAdded = {
@@ -31,6 +36,8 @@ const App = () => {
       create(entryToBeAdded)
       .then(newEntry => {
         setEntries(entries.concat(newEntry))
+        setNotificationMessage(`${entryToBeAdded.name} number was successfully added`)
+        setTimeout(() => { setNotificationMessage(null) }, 3000)
       })
   }
 
@@ -86,6 +93,7 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
+      <Notification message={notificationMessage} />
       <Filter {...{ filter, handleFilterChange }} />
       <h3>Add New</h3>
       <PersonForm {...{ addEntry, newName, handleNameChange, newNumber, handleNumberChange }} />
