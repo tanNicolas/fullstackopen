@@ -3,6 +3,7 @@ import Persons from './components/Persons'
 import PersonForm from './components/PersonForm'
 import Filter from './components/Filter'
 import entryService from './services/entries'
+import toTitleCase from './helpers/helpers'
 
 const App = () => {
   const [entries, setEntries] = useState([])
@@ -12,13 +13,13 @@ const App = () => {
 
   const addEntry = (event) => {
     event.preventDefault()
-    const isNamePresent = entries.some(entry => entry.name === newName)
+    const isNamePresent = entries.some(entry => toTitleCase(entry.name) === toTitleCase(newName))
     if (isNamePresent) {
-      alert(`${newName} is already added to the phonebook`)
+      alert(`${toTitleCase(newName)} is already added to the phonebook`)
       return
     }
     const entryToBeAdded = {
-      name: newName,
+      name: toTitleCase(newName),
       number: newNumber
     }
 
