@@ -55,6 +55,18 @@ const App = () => {
     ? entries.filter(entry => String(entry.name).toLowerCase().includes(filter.toLowerCase()))
     : entries
 
+  const deleteEntry = (id, name) => {
+    console.log(`Trying to delete entry id ${id} whose name is ${name}`)
+    const confirmDeletion = window.confirm(`Do you really want to delete ${name}`)
+    if (confirmDeletion) {
+      entryService
+        .deleteEntry(id)
+        .then(() => {
+          setEntries(entries.filter(entry => entry.id !== id))
+        })
+    }
+  }
+
   return (
     <div>
       <h2>Phonebook</h2>
@@ -62,7 +74,7 @@ const App = () => {
       <h3>Add New</h3>
       <PersonForm {...{ addEntry, newName, handleNameChange, newNumber, handleNumberChange }} />
       <h3>Numbers</h3>
-      <Persons filteredEntries={filteredEntries} />
+      <Persons {...{ filteredEntries, deleteEntry }} />
     </div>
   )
 }
