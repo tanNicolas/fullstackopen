@@ -13,9 +13,13 @@ const App = () => {
 
   const addEntry = (event) => {
     event.preventDefault()
-    const isNamePresent = entries.some(entry => toTitleCase(entry.name) === toTitleCase(newName))
-    if (isNamePresent) {
-      alert(`${toTitleCase(newName)} is already added to the phonebook`)
+    const entryExisting = entries.find(entry => toTitleCase(entry.name) === toTitleCase(newName))
+    if (entryExisting) {
+      if (entryExisting.number.trim() === newNumber.trim()) {
+        alert(`${toTitleCase(newName)} is already added to the phonebook`)
+        return
+      }
+      updateNumber(entryExisting.id, toTitleCase(newName), newNumber.trim())
       return
     }
     const entryToBeAdded = {
@@ -66,6 +70,18 @@ const App = () => {
           setEntries(entries.filter(entry => entry.id !== id))
         })
     }
+  }
+
+  const updateNumber = (id, name, number) => {
+    console.log(`Trying to update number ${id}, ${name}, ${number}`)
+    const confirmUpdate = window.confirm(`${name} is already added to the phonebook,
+      replace the older number with a new one?`)
+    if (confirmUpdate)
+      entryService
+        .updateNumber(id, name, number)
+        .then((updatedEntry) => {
+          setEntries(entries.map(entry => entry.id === id ? updatedEntry : entry))
+        })
   }
 
   return (

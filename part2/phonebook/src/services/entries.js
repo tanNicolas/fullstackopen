@@ -16,8 +16,17 @@ const deleteEntry = id => {
   return request.then(response => response.data)
 }
 
+const updateNumber = (id, name, number) => {
+  const data = {
+    id, name, number
+  }
+  const request = axios.put(`${baseUrl}/${id}`, data)
+  return request.then(response => response.data)
+}
+
 export default {
   getAll,
   create,
-  deleteEntry
+  deleteEntry,
+  updateNumber
 }
