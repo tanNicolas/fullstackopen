@@ -10,8 +10,6 @@ const App = () => {
 
   const handleCountryChange = (event) => {
     setCountry(event.target.value)
-    // filterSearch(country)
-    // console.log(filteredResults.length)
   }
 
   const hookCountriesData = () => {
