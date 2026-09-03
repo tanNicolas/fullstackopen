@@ -1,6 +1,8 @@
 const CountryInput = ({ country, handleCountryChange }) => {
   return (
-    <input value={country} onChange={handleCountryChange} />
+    <div>
+      Find Countries <input value={country} onChange={handleCountryChange} />
+    </div>
   )
 }
 
