@@ -1,6 +1,6 @@
 import CountryInfo from "./CountryInfo"
 
-const CountryResult = ({ filteredResults }) => {
+const CountryResult = ({ filteredResults, setPreview }) => {
   if (!filteredResults) {
     return null
   }
@@ -13,7 +13,8 @@ const CountryResult = ({ filteredResults }) => {
   else if (possibleCountries > 1)
     return (
       <div>{filteredResults.map(
-        country => <div key={country.name.official}>{country.name.common}</div>
+        country => <div key={country.name.official}>
+          {country.name.common} <button onClick={() => setPreview(country.name.common)}>Show</button></div>
       )}</div>
     )
   else if (possibleCountries === 1) {

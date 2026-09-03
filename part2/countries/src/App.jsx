@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { useEffect, useState } from 'react'
+import CountryInfo from './components/CountryInfo'
 import CountryInput from './components/CountryInput'
 import CountryResult from './components/CountryResult'
 
@@ -7,6 +8,7 @@ const App = () => {
 
   const [country, setCountry] = useState('')
   const [countriesData, setCountriesData] = useState(null)
+  const [countryPreview, setCountryPreview] = useState(null)
 
   const handleCountryChange = (event) => {
     setCountry(event.target.value)
@@ -27,10 +29,16 @@ const App = () => {
     )
     : null
 
+  const setPreview = (countryName) => {
+    const previewCountry = countriesData.find(x => x.name.common === countryName)
+    setCountryPreview(previewCountry)
+  }
+
   return (
     <>
       <CountryInput country={country} handleCountryChange={handleCountryChange} />
-      <CountryResult filteredResults={filteredResults} />
+      <CountryResult filteredResults={filteredResults} setPreview={setPreview} />
+      <CountryInfo countryData={countryPreview} />
     </>
   )
 }

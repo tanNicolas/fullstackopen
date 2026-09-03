@@ -1,4 +1,8 @@
 const CountryInfo = ({ countryData }) => {
+
+  if (countryData === null)
+    return null
+
   return (
     <div>
       <h2>{countryData.name.common}</h2>
