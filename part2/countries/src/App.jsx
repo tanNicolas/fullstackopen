@@ -23,7 +23,7 @@ const App = () => {
 
   useEffect(hookCountriesData, [])
 
-  const filteredResults = Boolean(country)
+  const filteredResults = country && countriesData
     ? countriesData.filter(
       x => String(x.name.common).toLocaleLowerCase().includes(country.toLocaleLowerCase())
     )
