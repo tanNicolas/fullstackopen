@@ -1,3 +1,5 @@
+import CountryInfo from "./CountryInfo"
+
 const CountryResult = ({ filteredResults }) => {
   if (!filteredResults) {
     return null
@@ -15,7 +17,8 @@ const CountryResult = ({ filteredResults }) => {
       )}</div>
     )
   else if (possibleCountries === 1) {
-    return <div><h2>{filteredResults[0].name.common}</h2></div>
+    const countryData = filteredResults[0]
+    return <CountryInfo countryData={countryData} />
   }
   return <div>No results</div>
 }

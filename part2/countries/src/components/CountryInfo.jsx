@@ -1,0 +1,18 @@
+const CountryInfo = ({ countryData }) => {
+  return (
+    <div>
+      <h2>{countryData.name.common}</h2>
+      <div>Capital {countryData.capital}</div>
+      <div>Area {countryData.area}</div>
+      <h3>Languages</h3>
+      <ul>
+        {Object.entries(countryData.languages).map(
+          ([key, value]) => <li key={key}>{value}</li>
+        )}
+      </ul>
+      <div><img src={countryData.flags.png}></img></div>
+    </div>
+  )
+}
+
+export default CountryInfo
