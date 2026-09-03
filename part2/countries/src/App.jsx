@@ -11,6 +11,7 @@ const App = () => {
   const [countryPreview, setCountryPreview] = useState(null)
 
   const handleCountryChange = (event) => {
+    setCountryPreview(null)
     setCountry(event.target.value)
   }
 
