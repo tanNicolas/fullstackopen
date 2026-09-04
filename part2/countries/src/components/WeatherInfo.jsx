@@ -11,7 +11,8 @@ const WeatherInfo = ({ countryData }) => {
   const [weather, setWeather] = useState(null)
   const capitalLat = countryData.capitalInfo.latlng[0]
   const capitalLng = countryData.capitalInfo.latlng[1]
-  const weatherEndpoint = `https://api.openweathermap.org/data/2.5/weather?lat=${capitalLat}&lon=${capitalLng}&appid=${weatherKey}`
+  const baseUrl = "https://api.openweathermap.org/data/2.5/weather"
+  const weatherEndpoint = `${baseUrl}?lat=${capitalLat}&lon=${capitalLng}&appid=${weatherKey}&units=metric`
 
   const weatherHook = () => {
     const request = axios.get(weatherEndpoint)
@@ -25,7 +26,7 @@ const WeatherInfo = ({ countryData }) => {
   return (
     <div>
       <h3>Weather in {countryData.capital}</h3>
-      <div>Temperature {weather.main.temp}</div>
+      <div>Temperature {weather.main.temp} Celcius</div>
     </div>
   )
 
