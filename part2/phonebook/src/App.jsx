@@ -68,7 +68,6 @@ const App = () => {
     : entries
 
   const deleteEntry = (id, name) => {
-    console.log(`Trying to delete entry id ${id} whose name is ${name}`)
     const confirmDeletion = window.confirm(`Do you really want to delete ${name}`)
     if (confirmDeletion) {
       entryService
@@ -80,7 +79,6 @@ const App = () => {
   }
 
   const updateNumber = (id, name, number) => {
-    console.log(`Trying to update number ${id}, ${name}, ${number}`)
     const confirmUpdate = window.confirm(`${name} is already added to the phonebook, replace the older number with a new one?`)
     if (confirmUpdate)
       entryService
