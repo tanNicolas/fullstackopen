@@ -23,6 +23,9 @@ const WeatherInfo = ({ countryData }) => {
 
   useEffect(weatherHook, [])
 
+  if (weather === null)
+    return null
+
   return (
     <div>
       <h3>Weather in {countryData.capital}</h3>
