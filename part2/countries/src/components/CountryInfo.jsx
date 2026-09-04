@@ -1,3 +1,5 @@
+import WeatherInfo from "./WeatherInfo"
+
 const CountryInfo = ({ countryData }) => {
 
   if (countryData === null)
@@ -15,6 +17,7 @@ const CountryInfo = ({ countryData }) => {
         )}
       </ul>
       <div><img src={countryData.flags.png}></img></div>
+      <WeatherInfo countryData={countryData} />
     </div>
   )
 }
