@@ -26,10 +26,15 @@ const WeatherInfo = ({ countryData }) => {
   if (weather === null)
     return null
 
+  const icon = weather.weather[0].icon
+  const iconLink = `https://openweathermap.org/payload/api/media/file/${icon}.png`
+
   return (
     <div>
       <h3>Weather in {countryData.capital}</h3>
       <div>Temperature {weather.main.temp} Celcius</div>
+      <img src={iconLink}/>
+      <div>Wind {weather.wind.speed} m/s</div>
     </div>
   )
 
