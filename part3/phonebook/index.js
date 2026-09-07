@@ -24,12 +24,20 @@ let persons = [
   }
 ]
 
-app.get("/", (request, response) => {
-  response.send("Hello World from Part 3 Phonebook!")
+app.get("/", (req, res) => {
+  res.send("Hello World from Part 3 Phonebook!")
 })
 
-app.get("/api/persons", (request, response) => {
-  response.json(persons)
+app.get("/api/persons", (req, res) => {
+  res.json(persons)
+})
+
+app.get("/info", (req, res) => {
+  const requestTime = new Date().toString()
+  res.send(
+    `<div>Phonebook has info for ${persons.length} people</div>
+    <div>${requestTime}</div>`
+  )
 })
 
 const PORT = 3001
