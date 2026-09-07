@@ -24,3 +24,15 @@ let persons = [
   }
 ]
 
+app.get("/", (request, response) => {
+  response.send("Hello World from Part 3 Phonebook!")
+})
+
+app.get("/api/persons", (request, response) => {
+  response.json(persons)
+})
+
+const PORT = 3001
+app.listen(PORT, () => {
+  console.log(`Server listening on ${PORT}`)
+})
