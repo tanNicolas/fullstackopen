@@ -1,13 +1,19 @@
 const express = require('express')
-const app = express()
 const morgan = require('morgan')
+const app = express()
 
 const PORT = 3001
 const UPPER_ID_LIMIT = 1000
 
+const customMiddleware = (req, res) => {
+  if (req.method === "POST")
+    return `${JSON.stringify(req.body)}`
+}
+
+morgan.token('fso', customMiddleware)
 
 app.use(express.json())
-app.use(morgan('tiny'))
+app.use(morgan(':method :url :status :res[content-length] - :response-time ms :fso'))
 
 let persons = [
   {
