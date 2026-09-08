@@ -1,6 +1,10 @@
 const express = require('express')
 const app = express()
 
+const PORT = 3001
+const UPPER_ID_LIMIT = 1000
+
+
 app.use(express.json())
 
 let persons = [
@@ -34,8 +38,6 @@ app.get("/api/persons", (req, res) => {
   res.json(persons)
 })
 
-const UPPER_ID_LIMIT = 1000
-
 const getRandomInt = (min, max) => {
   return Math.floor(Math.random() * (max - min + 1)) + min
 }
@@ -61,10 +63,10 @@ app.post("/api/persons", (req, res) => {
     )
   }
 
-  const namesPresent = persons.map(p => p.name)
-  if (namesPresent.includes(body.name)) {
+  const namesSaved = persons.map(p => p.name)
+  if (namesSaved.includes(body.name)) {
     return res.status(400).json(
-      { error: "Name already saved" }
+      { error: `${body.name} already saved` }
     )
   }
 
@@ -102,7 +104,6 @@ app.get("/api/persons/:id", (req, res) => {
 app.delete("/api/persons/:id", (req, res) => {
   const id = req.params.id
   persons = persons.filter(p => p.id !== id)
-
   res.status(204).end()
 })
 
@@ -114,7 +115,6 @@ app.get("/info", (req, res) => {
   )
 })
 
-const PORT = 3001
 app.listen(PORT, () => {
   console.log(`Server listening on ${PORT}`)
 })
