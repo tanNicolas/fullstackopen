@@ -1,6 +1,8 @@
 const express = require('express')
 const app = express()
 
+app.use(express.json())
+
 let persons = [
   {
     "id": "1",
@@ -30,6 +32,54 @@ app.get("/", (req, res) => {
 
 app.get("/api/persons", (req, res) => {
   res.json(persons)
+})
+
+const UPPER_ID_LIMIT = 1000
+
+const getRandomInt = (min, max) => {
+  return Math.floor(Math.random() * (max - min + 1)) + min
+}
+
+const generateId = () => {
+  const usedIds = persons.map(p => Number(p.id))
+  if (usedIds.length === UPPER_ID_LIMIT)
+    return null
+  let id
+  do {
+    id = getRandomInt(1, UPPER_ID_LIMIT)
+  } while (usedIds.includes(id))
+  return id
+}
+
+app.post("/api/persons", (req, res) => {
+  const body = req.body
+  console.log(body)
+
+  if (!body.name) {
+    return res.status(400).json(
+      { error: "Name missing" }
+    )
+  }
+  if (!body.number) {
+    return res.status(400).json(
+      { error: "Number missing" }
+    )
+  }
+
+  const id = generateId()
+  if (id === null) {
+    return res.status(400).json(
+      { error: "No more Person slots left" }
+    )
+  }
+
+  const person = {
+    id: String(id),
+    name: body.name,
+    number: body.number
+  }
+  persons = persons.concat(person)
+  res.json(person)
 })
 
 app.get("/api/persons/:id", (req, res) => {
