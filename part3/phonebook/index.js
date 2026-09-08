@@ -41,6 +41,13 @@ app.get("/api/persons/:id", (req, res) => {
     res.status(404).send("Person not found")
 })
 
+app.delete("/api/persons/:id", (req, res) => {
+  const id = req.params.id
+  persons = persons.filter(p => p.id !== id)
+
+  res.status(204).end()
+})
+
 app.get("/info", (req, res) => {
   const requestTime = new Date().toString()
   res.send(
