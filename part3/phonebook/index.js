@@ -60,6 +60,14 @@ app.post("/api/persons", (req, res) => {
       { error: "Name missing" }
     )
   }
+
+  const namesPresent = persons.map(p => p.name)
+  if (namesPresent.includes(body.name)) {
+    return res.status(400).json(
+      { error: "Name already saved" }
+    )
+  }
+
   if (!body.number) {
     return res.status(400).json(
       { error: "Number missing" }
