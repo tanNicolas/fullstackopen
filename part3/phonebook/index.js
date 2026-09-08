@@ -55,8 +55,6 @@ const generateId = () => {
 
 app.post("/api/persons", (req, res) => {
   const body = req.body
-  console.log(body)
-
   if (!body.name) {
     return res.status(400).json(
       { error: "Name missing" }
@@ -116,5 +114,5 @@ app.get("/info", (req, res) => {
 })
 
 app.listen(PORT, () => {
-  console.log(`Server listening on ${PORT}`)
+  console.log(`Server listening on ${PORT}, check http://localhost:${PORT}`)
 })
