@@ -85,7 +85,7 @@ const App = () => {
         .updateNumber(id, name, number)
         .then((updatedEntry) => {
           setEntries(entries.map(entry => entry.id === id ? updatedEntry : entry))
-          setNotificationMessage(`${entryExisting.name}'s number was successfully updated`)
+          setNotificationMessage(`${name}'s number was successfully updated`)
           setTimeout(() => { setNotificationMessage(null) }, 3000)
         })
         .catch(() => {
