@@ -12,6 +12,13 @@
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@11.26.0",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "11.26.0",
+      "onFail": "download"
+    }
+  },
   "dependencies": {
     "express": "^5.2.1",
     "morgan": "^1.12.0"
