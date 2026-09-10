@@ -1,6 +1,8 @@
+require('dotenv').config()
 const express = require('express')
 const morgan = require('morgan')
 const app = express()
+const Person = require("./models/person")
 
 app.use(express.static('dist'))
 
@@ -14,7 +16,7 @@ morgan.token('fso', customMiddleware)
 app.use(express.json())
 app.use(morgan(':method :url :status :res[content-length] - :response-time ms :fso'))
 
-let persons = [
+let hardcodedPersons = [
   {
     "id": "1",
     "name": "Arto Hellas",
@@ -42,7 +44,10 @@ app.get("/", (req, res) => {
 })
 
 app.get("/api/persons", (req, res) => {
-  res.json(persons)
+  Person.find({})
+    .then(persons => {
+      res.json(persons)
+    })
 })
 
 const getRandomInt = (min, max) => {
@@ -101,11 +106,14 @@ app.post("/api/persons", (req, res) => {
 
 app.get("/api/persons/:id", (req, res) => {
   const id = req.params.id
-  const person = persons.find(p => p.id === id)
-  if (person)
-    res.json(person)
-  else
-    res.status(404).send("Person not found")
+  Person.findById(id)
+    .then(person => {
+      if (!person) {
+        res.status(404).send("Person not found")
+      }
+      res.json(person)
+    })
+    .catch(() => res.status(404).send("An error ocurred querying database"))
 })
 
 app.delete("/api/persons/:id", (req, res) => {
