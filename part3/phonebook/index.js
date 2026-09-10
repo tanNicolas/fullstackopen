@@ -2,7 +2,7 @@ const express = require('express')
 const morgan = require('morgan')
 const app = express()
 
-const UPPER_ID_LIMIT = 1000
+app.use(express.static('dist'))
 
 const customMiddleware = (req, res) => {
   if (req.method === "POST")
@@ -48,6 +48,8 @@ app.get("/api/persons", (req, res) => {
 const getRandomInt = (min, max) => {
   return Math.floor(Math.random() * (max - min + 1)) + min
 }
+
+const UPPER_ID_LIMIT = 1000
 
 const generateId = () => {
   const usedIds = persons.map(p => Number(p.id))
