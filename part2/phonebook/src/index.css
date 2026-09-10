@@ -1,3 +1,15 @@
+body {
+  font-family: Verdana, sans-serif;
+}
+
+div {
+  margin-top: 4px;
+}
+
+li {
+  margin-top: 4px;
+}
+
 div.notification {
   color: green;
   background: lightgrey;
