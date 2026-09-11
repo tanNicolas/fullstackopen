@@ -109,11 +109,13 @@ app.get("/api/persons/:id", (req, res) => {
   Person.findById(id)
     .then(person => {
       if (!person) {
-        res.status(404).send("Person not found")
+        return res.status(404).send("Person not found")
       }
-      res.json(person)
+      return res.json(person)
     })
-    .catch(() => res.status(404).send("An error ocurred querying database"))
+    .catch((e) => {
+      return res.status(404).send("An error ocurred querying database")
+    })
 })
 
 app.delete("/api/persons/:id", (req, res) => {
