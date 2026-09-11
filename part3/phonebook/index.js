@@ -16,6 +16,7 @@ morgan.token('fso', customMiddleware)
 app.use(express.json())
 app.use(morgan(':method :url :status :res[content-length] - :response-time ms :fso'))
 
+// replaced by mongo db
 let hardcodedPersons = [
   {
     "id": "1",
@@ -74,34 +75,27 @@ app.post("/api/persons", (req, res) => {
       { error: "Name missing" }
     )
   }
-
-  const namesSaved = persons.map(p => p.name)
-  if (namesSaved.includes(body.name)) {
-    return res.status(400).json(
-      { error: `${body.name} already saved` }
-    )
-  }
-
   if (!body.number) {
     return res.status(400).json(
       { error: "Number missing" }
     )
   }
 
-  const id = generateId()
-  if (id === null) {
-    return res.status(400).json(
-      { error: "No more Person slots left" }
-    )
-  }
-
-  const person = {
-    id: String(id),
-    name: body.name,
-    number: body.number
-  }
-  persons = persons.concat(person)
-  res.json(person)
+  Person.find({}).then(
+    persons => {
+      if (persons.map(p => p.name).includes(body.name)) {
+        return res.status(400).json(
+          { error: `${body.name} already saved` }
+        )
+      }
+      const personToSave = new Person(
+        { name: body.name, number: body.number }
+      )
+      personToSave.save().then(
+        saved => res.json(saved)
+      )
+    }
+  )
 })
 
 app.get("/api/persons/:id", (req, res) => {
