@@ -98,7 +98,7 @@ app.post("/api/persons", (req, res) => {
   )
 })
 
-app.get("/api/persons/:id", (req, res) => {
+app.get("/api/persons/:id", (req, res, next) => {
   const id = req.params.id
   Person.findById(id)
     .then(person => {
@@ -107,20 +107,15 @@ app.get("/api/persons/:id", (req, res) => {
       }
       return res.json(person)
     })
-    .catch((error) => {
-      return res.status(404).send("An error ocurred querying database")
-    })
+    .catch((error) => next(error))
 })
 
-app.delete("/api/persons/:id", (req, res) => {
+app.delete("/api/persons/:id", (req, res, next) => {
   Person.findByIdAndDelete(req.params.id)
     .then(result => {
       return res.status(204).end()
     })
-    .catch(error => {
-      console.error(error)
-      return res.status(404).send("An error ocurred querying database")
-    })
+    .catch((error) => next(error))
 })
 
 app.get("/info", (req, res) => {
@@ -136,6 +131,16 @@ const unknownEndpoint = (request, response) => {
 }
 
 app.use(unknownEndpoint)
+
+const errorHandler = (error, req, response, next) => {
+  console.error(error)
+  if (error.name === "CastError") {
+    return response.status(400).send({ error: "Malformatted id" })
+  }
+  next(error)
+}
+
+app.use(errorHandler)
 
 const PORT = process.env.PORT || 3001
 app.listen(PORT, () => {
