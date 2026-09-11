@@ -68,7 +68,7 @@ const generateId = () => {
   return id
 }
 
-app.post("/api/persons", (req, res) => {
+app.post("/api/persons", (req, res, next) => {
   const body = req.body
   if (!body.name) {
     return res.status(400).json(
@@ -84,9 +84,10 @@ app.post("/api/persons", (req, res) => {
   Person.find({}).then(
     persons => {
       if (persons.map(p => p.name).includes(body.name)) {
-        return res.status(400).json(
-          { error: `${body.name} already saved` }
-        )
+        const savedPerson = persons.find(p => p.name === body.name)
+        req.method = "PUT"
+        req.url = `/api/persons/${savedPerson.id}`
+        return next()
       }
       const personToSave = new Person(
         { name: body.name, number: body.number }
@@ -118,6 +119,24 @@ app.delete("/api/persons/:id", (req, res, next) => {
     .catch((error) => next(error))
 })
 
+app.put("/api/persons/:id", (req, res, next) => {
+  const { name, number } = req.body
+
+  Person.findById(req.params.id)
+    .then(person => {
+      if (!person) {
+        return res.status(404).end()
+      }
+      person.name = name
+      person.number = number
+
+      return person.save().then((updatedPerson) => {
+        res.json(updatedPerson)
+      })
+    })
+    .catch(error => next(error))
+})
+
 app.get("/info", (req, res) => {
   const requestTime = new Date().toString()
   res.send(
@@ -135,7 +154,7 @@ app.use(unknownEndpoint)
 const errorHandler = (error, req, response, next) => {
   console.error(error)
   if (error.name === "CastError") {
-    return response.status(400).send({ error: "Malformatted id" })
+    return response.status(400).send({ error: "Malformatted MongoDB id" })
   }
   next(error)
 }
