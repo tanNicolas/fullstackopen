@@ -51,12 +51,11 @@ app.get("/api/persons", (req, res) => {
     })
 })
 
+// these are deprecated after using mongodb ---------------------
 const getRandomInt = (min, max) => {
   return Math.floor(Math.random() * (max - min + 1)) + min
 }
-
 const UPPER_ID_LIMIT = 1000
-
 const generateId = () => {
   const usedIds = persons.map(p => Number(p.id))
   if (usedIds.length === UPPER_ID_LIMIT)
@@ -67,6 +66,7 @@ const generateId = () => {
   } while (usedIds.includes(id))
   return id
 }
+// -------------------------------------------------------------
 
 app.post("/api/persons", (req, res, next) => {
   const body = req.body
@@ -99,6 +99,7 @@ app.post("/api/persons", (req, res, next) => {
   )
 })
 
+// did 3.8 before time
 app.get("/api/persons/:id", (req, res, next) => {
   const id = req.params.id
   Person.findById(id)
