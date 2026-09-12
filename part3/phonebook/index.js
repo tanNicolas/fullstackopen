@@ -92,9 +92,9 @@ app.post("/api/persons", (req, res, next) => {
       const personToSave = new Person(
         { name: body.name, number: body.number }
       )
-      personToSave.save().then(
-        saved => res.json(saved)
-      )
+      personToSave.save()
+        .then(saved => res.json(saved))
+        .catch(error => next(error))
     }
   )
 })
@@ -156,6 +156,9 @@ const errorHandler = (error, req, response, next) => {
   console.error(error)
   if (error.name === "CastError") {
     return response.status(400).send({ error: "Malformatted MongoDB id" })
+  }
+  if (error.name === "ValidationError") {
+    return response.status(400).json({ error: error.message })
   }
   next(error)
 }
