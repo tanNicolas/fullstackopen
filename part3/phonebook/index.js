@@ -6,7 +6,7 @@ const Person = require('./models/person')
 
 app.use(express.static('dist'))
 
-const customMiddleware = (req, res) => {
+const customMiddleware = (req, _res) => {
   if (req.method === 'POST')
     return `${JSON.stringify(req.body)}`
 }
@@ -17,7 +17,7 @@ app.use(express.json())
 app.use(morgan(':method :url :status :res[content-length] - :response-time ms :fso'))
 
 // replaced by mongo db
-let hardcodedPersons = [
+let _hardcodedPersons = [
   {
     'id': '1',
     'name': 'Arto Hellas',
@@ -52,20 +52,22 @@ app.get('/api/persons', (req, res) => {
 })
 
 // these are deprecated after using mongodb ---------------------
-const getRandomInt = (min, max) => {
-  return Math.floor(Math.random() * (max - min + 1)) + min
-}
-const UPPER_ID_LIMIT = 1000
-const generateId = () => {
-  const usedIds = persons.map(p => Number(p.id))
-  if (usedIds.length === UPPER_ID_LIMIT)
-    return null
-  let id
-  do {
-    id = getRandomInt(1, UPPER_ID_LIMIT)
-  } while (usedIds.includes(id))
-  return id
-}
+
+// const getRandomInt = (min, max) => {
+//   return Math.floor(Math.random() * (max - min + 1)) + min
+// }
+// const UPPER_ID_LIMIT = 1000
+// const _generateId = () => {
+//   const usedIds = persons.map(p => Number(p.id))
+//   if (usedIds.length === UPPER_ID_LIMIT)
+//     return null
+//   let id
+//   do {
+//     id = getRandomInt(1, UPPER_ID_LIMIT)
+//   } while (usedIds.includes(id))
+//   return id
+// }
+
 // -------------------------------------------------------------
 
 app.post('/api/persons', (req, res, next) => {
@@ -114,7 +116,7 @@ app.get('/api/persons/:id', (req, res, next) => {
 
 app.delete('/api/persons/:id', (req, res, next) => {
   Person.findByIdAndDelete(req.params.id)
-    .then(result => {
+    .then(() => {
       return res.status(204).end()
     })
     .catch((error) => next(error))
@@ -140,10 +142,13 @@ app.put('/api/persons/:id', (req, res, next) => {
 
 app.get('/info', (req, res) => {
   const requestTime = new Date().toString()
-  res.send(
-    `<div>Phonebook has info for ${persons.length} people</div>
-    <div>${requestTime}</div>`
-  )
+  Person.find({})
+    .then(persons => {
+      res.send(
+        `<div>Phonebook has info for ${persons.length} people</div>
+        <div>${requestTime}</div>`
+      )
+    })
 })
 
 const unknownEndpoint = (request, response) => {
