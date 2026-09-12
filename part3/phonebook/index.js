@@ -2,12 +2,12 @@ require('dotenv').config()
 const express = require('express')
 const morgan = require('morgan')
 const app = express()
-const Person = require("./models/person")
+const Person = require('./models/person')
 
 app.use(express.static('dist'))
 
 const customMiddleware = (req, res) => {
-  if (req.method === "POST")
+  if (req.method === 'POST')
     return `${JSON.stringify(req.body)}`
 }
 
@@ -19,32 +19,32 @@ app.use(morgan(':method :url :status :res[content-length] - :response-time ms :f
 // replaced by mongo db
 let hardcodedPersons = [
   {
-    "id": "1",
-    "name": "Arto Hellas",
-    "number": "040-123456"
+    'id': '1',
+    'name': 'Arto Hellas',
+    'number': '040-123456'
   },
   {
-    "id": "2",
-    "name": "Ada Lovelace",
-    "number": "39-44-5323523"
+    'id': '2',
+    'name': 'Ada Lovelace',
+    'number': '39-44-5323523'
   },
   {
-    "id": "3",
-    "name": "Dan Abramov",
-    "number": "12-43-234345"
+    'id': '3',
+    'name': 'Dan Abramov',
+    'number': '12-43-234345'
   },
   {
-    "id": "4",
-    "name": "Mary Poppendieck",
-    "number": "39-23-6423122"
+    'id': '4',
+    'name': 'Mary Poppendieck',
+    'number': '39-23-6423122'
   }
 ]
 
-app.get("/", (req, res) => {
-  res.send("Hello World from Part 3 Phonebook!")
+app.get('/', (req, res) => {
+  res.send('Hello World from Part 3 Phonebook!')
 })
 
-app.get("/api/persons", (req, res) => {
+app.get('/api/persons', (req, res) => {
   Person.find({})
     .then(persons => {
       res.json(persons)
@@ -68,16 +68,16 @@ const generateId = () => {
 }
 // -------------------------------------------------------------
 
-app.post("/api/persons", (req, res, next) => {
+app.post('/api/persons', (req, res, next) => {
   const body = req.body
   if (!body.name) {
     return res.status(400).json(
-      { error: "Name missing" }
+      { error: 'Name missing' }
     )
   }
   if (!body.number) {
     return res.status(400).json(
-      { error: "Number missing" }
+      { error: 'Number missing' }
     )
   }
 
@@ -85,7 +85,7 @@ app.post("/api/persons", (req, res, next) => {
     persons => {
       if (persons.map(p => p.name).includes(body.name)) {
         const savedPerson = persons.find(p => p.name === body.name)
-        req.method = "PUT"
+        req.method = 'PUT'
         req.url = `/api/persons/${savedPerson.id}`
         return next()
       }
@@ -100,19 +100,19 @@ app.post("/api/persons", (req, res, next) => {
 })
 
 // did 3.8 before time
-app.get("/api/persons/:id", (req, res, next) => {
+app.get('/api/persons/:id', (req, res, next) => {
   const id = req.params.id
   Person.findById(id)
     .then(person => {
       if (!person) {
-        return res.status(404).send("Person not found")
+        return res.status(404).send('Person not found')
       }
       return res.json(person)
     })
     .catch((error) => next(error))
 })
 
-app.delete("/api/persons/:id", (req, res, next) => {
+app.delete('/api/persons/:id', (req, res, next) => {
   Person.findByIdAndDelete(req.params.id)
     .then(result => {
       return res.status(204).end()
@@ -120,7 +120,7 @@ app.delete("/api/persons/:id", (req, res, next) => {
     .catch((error) => next(error))
 })
 
-app.put("/api/persons/:id", (req, res, next) => {
+app.put('/api/persons/:id', (req, res, next) => {
   const { name, number } = req.body
 
   Person.findById(req.params.id)
@@ -138,7 +138,7 @@ app.put("/api/persons/:id", (req, res, next) => {
     .catch(error => next(error))
 })
 
-app.get("/info", (req, res) => {
+app.get('/info', (req, res) => {
   const requestTime = new Date().toString()
   res.send(
     `<div>Phonebook has info for ${persons.length} people</div>
@@ -154,10 +154,10 @@ app.use(unknownEndpoint)
 
 const errorHandler = (error, req, response, next) => {
   console.error(error)
-  if (error.name === "CastError") {
-    return response.status(400).send({ error: "Malformatted MongoDB id" })
+  if (error.name === 'CastError') {
+    return response.status(400).send({ error: 'Malformatted MongoDB id' })
   }
-  if (error.name === "ValidationError") {
+  if (error.name === 'ValidationError') {
     return response.status(400).json({ error: error.message })
   }
   next(error)
