@@ -90,11 +90,13 @@ const App = () => {
         .then((updatedEntry) => {
           setEntries(entries.map(entry => entry.id === id ? updatedEntry : entry))
           setNotificationMessage(`${name}'s number was successfully updated`)
+
           setTimeout(() => { setNotificationMessage(null) }, 3000)
         })
-        .catch(() => {
-          setEntries(entries.filter(entry => entry.id !== id))
-          setErrorMessage(`Entry for ${name} has already been removed from server`)
+        .catch(error => {
+          // setEntries(entries.filter(entry => entry.id !== id))
+          // setErrorMessage(`Entry for ${name} has already been removed from server`)
+          setErrorMessage(error.response.data.error)
           setTimeout(() => { setErrorMessage(null) }, 3000)
         })
   }
