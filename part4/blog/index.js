@@ -6,7 +6,7 @@ const Blog = require('./models/blog')
 
 const app = express()
 
-const mongoUrl = process.env.MONGODB_URI
+const mongoUrl = config.MONGODB_URI
 mongoose.connect(mongoUrl, { family: 4 })
 
 app.use(express.json())
