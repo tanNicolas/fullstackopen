@@ -6,14 +6,13 @@ const Blog = require('./models/blog')
 
 const app = express()
 
-
 const mongoUrl = process.env.MONGODB_URI
 mongoose.connect(mongoUrl, { family: 4 })
 
 app.use(express.json())
 
 app.get('/api/blogs', (request, response) => {
-  Blog.find({}).then((blogs) => {
+  Blog.find({}).then(blogs => {
     response.json(blogs)
   })
 })
@@ -21,7 +20,7 @@ app.get('/api/blogs', (request, response) => {
 app.post('/api/blogs', (request, response) => {
   const blog = new Blog(request.body)
 
-  blog.save().then((result) => {
+  blog.save().then(result => {
     response.status(201).json(result)
   })
 })
