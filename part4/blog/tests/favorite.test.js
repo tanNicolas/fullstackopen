@@ -62,5 +62,8 @@ describe('favorite blog', () => {
     const result = listHelper.favoriteBlog(blogs)
     const tiedFavorites = blogs.filter(blog => blog.likes === 7)
     assert(tiedFavorites.includes(result))
+
+    const resultModern = listHelper.favoriteBlogReduce(blogs)
+    assert(tiedFavorites.includes(resultModern))
   })
 })
