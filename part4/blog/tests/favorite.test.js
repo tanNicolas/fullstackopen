@@ -9,7 +9,7 @@ describe('favorite blog', () => {
     assert.strictEqual(result, null)
   })
 
-  test('when no blogs have received likes the favorite one is null', () => {
+  test('when no blogs have received likes is null', () => {
     const listWithOneBlog = [
       {
         _id: '5a422aa71b54a676234d17f8',
@@ -32,7 +32,7 @@ describe('favorite blog', () => {
     assert.deepEqual(result, null)
   })
 
-  test('when multiple blogs are tied with the most likes the favorite one is either', () => {
+  test('when multiple blogs are tied with the most likes is either one', () => {
     const blogs = [
       {
         _id: '5a422a851b54a676234d17f7',
