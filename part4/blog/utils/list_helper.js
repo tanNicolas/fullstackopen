@@ -1,3 +1,5 @@
+const _ = require('lodash')
+
 const dummy = blogs => {
   return 1
 }
@@ -33,9 +35,28 @@ const favoriteBlogReduce = blogs => {
   return blogs.find(blog => blog.likes === maxLikes)
 }
 
+const mostBlogs = blogs => {
+  const groupedByAuthor = _.groupBy(blogs, 'author')
+  const summary = []
+  for (const [key, value] of Object.entries(groupedByAuthor)) {
+    summary.push({
+      author: key,
+      blogs: value.length
+    })
+  }
+  const maxBlogs = summary.reduce((accumulator, currentValue) => {
+    return currentValue.blogs > accumulator ? currentValue.blogs : accumulator
+  }, 0)
+  if (maxBlogs === 0) {
+    return null
+  }
+  return summary.find(x => x.blogs === maxBlogs)
+}
+
 module.exports = {
   dummy,
   totalLikes,
   favoriteBlog,
-  favoriteBlogReduce
+  favoriteBlogReduce,
+  mostBlogs
 }
