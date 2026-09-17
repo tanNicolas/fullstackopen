@@ -66,7 +66,23 @@ const mostBlogs = blogs => {
 
   // equivalent in lodash
   // return _.maxBy(summary, 'blogs') <---------
+}
 
+// using only lodash
+const mostLikes = blogs => {
+  if (_.isEmpty(blogs)) {
+    return null
+  }
+  const summary = []
+  const groupedByAuthor = _.groupBy(blogs, 'author')
+  for (const [author, authorBlogs] of Object.entries(groupedByAuthor)) {
+    summary.push({
+      author: author,
+      likes: authorBlogs.reduce((total, blog) => total + blog.likes, 0)
+    })
+  }
+  const mostLiked = _.maxBy(summary, 'likes')
+  return mostLiked.likes === 0 ? null : mostLiked
 }
 
 module.exports = {
@@ -74,5 +90,6 @@ module.exports = {
   totalLikes,
   favoriteBlog,
   favoriteBlogReduce,
-  mostBlogs
+  mostBlogs,
+  mostLikes
 }
