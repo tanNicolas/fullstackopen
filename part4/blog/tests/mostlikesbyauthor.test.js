@@ -1,6 +1,7 @@
 const { test, describe } = require('node:test')
 const assert = require('node:assert')
 const listHelper = require('../utils/list_helper')
+const { isDeepStrictEqual } = require('node:util')
 
 describe('author whose blog posts have the largest amount of likes', () => {
   test('of an empty list is null', () => {
@@ -30,6 +31,49 @@ describe('author whose blog posts have the largest amount of likes', () => {
     ]
     const result = listHelper.mostLikes(blogs)
     assert.strictEqual(result, null)
+  })
+
+  test('when multiple authors are tied is either one', () => {
+    const blogs = [
+      {
+        _id: '5a422a851b54a676234d17f7',
+        title: 'React patterns',
+        author: 'Michael Chan',
+        url: 'https://reactpatterns.com/',
+        likes: 10,
+        __v: 0
+      },
+      {
+        _id: '5a422aa71b54a676234d17f8',
+        title: 'Go To Statement Considered Harmful',
+        author: 'Edsger W. Dijkstra',
+        url: 'http://www.u.arizona.edu/~rubinson/copyright_violations/Go_To_Considered_Harmful.html',
+        likes: 5,
+        __v: 0
+      },
+      {
+        _id: '5a422b3a1b54a676234d17f9',
+        title: 'Canonical string reduction',
+        author: 'Edsger W. Dijkstra',
+        url: 'http://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html',
+        likes: 5,
+        __v: 0
+      }
+    ]
+    const expected1 = {
+      author: 'Edsger W. Dijkstra',
+      likes: 10
+    }
+    const expected2 = {
+      author: 'Michael Chan',
+      likes: 10
+    }
+    const result = listHelper.mostLikes(blogs)
+    assert.ok(
+      isDeepStrictEqual(result, expected1) ||
+        isDeepStrictEqual(result, expected2),
+      'Result did not match expected1 or expected2'
+    )
   })
 
   test('of a bigger list is calculated right', () => {
