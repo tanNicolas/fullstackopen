@@ -1,6 +1,6 @@
 const { test, describe } = require('node:test')
 const assert = require('node:assert')
-const listHelper = require('../utils/list_helper')
+const listHelper = require('../utils/list-helper')
 const { isDeepStrictEqual } = require('node:util')
 
 describe('author who has the largest amount of blogs', () => {
