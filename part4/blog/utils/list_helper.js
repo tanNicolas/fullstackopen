@@ -36,6 +36,15 @@ const favoriteBlogReduce = blogs => {
 }
 
 const mostBlogs = blogs => {
+  if (blogs.length === 0) {
+    return null
+  }
+
+  // the same can be done with lodash like so
+  // if (_.isEmpty(blogs)) {
+  //   return null
+  // }
+
   const groupedByAuthor = _.groupBy(blogs, 'author')
   const summary = []
   for (const [key, value] of Object.entries(groupedByAuthor)) {
@@ -44,6 +53,8 @@ const mostBlogs = blogs => {
       blogs: value.length
     })
   }
+
+  // -------------------------------------------------------------------------------
   const maxBlogs = summary.reduce((accumulator, currentValue) => {
     return currentValue.blogs > accumulator ? currentValue.blogs : accumulator
   }, 0)
@@ -51,6 +62,11 @@ const mostBlogs = blogs => {
     return null
   }
   return summary.find(x => x.blogs === maxBlogs)
+  // -------------------------------------------------------------------------------
+
+  // equivalent in lodash
+  // return _.maxBy(summary, 'blogs') <---------
+
 }
 
 module.exports = {
