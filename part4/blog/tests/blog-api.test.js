@@ -52,6 +52,12 @@ describe('integration tests', () => {
     assert.strictEqual(response.body.length, initialBlogs.length)
   })
 
+  test('a specific blog is within the returned notes', async () => {
+    const response = await api.get('/api/blogs')
+    const titles = response.body.map(e => e.title)
+    assert.strictEqual(titles.includes('React patterns'), true)
+  })
+
   after(async () => {
     await mongoose.connection.close()
   })
