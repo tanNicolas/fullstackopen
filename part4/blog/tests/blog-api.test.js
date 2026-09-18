@@ -86,6 +86,15 @@ describe('integration tests', () => {
     assert(titles.includes(newBlog.title))
   })
 
+  test("a blog without an author can't be added", async () => {
+    const invalidBlog = {
+      title: 'Full Stack Open is really cool',
+      url: 'https://www.example.com',
+      likes: 100
+    }
+    await api.post('/api/blogs').send(invalidBlog).expect(400)
+  })
+
   after(async () => {
     await mongoose.connection.close()
   })
