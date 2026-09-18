@@ -67,6 +67,23 @@ describe('integration tests', () => {
     assert.ok(response.body.every(b => mongoose.isObjectIdOrHexString(b.id)))
   })
 
+  test('a valid blog can be added', async () => {
+    const newBlog = {
+      title: 'Full Stack Open is really cool',
+      author: 'Nicolas Gaete Tan',
+      url: 'http://www.example.com',
+      likes: 100
+    }
+    await api
+      .post('/api/blogs')
+      .send(newBlog)
+      .expect(201)
+      .expect('Content-Type', /application\/json/)
+
+    const response = await api.get('/api/blogs')
+    assert.strictEqual(response.body.length, initialBlogs.length + 1)
+  })
+
   after(async () => {
     await mongoose.connection.close()
   })
