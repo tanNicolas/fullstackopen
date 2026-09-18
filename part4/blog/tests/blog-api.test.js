@@ -86,9 +86,10 @@ describe('integration tests', () => {
     assert(titles.includes(newBlog.title))
   })
 
-  test("a blog without an author can't be added", async () => {
+  test("a blog without a title can't be added", async () => {
     const invalidBlog = {
-      title: 'Full Stack Open is really cool',
+      // title: 'Full Stack Open is really cool',
+      author: 'Nicolas Gaete Tan',
       url: 'https://www.example.com',
       likes: 100
     }
