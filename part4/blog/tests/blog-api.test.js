@@ -81,7 +81,9 @@ describe('integration tests', () => {
       .expect('Content-Type', /application\/json/)
 
     const response = await api.get('/api/blogs')
+    const titles = response.body.map(b => b.title)
     assert.strictEqual(response.body.length, initialBlogs.length + 1)
+    assert(titles.includes(newBlog.title))
   })
 
   after(async () => {
