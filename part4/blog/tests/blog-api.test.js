@@ -95,6 +95,22 @@ describe('integration tests', () => {
     await api.post('/api/blogs').send(invalidBlog).expect(400)
   })
 
+  test('the creation of a blog without the likes field defaults to 0', async () => {
+    const blogMissingLikes = {
+      title: 'Full Stack Open is really cool',
+      author: 'Nicolas Gaete Tan',
+      url: 'http://www.example.com'
+      // likes: 100
+    }
+    await api.post('/api/blogs').send(blogMissingLikes).expect(201)
+
+    const response = await api.get('/api/blogs')
+    const addedBlog = response.body.find(
+      x => x.title === 'Full Stack Open is really cool'
+    )
+    assert.strictEqual(addedBlog.likes, 0)
+  })
+
   after(async () => {
     await mongoose.connection.close()
   })
