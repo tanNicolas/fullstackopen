@@ -54,8 +54,17 @@ describe('integration tests', () => {
 
   test('a specific blog is within the returned notes', async () => {
     const response = await api.get('/api/blogs')
-    const titles = response.body.map(e => e.title)
+    const titles = response.body.map(b => b.title)
     assert.strictEqual(titles.includes('React patterns'), true)
+  })
+
+  test('unique identifier of blogs is called id', async () => {
+    const response = await api.get('/api/blogs')
+    const fields = response.body.map(b => Object.keys(b))
+    // check if all blogs have an id field
+    assert.ok(fields.every(f => f.includes('id')))
+    // check if all blogs have valid mongodb object ids
+    assert.ok(response.body.every(b => mongoose.isObjectIdOrHexString(b.id)))
   })
 
   after(async () => {
