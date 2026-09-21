@@ -151,7 +151,7 @@ describe('integration tests', () => {
     assert.strictEqual(response.body.likes, likesBeforeUpdate + 1)
   })
 
-  test.only('a blog can have its likes decreased', async () => {
+  test('a blog can have its likes decreased', async () => {
     const blogs = await api.get('/api/blogs')
     const blogToUpdate = blogs.body[0]
     const likesBeforeUpdate = blogToUpdate.likes
@@ -160,6 +160,15 @@ describe('integration tests', () => {
       .send({ operation: 'remove' })
       .expect(200)
     assert.strictEqual(response.body.likes, likesBeforeUpdate - 1)
+  })
+
+  test.only('a blog update with an invalid id fails with status 400', async () => {
+    const invalidId = '1'
+    assert(!mongoose.isObjectIdOrHexString(invalidId))
+    await api
+      .put(`/api/blogs/${invalidId}`)
+      .send({ operation: 'add' })
+      .expect(400)
   })
 
   after(async () => {
