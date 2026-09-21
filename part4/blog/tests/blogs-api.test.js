@@ -125,23 +125,30 @@ describe('integration tests', () => {
   test('a blog can be deleted', async () => {
     const blogsAtStart = await api.get('/api/blogs')
     const blogToDelete = blogsAtStart.body[0]
-    await api
-      .delete(`/api/blogs/${blogToDelete.id}`)
-      .expect(204)
+    await api.delete(`/api/blogs/${blogToDelete.id}`).expect(204)
     const blogsAfterDelete = await api.get('/api/blogs')
     const ids = blogsAfterDelete.body.map(b => b.id)
     assert(!ids.includes(blogToDelete.id))
     assert.strictEqual(blogsAfterDelete.body.length, initialBlogs.length - 1)
   })
 
-  test.only('a blog deletion with an invalid id fails with status 400', async () => {
+  test('a blog deletion with an invalid id fails with status 400', async () => {
     const invalidId = '1'
     assert(!mongoose.isObjectIdOrHexString(invalidId))
-    await api
-      .delete(`/api/blogs/${invalidId}`)
-      .expect(400)
+    await api.delete(`/api/blogs/${invalidId}`).expect(400)
     const blogs = await api.get('/api/blogs')
     assert.strictEqual(blogs.body.length, initialBlogs.length)
+  })
+
+  test.only('a blog can have its likes increased', async () => {
+    const blogs = await api.get('/api/blogs')
+    const blogToUpdate = blogs.body[0]
+    const likesBeforeUpdate = blogToUpdate.likes
+    const response = await api
+      .put(`/api/blogs/${blogToUpdate.id}`)
+      .send({ operation: 'add' })
+      .expect(200)
+    assert.strictEqual(response.body.likes, likesBeforeUpdate + 1)
   })
 
   after(async () => {
