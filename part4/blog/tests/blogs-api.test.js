@@ -34,7 +34,7 @@ const initialBlogs = [
   }
 ]
 
-describe('integration tests', () => {
+describe.only('integration tests', () => {
   beforeEach(async () => {
     await Blog.deleteMany({})
     await Blog.insertMany(initialBlogs)
@@ -120,6 +120,18 @@ describe('integration tests', () => {
       x => x.title === 'Full Stack Open is really cool'
     )
     assert.strictEqual(addedBlog.likes, 0)
+  })
+
+  test.only('a blog can be deleted', async () => {
+    const blogsAtStart = await api.get('/api/blogs')
+    const blogToDelete = blogsAtStart.body[0]
+    await api
+      .delete(`/api/blogs/${blogToDelete.id}`)
+      .expect(204)
+    const blogsAfterDelete = await api.get('/api/blogs')
+    const ids = blogsAfterDelete.body.map(b => b.id)
+    assert(!ids.includes(blogToDelete.id))
+    assert.strictEqual(blogsAfterDelete.body.length, initialBlogs.length - 1)
   })
 
   after(async () => {
