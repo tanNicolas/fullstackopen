@@ -140,6 +140,8 @@ describe('integration tests', () => {
     await api
       .delete(`/api/blogs/${invalidId}`)
       .expect(400)
+    const blogs = await api.get('/api/blogs')
+    assert.strictEqual(blogs.body.length, initialBlogs.length)
   })
 
   after(async () => {
