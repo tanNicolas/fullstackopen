@@ -140,7 +140,7 @@ describe('integration tests', () => {
     assert.strictEqual(blogs.body.length, initialBlogs.length)
   })
 
-  test.only('a blog can have its likes increased', async () => {
+  test('a blog can have its likes increased', async () => {
     const blogs = await api.get('/api/blogs')
     const blogToUpdate = blogs.body[0]
     const likesBeforeUpdate = blogToUpdate.likes
@@ -149,6 +149,17 @@ describe('integration tests', () => {
       .send({ operation: 'add' })
       .expect(200)
     assert.strictEqual(response.body.likes, likesBeforeUpdate + 1)
+  })
+
+  test.only('a blog can have its likes decreased', async () => {
+    const blogs = await api.get('/api/blogs')
+    const blogToUpdate = blogs.body[0]
+    const likesBeforeUpdate = blogToUpdate.likes
+    const response = await api
+      .put(`/api/blogs/${blogToUpdate.id}`)
+      .send({ operation: 'remove' })
+      .expect(200)
+    assert.strictEqual(response.body.likes, likesBeforeUpdate - 1)
   })
 
   after(async () => {
