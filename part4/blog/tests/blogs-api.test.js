@@ -34,7 +34,7 @@ const initialBlogs = [
   }
 ]
 
-describe.only('integration tests', () => {
+describe('integration tests', () => {
   beforeEach(async () => {
     await Blog.deleteMany({})
     await Blog.insertMany(initialBlogs)
@@ -122,7 +122,7 @@ describe.only('integration tests', () => {
     assert.strictEqual(addedBlog.likes, 0)
   })
 
-  test.only('a blog can be deleted', async () => {
+  test('a blog can be deleted', async () => {
     const blogsAtStart = await api.get('/api/blogs')
     const blogToDelete = blogsAtStart.body[0]
     await api
@@ -132,6 +132,14 @@ describe.only('integration tests', () => {
     const ids = blogsAfterDelete.body.map(b => b.id)
     assert(!ids.includes(blogToDelete.id))
     assert.strictEqual(blogsAfterDelete.body.length, initialBlogs.length - 1)
+  })
+
+  test.only('a blog deletion with an invalid id fails with status 400', async () => {
+    const invalidId = '1'
+    assert(!mongoose.isObjectIdOrHexString(invalidId))
+    await api
+      .delete(`/api/blogs/${invalidId}`)
+      .expect(400)
   })
 
   after(async () => {
