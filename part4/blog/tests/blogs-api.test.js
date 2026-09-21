@@ -162,13 +162,23 @@ describe('integration tests', () => {
     assert.strictEqual(response.body.likes, likesBeforeUpdate - 1)
   })
 
-  test.only('a blog update with an invalid id fails with status 400', async () => {
+  test('a blog update with an invalid id fails with status 400', async () => {
     const invalidId = '1'
     assert(!mongoose.isObjectIdOrHexString(invalidId))
     await api
       .put(`/api/blogs/${invalidId}`)
       .send({ operation: 'add' })
       .expect(400)
+  })
+
+  test.only('an update of non existent blog fails with status 404', async () => {
+    const blogs = await api.get('/api/blogs')
+    const blogToDelete = blogs.body[0]
+    await api.delete(`/api/blogs/${blogToDelete.id}`).expect(204)
+    await api
+      .put(`/api/blogs/${blogToDelete.id}`)
+      .send({ operation: 'add' })
+      .expect(404)
   })
 
   after(async () => {
