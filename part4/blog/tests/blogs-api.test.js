@@ -171,7 +171,7 @@ describe('integration tests', () => {
       .expect(400)
   })
 
-  test.only('an update of non existent blog fails with status 404', async () => {
+  test('an update of non existent blog fails with status 404', async () => {
     const blogs = await api.get('/api/blogs')
     const blogToDelete = blogs.body[0]
     await api.delete(`/api/blogs/${blogToDelete.id}`).expect(204)
