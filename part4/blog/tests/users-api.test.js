@@ -1,0 +1,29 @@
+const { test, after, beforeEach, describe } = require('node:test')
+const mongoose = require('mongoose')
+const supertest = require('supertest')
+const app = require('../app')
+const User = require('../models/user')
+const assert = require('node:assert')
+
+const api = supertest(app)
+
+describe('users api integration tests', () => {
+  test("an invalid user can't be created and fails with status code 422", async () => {
+    const missingUsername = {
+      password: 'password'
+    }
+    const response = await api
+      .post('/api/users')
+      .send(missingUsername)
+      .expect(422)
+      .expect('Content-Type', /application\/json/)
+
+    assert.ok(
+      response.body.error.includes('username and password are both required')
+    )
+  })
+
+  after(async () => {
+    await mongoose.connection.close()
+  })
+})
