@@ -21,6 +21,19 @@ describe('users api integration tests', () => {
     assert.ok(
       response.body.error.includes('username and password are both required')
     )
+
+    const missingPassword = {
+      username: 'username'
+    }
+    const response2 = await api
+      .post('/api/users')
+      .send(missingPassword)
+      .expect(422)
+      .expect('Content-Type', /application\/json/)
+
+    assert.ok(
+      response2.body.error.includes('username and password are both required')
+    )
   })
 
   after(async () => {
