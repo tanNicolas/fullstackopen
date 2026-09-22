@@ -23,9 +23,9 @@ usersRouter.post('/', async (req, res) => {
         .json({ error: `${key} must be at least 3 characters long` })
     }
 
-  if (User.find({ username: username })) {
-    return res.status(409).json({ error: 'username already exists' })
-  }
+  // if (User.find({ username: username })) {
+  //   return res.status(409).json({ error: 'username already exists' })
+  // }
 
   const saltRounds = 10
   const passwordHash = await bcrypt.hash(password, saltRounds)
