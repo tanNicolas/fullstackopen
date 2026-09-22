@@ -12,8 +12,8 @@ usersRouter.post('/', async (req, res) => {
   }
 
   const validations = {
-    username: username,
-    password: password
+    username,
+    password
   }
 
   for (const [key, value] of Object.entries(validations))
