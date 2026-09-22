@@ -5,6 +5,24 @@ const User = require('../models/user')
 usersRouter.post('/', async (req, res) => {
   const { username, name, password } = req.body
 
+  if (!username || !password) {
+    return res
+      .status(422)
+      .json({ error: 'username and password are both required' })
+  }
+
+  const validations = {
+    username: username,
+    password: password
+  }
+
+  for (const [key, value] of Object.entries(validations))
+    if (String(value).trim().length < 3) {
+      return res
+        .status(422)
+        .json({ error: `${key} must be at least 3 characters long` })
+    }
+
   const saltRounds = 10
   const passwordHash = await bcrypt.hash(password, saltRounds)
 
