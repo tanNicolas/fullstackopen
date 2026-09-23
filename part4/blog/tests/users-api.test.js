@@ -27,33 +27,37 @@ describe('users api integration tests', () => {
     const missingUsername = {
       password: 'password'
     }
-    const response = await api
+    const missingUsernameResponse = await api
       .post('/api/users')
       .send(missingUsername)
       .expect(422)
       .expect('Content-Type', /application\/json/)
 
     assert.ok(
-      response.body.error.includes('username and password are both required')
+      missingUsernameResponse.body.error.includes(
+        'username and password are both required'
+      )
     )
 
     const missingPassword = {
       username: 'username'
     }
-    const response2 = await api
+    const missingPasswordResponse = await api
       .post('/api/users')
       .send(missingPassword)
       .expect(422)
       .expect('Content-Type', /application\/json/)
 
     assert.ok(
-      response2.body.error.includes('username and password are both required')
+      missingPasswordResponse.body.error.includes(
+        'username and password are both required'
+      )
     )
   })
 
   test('the creation of a non unique username fails with a status code 400', async () => {
-    const response3 = await api.post('/api/users').send(rootUser).expect(400)
-    assert.ok(response3.body.error.includes('expected `username` to be unique'))
+    const response = await api.post('/api/users').send(rootUser).expect(400)
+    assert.ok(response.body.error.includes('expected `username` to be unique'))
   })
 
   after(async () => {
