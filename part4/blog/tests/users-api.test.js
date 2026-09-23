@@ -49,7 +49,9 @@ describe('users api integration tests', () => {
     assert.ok(
       response2.body.error.includes('username and password are both required')
     )
+  })
 
+  test('the creation of a non unique username fails with a status code 400', async () => {
     const response3 = await api.post('/api/users').send(rootUser).expect(400)
     assert.ok(response3.body.error.includes('expected `username` to be unique'))
   })
