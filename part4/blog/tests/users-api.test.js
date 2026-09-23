@@ -7,7 +7,22 @@ const assert = require('node:assert')
 
 const api = supertest(app)
 
+const rootUser = {
+  username: 'root',
+  name: 'Nicolas Gaete Tan',
+  password: 'securePassword'
+}
+
 describe('users api integration tests', () => {
+  beforeEach(async () => {
+    await User.deleteMany({})
+    await api
+      .post('/api/users')
+      .send(rootUser)
+      .expect(201)
+      .expect('Content-Type', /application\/json/)
+  })
+
   test("an invalid user can't be created and fails with status code 422", async () => {
     const missingUsername = {
       password: 'password'
