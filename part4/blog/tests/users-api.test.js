@@ -60,6 +60,37 @@ describe('users api integration tests', () => {
     assert.ok(response.body.error.includes('expected `username` to be unique'))
   })
 
+  test('the creation of a user with username or password not long enough fails with a status code 422', async () => {
+    const shortUsernameUser = {
+      username: '1',
+      name: 'Full Stack Open',
+      password: 'safePassword'
+    }
+    const shortUsernameResponse = await api
+      .post('/api/users')
+      .send(shortUsernameUser)
+      .expect(422)
+    assert.ok(
+      shortUsernameResponse.body.error.includes(
+        'username must be at least 3 characters long'
+      )
+    )
+    const shortPasswordUser = {
+      username: 'fullstackopen',
+      name: 'Full Stack Open',
+      password: '1'
+    }
+    const shortPasswordResponse = await api
+      .post('/api/users')
+      .send(shortPasswordUser)
+      .expect(422)
+    assert.ok(
+      shortPasswordResponse.body.error.includes(
+        'password must be at least 3 characters long'
+      )
+    )
+  })
+
   after(async () => {
     await mongoose.connection.close()
   })
