@@ -19,6 +19,12 @@ blogsRouter.post('/', async (req, res) => {
   const bodyWithUser = { ...req.body, user: users[0]._id }
   const blog = new Blog(bodyWithUser)
   const savedBlog = await blog.save()
+
+  // the other way around, update the user with a ref to the blog
+  const user = users[0]
+  user.blogs = user.blogs.concat(savedBlog._id)
+  await user.save()
+
   res.status(201).json(savedBlog)
 })
 
