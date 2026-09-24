@@ -1,5 +1,6 @@
 const blogsRouter = require('express').Router()
 const Blog = require('../models/blog')
+const User = require('../models/user')
 
 blogsRouter.get('/', async (_req, res) => {
   const blogs = await Blog.find({})
@@ -7,7 +8,12 @@ blogsRouter.get('/', async (_req, res) => {
 })
 
 blogsRouter.post('/', async (req, res) => {
-  const blog = new Blog(req.body)
+  const users = await User.find({})
+  if (users.length === 0) {
+    return res.status(422).json({ error: 'There are no users created' })
+  }
+  const bodyWithUser = { ...req.body, user: users[0] }
+  const blog = new Blog(bodyWithUser)
   const savedBlog = await blog.save()
   res.status(201).json(savedBlog)
 })
