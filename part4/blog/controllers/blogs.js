@@ -5,7 +5,7 @@ const User = require('../models/user')
 blogsRouter.get('/', async (_req, res) => {
   const blogs = await Blog.find({}).populate('user', {
     username: 1,
-    name: 1,
+    name: 1
   })
   res.json(blogs)
 })
@@ -15,7 +15,8 @@ blogsRouter.post('/', async (req, res) => {
   if (users.length === 0) {
     return res.status(422).json({ error: 'There are no users created' })
   }
-  const bodyWithUser = { ...req.body, user: users[0] }
+  // save the blog with an id reference to the user
+  const bodyWithUser = { ...req.body, user: users[0]._id }
   const blog = new Blog(bodyWithUser)
   const savedBlog = await blog.save()
   res.status(201).json(savedBlog)
