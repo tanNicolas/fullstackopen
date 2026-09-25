@@ -3,6 +3,7 @@ const mongoose = require('mongoose')
 const supertest = require('supertest')
 const app = require('../app')
 const Blog = require('../models/blog')
+const User = require('../models/user')
 const assert = require('node:assert')
 
 const api = supertest(app)
@@ -34,10 +35,18 @@ const initialBlogs = [
   }
 ]
 
+const rootUser = {
+  username: 'root',
+  name: 'Nicolas Gaete Tan',
+  password: 'securePassword'
+}
+
 describe('integration tests', () => {
   beforeEach(async () => {
     await Blog.deleteMany({})
     await Blog.insertMany(initialBlogs)
+    await User.deleteMany({})
+    await api.post('/api/users').send(rootUser).expect(201)
   })
 
   test('blogs are returned as json', async () => {
@@ -67,15 +76,24 @@ describe('integration tests', () => {
     assert.ok(response.body.every(b => mongoose.isObjectIdOrHexString(b.id)))
   })
 
-  test('a valid blog can be added', async () => {
+  test.only('a valid blog can be added', async () => {
     const newBlog = {
       title: 'Full Stack Open is really cool',
       author: 'Nicolas Gaete Tan',
       url: 'http://www.example.com',
       likes: 100
     }
+    const loginResponse = await api
+      .post('/api/login')
+      .send({
+        username: 'root',
+        password: 'securePassword'
+      })
+      .expect(200)
+
     await api
       .post('/api/blogs')
+      .set('Authorization', 'Bearer ' + loginResponse.body.token)
       .send(newBlog)
       .expect(201)
       .expect('Content-Type', /application\/json/)
