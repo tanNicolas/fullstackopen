@@ -2,6 +2,7 @@ const blogsRouter = require('express').Router()
 const Blog = require('../models/blog')
 const User = require('../models/user')
 const jwt = require('jsonwebtoken')
+const middleware = require('../utils/middleware')
 
 blogsRouter.get('/', async (_req, res) => {
   const blogs = await Blog.find({}).populate('user', {
@@ -11,44 +12,25 @@ blogsRouter.get('/', async (_req, res) => {
   res.json(blogs)
 })
 
-blogsRouter.post('/', async (req, res) => {
-  if (!req.token) {
-    return res.status(401).json({ error: 'No Authorization provided' })
-  }
-  const decodedToken = jwt.verify(req.token, process.env.SECRET)
-  if (!decodedToken.id) {
-    return res.status(401).json({ error: 'Invalid token' })
-  }
-
-  const tokenUser = await User.findById(decodedToken.id)
-  if (!tokenUser) {
-    return res.status(401).json({ error: "User doesn't exists" })
-  }
-
+blogsRouter.post('/', middleware.userExtractor, async (req, res) => {
   // save the blog with an id reference to the user
-  const bodyWithUser = { ...req.body, user: tokenUser._id }
+  const bodyWithUser = { ...req.body, user: req.user._id }
   const blog = new Blog(bodyWithUser)
   const savedBlog = await blog.save()
 
   // the other way around, update the user with a ref to the blog
-  tokenUser.blogs = tokenUser.blogs.concat(savedBlog._id)
-  await tokenUser.save()
+  req.user.blogs = req.user.blogs.concat(savedBlog._id)
+  await req.user.save()
 
   res.status(201).json(savedBlog)
 })
 
-blogsRouter.delete('/:id', async (req, res) => {
-  if (!req.token) {
-    return res.status(401).json({ error: 'No Authorization provided' })
-  }
-
-  const decodedToken = jwt.verify(req.token, process.env.SECRET)
-  if (!decodedToken.id) {
-    return res.status(401).json({ error: 'Invalid token' })
-  }
-
+blogsRouter.delete('/:id', middleware.userExtractor, async (req, res) => {
   const blogToDelete = await Blog.findById(req.params.id)
-  if (blogToDelete.user.toString() === decodedToken.id.toString()) {
+  if (!blogToDelete) {
+    return res.status(404).end()
+  }
+  if (blogToDelete.user.toString() === req.user.id.toString()) {
     await Blog.findByIdAndDelete(req.params.id)
   }
   res.status(204).end() // 204 response anyways
