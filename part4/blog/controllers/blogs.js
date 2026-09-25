@@ -12,6 +12,9 @@ blogsRouter.get('/', async (_req, res) => {
 })
 
 blogsRouter.post('/', async (req, res) => {
+  if (!req.token) {
+    return res.status(401).json({ error: 'No Authorization provided' })
+  }
   const decodedToken = jwt.verify(req.token, process.env.SECRET)
   if (!decodedToken.id) {
     return res.status(401).json({ error: 'Invalid token' })
@@ -35,7 +38,19 @@ blogsRouter.post('/', async (req, res) => {
 })
 
 blogsRouter.delete('/:id', async (req, res) => {
-  await Blog.findByIdAndDelete(req.params.id)
+  if (!req.token) {
+    return res.status(401).json({ error: 'No Authorization provided' })
+  }
+
+  const decodedToken = jwt.verify(req.token, process.env.SECRET)
+  if (!decodedToken.id) {
+    return res.status(401).json({ error: 'Invalid token' })
+  }
+
+  const blogToDelete = await Blog.findById(req.params.id)
+  if (blogToDelete.user.toString() === decodedToken.id.toString()) {
+    await Blog.findByIdAndDelete(req.params.id)
+  }
   res.status(204).end() // 204 response anyways
 })
 
