@@ -1,6 +1,15 @@
 const blogsRouter = require('express').Router()
 const Blog = require('../models/blog')
 const User = require('../models/user')
+const jwt = require('jsonwebtoken')
+
+const getTokenFrom = request => {
+  const authorization = request.get('authorization')
+  if (authorization && authorization.startsWith('Bearer ')) {
+    return authorization.replace('Bearer ', '')
+  }
+  return null
+}
 
 blogsRouter.get('/', async (_req, res) => {
   const blogs = await Blog.find({}).populate('user', {
@@ -15,15 +24,22 @@ blogsRouter.post('/', async (req, res) => {
   if (users.length === 0) {
     return res.status(422).json({ error: 'There are no users created' })
   }
+
+  const decodedToken = jwt.verify(getTokenFrom(req), process.env.SECRET)
+  if (!decodedToken.id) {
+    return response.status(401).json({ error: 'Invalid token' })
+  }
+
+  const tokenUser = users.find(u => u.id === decodedToken.id)
+
   // save the blog with an id reference to the user
-  const bodyWithUser = { ...req.body, user: users[0]._id }
+  const bodyWithUser = { ...req.body, user: tokenUser._id }
   const blog = new Blog(bodyWithUser)
   const savedBlog = await blog.save()
 
   // the other way around, update the user with a ref to the blog
-  const user = users[0]
-  user.blogs = user.blogs.concat(savedBlog._id)
-  await user.save()
+  tokenUser.blogs = tokenUser.blogs.concat(savedBlog._id)
+  await tokenUser.save()
 
   res.status(201).json(savedBlog)
 })
