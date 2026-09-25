@@ -2,59 +2,57 @@ const logger = require('./logger')
 const jwt = require('jsonwebtoken')
 const User = require('../models/user')
 
-const requestLogger = (request, _response, next) => {
-  logger.info('Method:', request.method)
-  logger.info('Path:  ', request.path)
-  logger.info('Body:  ', request.body)
+const requestLogger = (req, _res, next) => {
+  logger.info('Method:', req.method)
+  logger.info('Path:  ', req.path)
+  logger.info('Body:  ', req.body)
   logger.info('---')
   next()
 }
 
-const unknownEndpoint = (_request, response) => {
-  response.status(404).send({ error: 'Unknown endpoint' })
+const unknownEndpoint = (_req, res) => {
+  res.status(404).send({ error: 'Unknown endpoint' })
 }
 
-const errorHandler = (error, _request, response, next) => {
+const errorHandler = (error, _req, res, next) => {
   logger.error(error.message)
 
   if (error.name === 'CastError') {
-    return response.status(400).send({ error: 'Malformatted MongoDB id' })
+    return res.status(400).send({ error: 'Malformatted MongoDB id' })
   } else if (error.name === 'ValidationError') {
-    return response.status(400).json({ error: error.message })
+    return res.status(400).json({ error: error.message })
   } else if (
     error.name === 'MongoServerError' &&
     error.message.includes('E11000 duplicate key error')
   ) {
-    return response
-      .status(400)
-      .json({ error: 'Expected `username` to be unique' })
+    return res.status(400).json({ error: 'Expected `username` to be unique' })
   } else if (error.name === 'JsonWebTokenError') {
-    return response.status(401).json({ error: 'Invalid token' })
+    return res.status(401).json({ error: 'Invalid token' })
   }
   next(error)
 }
 
-const tokenExtractor = (request, _response, next) => {
-  const authorization = request.get('authorization')
+const tokenExtractor = (req, _res, next) => {
+  const authorization = req.get('authorization')
   if (authorization && authorization.startsWith('Bearer ')) {
-    request.token = authorization.replace('Bearer ', '')
+    req.token = authorization.replace('Bearer ', '')
   }
   next()
 }
 
-const userExtractor = async (request, response, next) => {
-  if (!request.token) {
-    return response.status(401).json({ error: 'No Authorization provided' })
+const userExtractor = async (req, res, next) => {
+  if (!req.token) {
+    return res.status(401).json({ error: 'No Authorization provided' })
   }
-  const decodedToken = jwt.verify(request.token, process.env.SECRET)
+  const decodedToken = jwt.verify(req.token, process.env.SECRET)
   if (!decodedToken.id) {
-    return response.status(401).json({ error: 'Invalid token' })
+    return res.status(401).json({ error: 'Invalid token' })
   }
   const user = await User.findById(decodedToken.id)
   if (!user) {
-    return response.status(401).json({ error: "User doesn't exists" })
+    return res.status(401).json({ error: "User doesn't exists" })
   }
-  request.user = user
+  req.user = user
   next()
 }
 
