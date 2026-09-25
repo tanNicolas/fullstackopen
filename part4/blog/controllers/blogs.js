@@ -20,17 +20,15 @@ blogsRouter.get('/', async (_req, res) => {
 })
 
 blogsRouter.post('/', async (req, res) => {
-  const users = await User.find({})
-  if (users.length === 0) {
-    return res.status(422).json({ error: 'There are no users created' })
-  }
-
   const decodedToken = jwt.verify(getTokenFrom(req), process.env.SECRET)
   if (!decodedToken.id) {
-    return response.status(401).json({ error: 'Invalid token' })
+    return res.status(401).json({ error: 'Invalid token' })
   }
 
-  const tokenUser = users.find(u => u.id === decodedToken.id)
+  const tokenUser = await User.findById(decodedToken.id)
+  if (!tokenUser) {
+    return res.status(401).json({ error: "User doesn't exists" })
+  }
 
   // save the blog with an id reference to the user
   const bodyWithUser = { ...req.body, user: tokenUser._id }
