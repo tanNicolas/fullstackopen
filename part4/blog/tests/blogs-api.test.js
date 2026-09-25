@@ -76,7 +76,7 @@ describe('integration tests', () => {
     assert.ok(response.body.every(b => mongoose.isObjectIdOrHexString(b.id)))
   })
 
-  test.only('a valid blog can be added', async () => {
+  test('a valid blog can be added', async () => {
     const newBlog = {
       title: 'Full Stack Open is really cool',
       author: 'Nicolas Gaete Tan',
@@ -85,10 +85,7 @@ describe('integration tests', () => {
     }
     const loginResponse = await api
       .post('/api/login')
-      .send({
-        username: 'root',
-        password: 'securePassword'
-      })
+      .send(rootUser)
       .expect(200)
 
     await api
@@ -105,33 +102,60 @@ describe('integration tests', () => {
   })
 
   test("a blog without a title can't be added", async () => {
+    const loginResponse = await api
+      .post('/api/login')
+      .send(rootUser)
+      .expect(200)
+
     const invalidBlog = {
       // title: 'Full Stack Open is really cool',
       author: 'Nicolas Gaete Tan',
       url: 'https://www.example.com',
       likes: 100
     }
-    await api.post('/api/blogs').send(invalidBlog).expect(400)
+    await api
+      .post('/api/blogs')
+      .set('Authorization', 'Bearer ' + loginResponse.body.token)
+      .send(invalidBlog)
+      .expect(400)
   })
 
   test("a blog without a url can't be added", async () => {
+    const loginResponse = await api
+      .post('/api/login')
+      .send(rootUser)
+      .expect(200)
+
     const invalidBlog = {
       title: 'Full Stack Open is really cool',
       author: 'Nicolas Gaete Tan',
       // url: 'https://www.example.com',
       likes: 100
     }
-    await api.post('/api/blogs').send(invalidBlog).expect(400)
+    await api
+      .post('/api/blogs')
+      .set('Authorization', 'Bearer ' + loginResponse.body.token)
+      .send(invalidBlog)
+      .expect(400)
   })
 
-  test('the creation of a blog without the likes field defaults to 0', async () => {
+  test.only('the creation of a blog without the likes field defaults to 0', async () => {
+    const loginResponse = await api
+      .post('/api/login')
+      .send(rootUser)
+      .expect(200)
+
     const blogMissingLikes = {
       title: 'Full Stack Open is really cool',
       author: 'Nicolas Gaete Tan',
       url: 'http://www.example.com'
       // likes: 100
     }
-    await api.post('/api/blogs').send(blogMissingLikes).expect(201)
+    await api
+      .post('/api/blogs')
+      .set('Authorization', 'Bearer ' + loginResponse.body.token)
+      .send(blogMissingLikes)
+      .expect(201)
 
     const response = await api.get('/api/blogs')
     const addedBlog = response.body.find(
