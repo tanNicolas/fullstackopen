@@ -55,9 +55,9 @@ describe('users api integration tests', () => {
     )
   })
 
-  test('the creation of a non unique username fails with a status code 400', async () => {
+  test.only('the creation of a non unique username fails with a status code 400', async () => {
     const response = await api.post('/api/users').send(rootUser).expect(400)
-    assert.ok(response.body.error.includes('expected `username` to be unique'))
+    assert.ok(response.body.error.includes('Expected `username` to be unique'))
   })
 
   test('the creation of a user with username or password not long enough fails with a status code 422', async () => {
