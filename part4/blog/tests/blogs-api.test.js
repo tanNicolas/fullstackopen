@@ -44,9 +44,19 @@ const rootUser = {
 describe('integration tests', () => {
   beforeEach(async () => {
     await Blog.deleteMany({})
-    await Blog.insertMany(initialBlogs)
     await User.deleteMany({})
-    await api.post('/api/users').send(rootUser).expect(201)
+    const createUserResponse = await api
+      .post('/api/users')
+      .send(rootUser)
+      .expect(201)
+
+    for (const blog of initialBlogs) {
+      const blogWithUser = new Blog({
+        ...blog,
+        user: createUserResponse.body.id
+      })
+      await blogWithUser.save()
+    }
   })
 
   test('blogs are returned as json', async () => {
@@ -164,10 +174,18 @@ describe('integration tests', () => {
     assert.strictEqual(addedBlog.likes, 0)
   })
 
-  test('a blog can be deleted', async () => {
+  test.only('a blog can be deleted', async () => {
+    const loginResponse = await api
+      .post('/api/login')
+      .send(rootUser)
+      .expect(200)
+
     const blogsAtStart = await api.get('/api/blogs')
     const blogToDelete = blogsAtStart.body[0]
-    await api.delete(`/api/blogs/${blogToDelete.id}`).expect(204)
+    await api
+      .delete(`/api/blogs/${blogToDelete.id}`)
+      .set('Authorization', 'Bearer ' + loginResponse.body.token)
+      .expect(204)
     const blogsAfterDelete = await api.get('/api/blogs')
     const ids = blogsAfterDelete.body.map(b => b.id)
     assert(!ids.includes(blogToDelete.id))
