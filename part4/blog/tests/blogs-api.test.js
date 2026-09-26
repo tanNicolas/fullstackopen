@@ -174,7 +174,7 @@ describe('integration tests', () => {
     assert.strictEqual(addedBlog.likes, 0)
   })
 
-  test.only('a blog can be deleted', async () => {
+  test('a blog can be deleted', async () => {
     const loginResponse = await api
       .post('/api/login')
       .send(rootUser)
@@ -192,10 +192,17 @@ describe('integration tests', () => {
     assert.strictEqual(blogsAfterDelete.body.length, initialBlogs.length - 1)
   })
 
-  test('a blog deletion with an invalid id fails with status 400', async () => {
+  test.only('a blog deletion with an invalid id fails with status 400', async () => {
+    const loginResponse = await api
+      .post('/api/login')
+      .send(rootUser)
+      .expect(200)
     const invalidId = '1'
     assert(!mongoose.isObjectIdOrHexString(invalidId))
-    await api.delete(`/api/blogs/${invalidId}`).expect(400)
+    await api
+      .delete(`/api/blogs/${invalidId}`)
+      .set('Authorization', 'Bearer ' + loginResponse.body.token)
+      .expect(400)
     const blogs = await api.get('/api/blogs')
     assert.strictEqual(blogs.body.length, initialBlogs.length)
   })
@@ -231,10 +238,17 @@ describe('integration tests', () => {
       .expect(400)
   })
 
-  test('an update of non existent blog fails with status 404', async () => {
+  test.only('an update of non existent blog fails with status 404', async () => {
     const blogs = await api.get('/api/blogs')
     const blogToDelete = blogs.body[0]
-    await api.delete(`/api/blogs/${blogToDelete.id}`).expect(204)
+    const loginResponse = await api
+      .post('/api/login')
+      .send(rootUser)
+      .expect(200)
+    await api
+      .delete(`/api/blogs/${blogToDelete.id}`)
+      .set('Authorization', 'Bearer ' + loginResponse.body.token)
+      .expect(204)
     await api
       .put(`/api/blogs/${blogToDelete.id}`)
       .send({ operation: 'add' })
