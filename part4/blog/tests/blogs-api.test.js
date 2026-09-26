@@ -174,6 +174,16 @@ describe('integration tests', () => {
     assert.strictEqual(addedBlog.likes, 0)
   })
 
+  test.only('the creation of a blog without auth fails with a status code 401', async () => {
+    const newBlog = {
+      title: 'Full Stack Open is really cool',
+      author: 'Nicolas Gaete Tan',
+      url: 'http://www.example.com',
+      likes: 100
+    }
+    await api.post('/api/blogs').send(newBlog).expect(401)
+  })
+
   test('a blog can be deleted', async () => {
     const loginResponse = await api
       .post('/api/login')
