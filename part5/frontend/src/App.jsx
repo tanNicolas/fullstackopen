@@ -7,6 +7,7 @@ import LoginForm from './components/LoginForm'
 import Logout from './components/Logout'
 import blogService from './services/blogs'
 import loginService from './services/login'
+import Toast from './components/Toast'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -17,6 +18,7 @@ const App = () => {
   const [title, setTitle] = useState('')
   const [author, setAuthor] = useState('')
   const [url, setUrl] = useState('')
+  const [toastMessage, setToast] = useState(null)
 
   useEffect(() => {
     blogService.getAll().then(blogs => setBlogs(blogs))
@@ -41,9 +43,9 @@ const App = () => {
       setUsername('')
       setPassword('')
     } catch {
-      setErrorMessage('Wrong credentials')
+      setToast('Wrong credentials', 'error-message')
       setTimeout(() => {
-        setErrorMessage(null)
+        setToast(null)
       }, 5000)
     }
   }
@@ -62,10 +64,17 @@ const App = () => {
     try {
       const createdBlog = await blogService.create(blogData)
       setBlogs(blogs.concat(createdBlog))
-    } catch {
-      setErrorMessage("Couldn' create Blog")
+      setToast(
+        `Blog added: ${createdBlog.title} by ${createdBlog.author}`,
+        'notification'
+      )
       setTimeout(() => {
-        setErrorMessage(null)
+        setToast(null)
+      }, 5000)
+    } catch {
+      setToast("Couldn' create Blog")
+      setTimeout(() => {
+        setToast(null)
       }, 5000)
     }
   }
@@ -74,7 +83,7 @@ const App = () => {
     return (
       <div>
         <h2>Log in to Blogs App</h2>
-        <ErrorMessage message={errorMessage} />
+        <Toast message={toastMessage} className="error-message" />
         <LoginForm
           username={username}
           setUsername={setUsername}
@@ -94,6 +103,7 @@ const App = () => {
       <Logout onClick={handleLogout} />
       <br></br>
       <h2>Create New Blog</h2>
+      <Toast message={toastMessage} className="notification" />
       <BlogForm
         title={title}
         setTitle={setTitle}
