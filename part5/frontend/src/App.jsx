@@ -14,6 +14,9 @@ const App = () => {
   const [password, setPassword] = useState('')
   const [user, setUser] = useState(null)
   const [errorMessage, setErrorMessage] = useState(null)
+  const [title, setTitle] = useState('')
+  const [author, setAuthor] = useState('')
+  const [url, setUrl] = useState('')
 
   useEffect(() => {
     blogService.getAll().then(blogs => setBlogs(blogs))
@@ -51,6 +54,11 @@ const App = () => {
     setUser(null)
   }
 
+  const handleBlogCreation = async event => {
+    event.preventDefault()
+    console.log('Blog creation')
+  }
+
   if (user === null) {
     return (
       <div>
@@ -75,7 +83,15 @@ const App = () => {
       <Logout onClick={handleLogout} />
       <br></br>
       <h2>Create New Blog</h2>
-      <BlogForm />
+      <BlogForm
+        title={title}
+        setTitle={setTitle}
+        author={author}
+        setAuthor={setAuthor}
+        url={url}
+        setUrl={setUrl}
+        handleBlogCreation={handleBlogCreation}
+      />
       <br></br>
       {blogs.map(blog => (
         <Blog key={blog.id} blog={blog} />
