@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import '../index.css'
 import Blog from './components/Blog'
 import BlogForm from './components/BlogForm'
-import ErrorMessage from './components/ErrorMessage'
 import LoginForm from './components/LoginForm'
 import Logout from './components/Logout'
 import blogService from './services/blogs'
@@ -14,7 +13,6 @@ const App = () => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [user, setUser] = useState(null)
-  const [errorMessage, setErrorMessage] = useState(null)
   const [title, setTitle] = useState('')
   const [author, setAuthor] = useState('')
   const [url, setUrl] = useState('')
