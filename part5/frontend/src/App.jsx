@@ -36,6 +36,7 @@ const App = () => {
     try {
       const user = await loginService.login({ username, password })
       window.localStorage.setItem('loggedBlogsAppUser', JSON.stringify(user))
+      blogService.setToken(user.token)
       setUser(user)
       setUsername('')
       setPassword('')
@@ -57,6 +58,16 @@ const App = () => {
   const handleBlogCreation = async event => {
     event.preventDefault()
     console.log('Blog creation')
+    const blogData = { title, author, url }
+    try {
+      const createdBlog = await blogService.create(blogData)
+      setBlogs(blogs.concat(createdBlog))
+    } catch {
+      setErrorMessage("Couldn' create Blog")
+      setTimeout(() => {
+        setErrorMessage(null)
+      }, 5000)
+    }
   }
 
   if (user === null) {
