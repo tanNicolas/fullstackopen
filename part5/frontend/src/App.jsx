@@ -3,6 +3,7 @@ import Blog from './components/Blog'
 import blogService from './services/blogs'
 import '../index.css'
 import LoginForm from './components/LoginForm'
+import loginService from './services/login'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -14,15 +15,34 @@ const App = () => {
     blogService.getAll().then(blogs => setBlogs(blogs))
   }, [])
 
+  const handleLogin = async event => {
+    event.preventDefault()
+
+    try {
+      const user = await loginService.login({ username, password })
+      setUser(user)
+      setUsername('')
+      setPassword('')
+    } catch {
+      console.log('Wrong credentials')
+      setTimeout(() => {
+        console.log(null)
+      }, 5000)
+    }
+    console.log('Yes!')
+  }
+
   if (user === null) {
     return (
       <div>
-        <h2>Log in to application</h2>
+        <h2>Log in to Blogs App</h2>
         <LoginForm
           username={username}
           setUsername={setUsername}
           password={password}
           setPassword={setPassword}
+          loginService={loginService}
+          handleLogin={handleLogin}
         />
       </div>
     )

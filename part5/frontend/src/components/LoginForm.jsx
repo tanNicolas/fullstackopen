@@ -1,13 +1,16 @@
-const LoginForm = ({ username, setUsername, password, setPassword }) => {
-  const handleLogin = event => {
-    event.preventDefault()
-  }
+const LoginForm = ({
+  username,
+  setUsername,
+  password,
+  setPassword,
+  handleLogin
+}) => {
 
   return (
     <form onSubmit={handleLogin}>
       <div>
         <label>
-          username
+          Username
           <input
             type="text"
             value={username}
@@ -17,7 +20,7 @@ const LoginForm = ({ username, setUsername, password, setPassword }) => {
       </div>
       <div>
         <label>
-          password
+          Password
           <input
             type="password"
             value={password}
@@ -25,7 +28,7 @@ const LoginForm = ({ username, setUsername, password, setPassword }) => {
           />
         </label>
       </div>
-      <button type="submit">login</button>
+      <button type="submit">Login</button>
     </form>
   )
 }
