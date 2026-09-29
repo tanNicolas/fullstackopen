@@ -6,6 +6,7 @@ import LoginForm from './components/LoginForm'
 import loginService from './services/login'
 import ErrorMessage from './components/ErrorMessage'
 import Logout from './components/Logout'
+import BlogForm from './components/BlogForm'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -69,10 +70,13 @@ const App = () => {
 
   return (
     <div>
-      <h2>blogs</h2>
+      <h2>Blogs</h2>
       <div>{user.name} is logged in</div>
-      <Logout onClick={handleLogout}/>
-      <br />
+      <Logout onClick={handleLogout} />
+      <br></br>
+      <h2>Create New Blog</h2>
+      <BlogForm />
+      <br></br>
       {blogs.map(blog => (
         <Blog key={blog.id} blog={blog} />
       ))}
