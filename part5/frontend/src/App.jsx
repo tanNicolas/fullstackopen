@@ -5,6 +5,7 @@ import '../index.css'
 import LoginForm from './components/LoginForm'
 import loginService from './services/login'
 import ErrorMessage from './components/ErrorMessage'
+import Logout from './components/Logout'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -42,6 +43,13 @@ const App = () => {
     }
   }
 
+  const handleLogout = event => {
+    event.preventDefault()
+    console.log('Logging out')
+    window.localStorage.removeItem('loggedBlogsAppUser')
+    setUser(null)
+  }
+
   if (user === null) {
     return (
       <div>
@@ -63,6 +71,7 @@ const App = () => {
     <div>
       <h2>blogs</h2>
       <div>{user.name} is logged in</div>
+      <Logout onClick={handleLogout}/>
       <br />
       {blogs.map(blog => (
         <Blog key={blog.id} blog={blog} />
