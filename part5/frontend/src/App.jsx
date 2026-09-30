@@ -18,7 +18,6 @@ const App = () => {
   const [author, setAuthor] = useState('')
   const [url, setUrl] = useState('')
   const [toast, setToast] = useState({ message: null, type: null })
-  const [blogFormVisible, setBlogFormVisible] = useState(false)
 
   const toastDuration = 3500
   const showToast = (message, type) => {
