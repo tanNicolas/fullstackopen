@@ -17,6 +17,7 @@ const App = () => {
   const [author, setAuthor] = useState('')
   const [url, setUrl] = useState('')
   const [toast, setToast] = useState({ message: null, type: null })
+  const [blogFormVisible, setBlogFormVisible] = useState(false)
 
   const toastDuration = 3500
   const showToast = (message, type) => {
@@ -76,6 +77,33 @@ const App = () => {
     }
   }
 
+  const blogForm = () => {
+    const hideWhenVisible = { display: blogFormVisible ? 'none' : '' }
+    const showWhenVisible = { display: blogFormVisible ? '' : 'none' }
+    return (
+      <>
+        <div style={hideWhenVisible}>
+          <button onClick={() => setBlogFormVisible(true)}>
+            Create New Blog
+          </button>
+        </div>
+        <div style={showWhenVisible}>
+          <h2>Create New Blog</h2>
+          <BlogForm
+            title={title}
+            setTitle={setTitle}
+            author={author}
+            setAuthor={setAuthor}
+            url={url}
+            setUrl={setUrl}
+            handleBlogCreation={handleBlogCreation}
+          />
+          <button onClick={() => setBlogFormVisible(false)}>Cancel</button>
+        </div>
+      </>
+    )
+  }
+
   if (user === null) {
     return (
       <div>
@@ -98,18 +126,9 @@ const App = () => {
       <h2>Blogs</h2>
       <div>{user.name} is logged in</div>
       <Logout onClick={handleLogout} />
-      <br></br>
       <Toast toast={toast} />
-      <h2>Create New Blog</h2>
-      <BlogForm
-        title={title}
-        setTitle={setTitle}
-        author={author}
-        setAuthor={setAuthor}
-        url={url}
-        setUrl={setUrl}
-        handleBlogCreation={handleBlogCreation}
-      />
+      <br></br>
+      {blogForm()}
       <br></br>
       {blogs.map(blog => (
         <Blog key={blog.id} blog={blog} />
