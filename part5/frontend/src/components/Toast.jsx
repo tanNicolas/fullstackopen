@@ -1,9 +1,9 @@
-const Toast = ({ message, className }) => {
-  if (message === null) {
+const Toast = ({ toast }) => {
+  if (toast.message === null) {
     return null
   }
 
-  return <div className={className}>{message}</div>
+  return <div className={toast.type}>{toast.message}</div>
 }
 
 export default Toast

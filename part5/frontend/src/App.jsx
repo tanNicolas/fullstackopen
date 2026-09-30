@@ -16,14 +16,13 @@ const App = () => {
   const [title, setTitle] = useState('')
   const [author, setAuthor] = useState('')
   const [url, setUrl] = useState('')
-  const [toastNotification, setToastNotification] = useState(null)
-  const [toastError, setToastError] = useState(null)
+  const [toast, setToast] = useState({ message: null, type: null })
 
   const toastDuration = 3500
-  const showToast = (setter, message) => {
-    setter(message)
+  const showToast = (message, type) => {
+    setToast({ message, type })
     setTimeout(() => {
-      setter(null)
+      setToast({ message: null, type: null })
     }, toastDuration)
   }
 
@@ -50,7 +49,7 @@ const App = () => {
       setUsername('')
       setPassword('')
     } catch {
-      showToast(setToastError, 'Wrong credentials')
+      showToast('Wrong credentials', 'error-message')
     }
   }
 
@@ -69,14 +68,11 @@ const App = () => {
       const createdBlog = await blogService.create(blogData)
       setBlogs(blogs.concat(createdBlog))
       showToast(
-        setToastNotification,
-        `Blog added: ${createdBlog.title} by ${createdBlog.author}`
+        `Blog added: ${createdBlog.title} by ${createdBlog.author}`,
+        'notification'
       )
     } catch {
-      showToast(
-        setToastError,
-        "Couldn't add Blog"
-      )
+      showToast("Couldn't add Blog", 'error-message')
     }
   }
 
@@ -84,7 +80,7 @@ const App = () => {
     return (
       <div>
         <h2>Log in to Blogs App</h2>
-        <Toast message={toastError} className="error-message" />
+        <Toast toast={toast} />
         <LoginForm
           username={username}
           setUsername={setUsername}
@@ -103,8 +99,7 @@ const App = () => {
       <div>{user.name} is logged in</div>
       <Logout onClick={handleLogout} />
       <br></br>
-      <Toast message={toastNotification} className="notification" />
-      <Toast message={toastError} className="error-message" />
+      <Toast toast={toast} />
       <h2>Create New Blog</h2>
       <BlogForm
         title={title}
