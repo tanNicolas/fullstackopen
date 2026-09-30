@@ -16,7 +16,16 @@ const App = () => {
   const [title, setTitle] = useState('')
   const [author, setAuthor] = useState('')
   const [url, setUrl] = useState('')
-  const [toastMessage, setToast] = useState(null)
+  const [toastNotification, setToastNotification] = useState(null)
+  const [toastError, setToastError] = useState(null)
+
+  const toastDuration = 3500
+  const showToast = (setter, message) => {
+    setter(message)
+    setTimeout(() => {
+      setter(null)
+    }, toastDuration)
+  }
 
   useEffect(() => {
     blogService.getAll().then(blogs => setBlogs(blogs))
@@ -41,10 +50,7 @@ const App = () => {
       setUsername('')
       setPassword('')
     } catch {
-      setToast('Wrong credentials', 'error-message')
-      setTimeout(() => {
-        setToast(null)
-      }, 5000)
+      showToast(setToastError, 'Wrong credentials')
     }
   }
 
@@ -62,18 +68,15 @@ const App = () => {
     try {
       const createdBlog = await blogService.create(blogData)
       setBlogs(blogs.concat(createdBlog))
-      setToast(
-        `Blog added: ${createdBlog.title} by ${createdBlog.author}`,
-        'notification'
+      showToast(
+        setToastNotification,
+        `Blog added: ${createdBlog.title} by ${createdBlog.author}`
       )
-      setTimeout(() => {
-        setToast(null)
-      }, 5000)
     } catch {
-      setToast("Couldn' create Blog")
-      setTimeout(() => {
-        setToast(null)
-      }, 5000)
+      showToast(
+        setToastError,
+        "Couldn't add Blog"
+      )
     }
   }
 
@@ -81,7 +84,7 @@ const App = () => {
     return (
       <div>
         <h2>Log in to Blogs App</h2>
-        <Toast message={toastMessage} className="error-message" />
+        <Toast message={toastError} className="error-message" />
         <LoginForm
           username={username}
           setUsername={setUsername}
@@ -100,8 +103,9 @@ const App = () => {
       <div>{user.name} is logged in</div>
       <Logout onClick={handleLogout} />
       <br></br>
+      <Toast message={toastNotification} className="notification" />
+      <Toast message={toastError} className="error-message" />
       <h2>Create New Blog</h2>
-      <Toast message={toastMessage} className="notification" />
       <BlogForm
         title={title}
         setTitle={setTitle}
