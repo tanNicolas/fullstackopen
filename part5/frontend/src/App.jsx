@@ -97,10 +97,10 @@ const App = () => {
   return (
     <div>
       <h2>Blogs</h2>
-      <div>{user.name} is logged in</div>
-      <Logout onClick={handleLogout} />
       <Toast toast={toast} />
-      <br></br>
+      <div id="logged-user">
+        {user.name} is logged in <Logout onClick={handleLogout} />
+      </div>
       <Togglable buttonLabel="Create New Blog">
         <h2>Create New Blog</h2>
         <BlogForm
@@ -113,10 +113,11 @@ const App = () => {
           handleBlogCreation={handleBlogCreation}
         />
       </Togglable>
-      <br></br>
-      {blogs.map(blog => (
-        <Blog key={blog.id} blog={blog} />
-      ))}
+      <div id="blogs">
+        {blogs.map(blog => (
+          <Blog key={blog.id} blog={blog} />
+        ))}
+      </div>
     </div>
   )
 }

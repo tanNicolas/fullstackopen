@@ -21,3 +21,20 @@ div.notification {
   padding: 10px;
   margin-bottom: 10px;
 }
+
+input {
+  margin-left: 5px;
+  margin-top: 5px;
+}
+
+button {
+  margin-top: 5px;
+}
+
+div#blogs {
+  margin-top: 20px;
+}
+
+div#logged-user {
+  margin-bottom: 20px;
+}
