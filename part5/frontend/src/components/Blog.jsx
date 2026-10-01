@@ -1,4 +1,12 @@
+import { useState } from 'react'
+
 const Blog = ({ blog }) => {
+  const [isExpanded, setIsExpanded] = useState(false)
+
+  const toggleVisibility = () => {
+    setIsExpanded(!isExpanded)
+  }
+
   const blogStyle = {
     paddingTop: 10,
     paddingLeft: 2,
@@ -9,6 +17,10 @@ const Blog = ({ blog }) => {
   return (
     <div style={blogStyle}>
       {blog.title} {blog.author}
+      <button onClick={toggleVisibility}>{isExpanded ? 'hide' : 'view'}</button>
+      {isExpanded && <div>{blog.url}</div>}
+      {isExpanded && <div>Likes {blog.likes}<button>Like</button></div>}
+      {isExpanded && <div>{blog.user.name}</div>}
     </div>
   )
 }
