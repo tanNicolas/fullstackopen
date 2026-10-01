@@ -88,7 +88,7 @@ const App = () => {
       <h2>Blogs</h2>
       <Toast toast={toast} />
       <div>
-        {user.name} is logged in <Logout onClick={handleLogout} />
+        {user.name} is logged in<Logout onClick={handleLogout} />
       </div>
       <br />
       <Togglable buttonLabel="Create New Blog">

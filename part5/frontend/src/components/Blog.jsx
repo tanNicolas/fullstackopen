@@ -16,7 +16,7 @@ const Blog = ({ blog }) => {
   }
   return (
     <div style={blogStyle}>
-      {blog.title} {blog.author}
+      {blog.title} - {blog.author}
       <button onClick={toggleVisibility}>{isExpanded ? 'hide' : 'view'}</button>
       {isExpanded && (
         <div>
