@@ -30,11 +30,3 @@ input {
 button {
   margin-top: 5px;
 }
-
-div#blogs {
-  margin-top: 20px;
-}
-
-div#logged-user {
-  margin-bottom: 20px;
-}
