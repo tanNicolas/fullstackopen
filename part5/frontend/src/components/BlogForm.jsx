@@ -28,6 +28,7 @@ const BlogForm = ({ showToast, onBlogCreated }) => {
             type="text"
             value={title}
             onChange={({ target }) => setTitle(target.value)}
+            required
           />
         </label>
       </div>
@@ -48,6 +49,7 @@ const BlogForm = ({ showToast, onBlogCreated }) => {
             type="url"
             value={url}
             onChange={({ target }) => setUrl(target.value)}
+            required
           />
         </label>
       </div>
