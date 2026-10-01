@@ -1,14 +1,23 @@
-const BlogForm = ({
-  handleBlogCreation,
-  title,
-  setTitle,
-  author,
-  setAuthor,
-  url,
-  setUrl
-}) => {
+import { useState } from 'react'
+import blogService from '../services/blogs'
+
+const BlogForm = ({ showToast, onBlogCreated }) => {
+  const [title, setTitle] = useState('')
+  const [author, setAuthor] = useState('')
+  const [url, setUrl] = useState('')
+
+  const addBlog = async event => {
+    event.preventDefault()
+    try {
+      const createdBlog = await blogService.create({ title, author, url })
+      onBlogCreated(createdBlog)
+    } catch {
+      showToast("Couldn't add Blog", 'error-message')
+    }
+  }
+
   return (
-    <form onSubmit={handleBlogCreation}>
+    <form onSubmit={addBlog}>
       <div>
         <label>
           title

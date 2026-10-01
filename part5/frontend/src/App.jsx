@@ -14,9 +14,6 @@ const App = () => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [user, setUser] = useState(null)
-  const [title, setTitle] = useState('')
-  const [author, setAuthor] = useState('')
-  const [url, setUrl] = useState('')
   const [toast, setToast] = useState({ message: null, type: null })
 
   const toastDuration = 3500
@@ -61,20 +58,12 @@ const App = () => {
     setUser(null)
   }
 
-  const handleBlogCreation = async event => {
-    event.preventDefault()
-    console.log('Blog creation')
-    const blogData = { title, author, url }
-    try {
-      const createdBlog = await blogService.create(blogData)
-      setBlogs(blogs.concat(createdBlog))
-      showToast(
-        `Blog added: ${createdBlog.title} by ${createdBlog.author}`,
-        'notification'
-      )
-    } catch {
-      showToast("Couldn't add Blog", 'error-message')
-    }
+  const handleBlogCreated = createdBlog => {
+    setBlogs(blogs.concat(createdBlog))
+    showToast(
+      `Blog added: ${createdBlog.title} by ${createdBlog.author}`,
+      'notification'
+    )
   }
 
   if (user === null) {
@@ -104,15 +93,7 @@ const App = () => {
       <br />
       <Togglable buttonLabel="Create New Blog">
         <h2>Create New Blog</h2>
-        <BlogForm
-          title={title}
-          setTitle={setTitle}
-          author={author}
-          setAuthor={setAuthor}
-          url={url}
-          setUrl={setUrl}
-          handleBlogCreation={handleBlogCreation}
-        />
+        <BlogForm showToast={showToast} onBlogCreated={handleBlogCreated} />
       </Togglable>
       <br />
       <div>
