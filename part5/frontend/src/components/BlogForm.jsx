@@ -11,6 +11,9 @@ const BlogForm = ({ showToast, onBlogCreated }) => {
     try {
       const createdBlog = await blogService.create({ title, author, url })
       onBlogCreated(createdBlog)
+      setTitle('')
+      setAuthor('')
+      setUrl('')
     } catch {
       showToast("Couldn't add Blog", 'error-message')
     }
@@ -42,7 +45,7 @@ const BlogForm = ({ showToast, onBlogCreated }) => {
         <label>
           url
           <input
-            type="text"
+            type="url"
             value={url}
             onChange={({ target }) => setUrl(target.value)}
           />
