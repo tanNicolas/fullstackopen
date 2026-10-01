@@ -18,8 +18,17 @@ const Blog = ({ blog }) => {
     <div style={blogStyle}>
       {blog.title} {blog.author}
       <button onClick={toggleVisibility}>{isExpanded ? 'hide' : 'view'}</button>
-      {isExpanded && <div>{blog.url}</div>}
-      {isExpanded && <div>Likes {blog.likes}<button>Like</button></div>}
+      {isExpanded && (
+        <div>
+          <a href={blog.url} target='_blank'>{blog.url}</a>
+        </div>
+      )}
+      {isExpanded && (
+        <div>
+          Likes {blog.likes}
+          <button>like</button>
+        </div>
+      )}
       {isExpanded && <div>{blog.user.name}</div>}
     </div>
   )
