@@ -1,10 +1,22 @@
 import { useState } from 'react'
+import blogService from '../services/blogs'
 
 const Blog = ({ blog }) => {
   const [isExpanded, setIsExpanded] = useState(false)
 
   const toggleVisibility = () => {
     setIsExpanded(!isExpanded)
+    // console.log(blog)
+  }
+
+  const likeBlog = async () => {
+    const updatedBlog = {
+      ...blog,
+      user: blog.user.id,
+      likes: blog.likes + 1
+    }
+    const response = await blogService.updateLikes(updatedBlog)
+    console.log(response)
   }
 
   const blogStyle = {
@@ -20,13 +32,15 @@ const Blog = ({ blog }) => {
       <button onClick={toggleVisibility}>{isExpanded ? 'hide' : 'view'}</button>
       {isExpanded && (
         <div>
-          <a href={blog.url} target='_blank'>{blog.url}</a>
+          <a href={blog.url} target="_blank">
+            {blog.url}
+          </a>
         </div>
       )}
       {isExpanded && (
         <div>
           Likes {blog.likes}
-          <button>like</button>
+          <button onClick={likeBlog}>like</button>
         </div>
       )}
       {isExpanded && <div>{blog.user.name}</div>}
