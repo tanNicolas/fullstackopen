@@ -1,7 +1,5 @@
 const blogsRouter = require('express').Router()
 const Blog = require('../models/blog')
-const User = require('../models/user')
-const jwt = require('jsonwebtoken')
 const middleware = require('../utils/middleware')
 
 blogsRouter.get('/', async (_req, res) => {
@@ -41,23 +39,7 @@ blogsRouter.put('/:id', async (req, res) => {
   if (!blog) {
     return res.status(404).end()
   }
-  const { operation } = req.body
-  if (!operation) {
-    return res
-      .status(400)
-      .json({ error: 'Need to submit an operation property' })
-  }
-  const allowedOperations = ['add', 'remove']
-  if (!allowedOperations.includes(operation)) {
-    return res
-      .status(400)
-      .json({ error: "operation property can be either 'add' or 'remove'" })
-  }
-  if (operation === 'add') {
-    blog.likes++
-  } else if (operation === 'remove') {
-    blog.likes--
-  }
+  blog.set({ ...req.body })
   const updatedBlog = await blog.save()
   res.json(updatedBlog)
 })
