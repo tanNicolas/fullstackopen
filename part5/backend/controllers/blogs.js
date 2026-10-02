@@ -34,7 +34,7 @@ blogsRouter.delete('/:id', middleware.userExtractor, async (req, res) => {
   res.status(204).end() // 204 response anyways
 })
 
-blogsRouter.put('/:id', async (req, res) => {
+blogsRouter.put('/:id', middleware.userExtractor, async (req, res) => {
   const blog = await Blog.findById(req.params.id)
   if (!blog) {
     return res.status(404).end()
