@@ -149,7 +149,7 @@ describe('integration tests', () => {
       .expect(400)
   })
 
-  test.only('the creation of a blog without the likes field defaults to 0', async () => {
+  test('the creation of a blog without the likes field defaults to 0', async () => {
     const loginResponse = await api
       .post('/api/login')
       .send(rootUser)
@@ -174,7 +174,7 @@ describe('integration tests', () => {
     assert.strictEqual(addedBlog.likes, 0)
   })
 
-  test.only('the creation of a blog without auth fails with a status code 401', async () => {
+  test('the creation of a blog without auth fails with a status code 401', async () => {
     const newBlog = {
       title: 'Full Stack Open is really cool',
       author: 'Nicolas Gaete Tan',
@@ -202,7 +202,7 @@ describe('integration tests', () => {
     assert.strictEqual(blogsAfterDelete.body.length, initialBlogs.length - 1)
   })
 
-  test.only('a blog deletion with an invalid id fails with status 400', async () => {
+  test('a blog deletion with an invalid id fails with status 400', async () => {
     const loginResponse = await api
       .post('/api/login')
       .send(rootUser)
@@ -221,9 +221,10 @@ describe('integration tests', () => {
     const blogs = await api.get('/api/blogs')
     const blogToUpdate = blogs.body[0]
     const likesBeforeUpdate = blogToUpdate.likes
+    console.log(blogToUpdate)
     const response = await api
       .put(`/api/blogs/${blogToUpdate.id}`)
-      .send({ operation: 'add' })
+      .send({ likes: likesBeforeUpdate + 1 })
       .expect(200)
     assert.strictEqual(response.body.likes, likesBeforeUpdate + 1)
   })
@@ -234,7 +235,7 @@ describe('integration tests', () => {
     const likesBeforeUpdate = blogToUpdate.likes
     const response = await api
       .put(`/api/blogs/${blogToUpdate.id}`)
-      .send({ operation: 'remove' })
+      .send({ likes: likesBeforeUpdate - 1 })
       .expect(200)
     assert.strictEqual(response.body.likes, likesBeforeUpdate - 1)
   })
@@ -248,7 +249,7 @@ describe('integration tests', () => {
       .expect(400)
   })
 
-  test.only('an update of non existent blog fails with status 404', async () => {
+  test('an update of non existent blog fails with status 404', async () => {
     const blogs = await api.get('/api/blogs')
     const blogToDelete = blogs.body[0]
     const loginResponse = await api
