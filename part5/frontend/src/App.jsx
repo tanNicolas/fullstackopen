@@ -66,7 +66,14 @@ const App = () => {
       likes: likedBlog.likes + 1
     }
     const response = await blogService.updateBlog(updatedBlog)
-    setBlogs(blogs.map(b => b.id === response.id ? response : b))
+    response.user = likedBlog.user
+    // in the db blog.user is just a mongoid -> eg. 6ab7ebdd10756d4ef4de17a0
+    // in the Blog component we are showing blog.user.name that breaks
+    // line 69 is because likedBlog was already wellformed like this
+    // { username: "root", name: "Nicolas Gaete Tan", id: "6ab7ebdd10756d4ef4de17a0" }
+
+
+    setBlogs(blogs.map(b => (b.id === response.id ? response : b)))
     // "for each blog b: if its id matches the response's id, use the response, otherwise keep the original blog."
   }
 
