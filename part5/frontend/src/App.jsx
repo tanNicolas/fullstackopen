@@ -59,6 +59,17 @@ const App = () => {
     setUser(null)
   }
 
+  const handleLike = async likedBlog => {
+    let updatedBlog = {
+      ...likedBlog,
+      user: likedBlog.user.id,
+      likes: likedBlog.likes + 1
+    }
+    const response = await blogService.updateBlog(updatedBlog)
+    setBlogs(blogs.map(b => b.id === response.id ? response : b))
+    // "for each blog b: if its id matches the response's id, use the response, otherwise keep the original blog."
+  }
+
   const handleBlogCreated = createdBlog => {
     setBlogs(blogs.concat(createdBlog))
     showToast(
@@ -89,7 +100,8 @@ const App = () => {
       <h2>Blogs</h2>
       <Toast toast={toast} />
       <div>
-        {user.name} is logged in<Logout onClick={handleLogout} />
+        {user.name} is logged in
+        <Logout onClick={handleLogout} />
       </div>
       <br />
       <Togglable buttonLabel="Create New Blog">
@@ -99,7 +111,7 @@ const App = () => {
       <br />
       <div>
         {blogs.map(blog => (
-          <Blog key={blog.id} blog={blog} />
+          <Blog key={blog.id} blog={blog} onBlogLiked={handleLike} />
         ))}
       </div>
     </div>

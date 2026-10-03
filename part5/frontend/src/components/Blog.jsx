@@ -1,22 +1,11 @@
 import { useState } from 'react'
 import blogService from '../services/blogs'
 
-const Blog = ({ blog }) => {
+const Blog = ({ blog, onBlogLiked }) => {
   const [isExpanded, setIsExpanded] = useState(false)
 
   const toggleVisibility = () => {
     setIsExpanded(!isExpanded)
-    // console.log(blog)
-  }
-
-  const likeBlog = async () => {
-    const updatedBlog = {
-      ...blog,
-      user: blog.user.id,
-      likes: blog.likes + 1
-    }
-    const response = await blogService.updateLikes(updatedBlog)
-    console.log(response)
   }
 
   const blogStyle = {
@@ -40,7 +29,7 @@ const Blog = ({ blog }) => {
       {isExpanded && (
         <div>
           Likes {blog.likes}
-          <button onClick={likeBlog}>like</button>
+          <button onClick={() => onBlogLiked(blog)}>like</button>
         </div>
       )}
       {isExpanded && <div>{blog.user.name}</div>}
