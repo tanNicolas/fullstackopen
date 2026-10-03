@@ -9,11 +9,11 @@ const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
   }
 
   const blogStyle = {
-    paddingTop: 10,
-    paddingLeft: 2,
+    padding: 10,
     border: 'solid',
     borderWidth: 1,
-    marginBottom: 5
+    marginBottom: 5,
+    borderRadius: 5
   }
   return (
     <div style={blogStyle}>
