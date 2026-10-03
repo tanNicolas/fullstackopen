@@ -72,7 +72,6 @@ const App = () => {
     // line 69 is because likedBlog was already wellformed like this
     // { username: "root", name: "Nicolas Gaete Tan", id: "6ab7ebdd10756d4ef4de17a0" }
 
-
     setBlogs(blogs.map(b => (b.id === response.id ? response : b)))
     // "for each blog b: if its id matches the response's id, use the response, otherwise keep the original blog."
   }
@@ -117,9 +116,11 @@ const App = () => {
       </Togglable>
       <br />
       <div>
-        {blogs.map(blog => (
-          <Blog key={blog.id} blog={blog} onBlogLiked={handleLike} />
-        ))}
+        {blogs
+          .sort((a, b) => b.likes - a.likes)
+          .map(blog => (
+            <Blog key={blog.id} blog={blog} onBlogLiked={handleLike} />
+          ))}
       </div>
     </div>
   )
