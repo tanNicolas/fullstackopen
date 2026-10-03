@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import blogService from '../services/blogs'
 
 const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
   const [isExpanded, setIsExpanded] = useState(false)

@@ -15,7 +15,7 @@ const BlogForm = ({ showToast, onBlogCreated }) => {
       setAuthor('')
       setUrl('')
     } catch {
-      showToast("Couldn't add Blog", 'error-message')
+      showToast('Couldn\'t add Blog', 'error-message')
     }
   }
 

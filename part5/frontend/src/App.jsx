@@ -82,10 +82,10 @@ const App = () => {
     )
     if (!isConfirmed) return
     try {
-      const response = await blogService.deleteBlog(blogToDelete.id)
+      await blogService.deleteBlog(blogToDelete.id)
       setBlogs(blogs.filter(b => b.id !== blogToDelete.id))
     } catch {
-      showToast("Couldn't delete blog")
+      showToast('Couldn\'t delete blog')
     }
   }
 
