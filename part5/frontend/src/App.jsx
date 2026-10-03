@@ -76,9 +76,17 @@ const App = () => {
     // "for each blog b: if its id matches the response's id, use the response, otherwise keep the original blog."
   }
 
-  const handleDelete = async deletedBlog => {
-    // response = await blogService.deleteBlog(deletedBlog)
-    console.log(deletedBlog)
+  const handleDelete = async blogToDelete => {
+    const isConfirmed = window.confirm(
+      `Remove Blog ${blogToDelete.title} by ${blogToDelete.author}`
+    )
+    if (!isConfirmed) return
+    try {
+      const response = await blogService.deleteBlog(blogToDelete.id)
+      setBlogs(blogs.filter(b => b.id !== blogToDelete.id))
+    } catch {
+      showToast("Couldn't delete blog")
+    }
   }
 
   const handleBlogCreated = createdBlog => {
@@ -129,6 +137,7 @@ const App = () => {
               blog={blog}
               onBlogLiked={handleLike}
               user={user}
+              onBlogDeleted={handleDelete}
             />
           ))}
       </div>

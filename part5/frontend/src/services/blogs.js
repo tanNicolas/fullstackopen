@@ -36,8 +36,7 @@ const deleteBlog = async id => {
   const config = {
     headers: { Authorization: token }
   }
-  const response = await axios.delete(`${baseUrl}/${id}`, config)
-  return response
+  return await axios.delete(`${baseUrl}/${id}`, config)
 }
 
 export default { getAll, create, setToken, updateBlog, deleteBlog }

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import blogService from '../services/blogs'
 
-const Blog = ({ blog, onBlogLiked, user }) => {
+const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
   const [isExpanded, setIsExpanded] = useState(false)
 
   const toggleVisibility = () => {
@@ -33,7 +33,9 @@ const Blog = ({ blog, onBlogLiked, user }) => {
         </div>
       )}
       {isExpanded && <div>{blog.user.name}</div>}
-      {isExpanded && blog.user.username === user.username && <button>Delete</button>}
+      {isExpanded && blog.user.username === user.username && (
+        <button onClick={() => onBlogDeleted(blog)}>remove</button>
+      )}
     </div>
   )
 }
