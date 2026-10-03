@@ -76,6 +76,11 @@ const App = () => {
     // "for each blog b: if its id matches the response's id, use the response, otherwise keep the original blog."
   }
 
+  const handleDelete = async deletedBlog => {
+    // response = await blogService.deleteBlog(deletedBlog)
+    console.log(deletedBlog)
+  }
+
   const handleBlogCreated = createdBlog => {
     setBlogs(blogs.concat(createdBlog))
     showToast(
@@ -119,7 +124,12 @@ const App = () => {
         {blogs
           .sort((a, b) => b.likes - a.likes)
           .map(blog => (
-            <Blog key={blog.id} blog={blog} onBlogLiked={handleLike} />
+            <Blog
+              key={blog.id}
+              blog={blog}
+              onBlogLiked={handleLike}
+              user={user}
+            />
           ))}
       </div>
     </div>
