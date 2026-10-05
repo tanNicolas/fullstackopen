@@ -50,3 +50,19 @@ test('url and likes are rendered after the button view is cliked', async () => {
   const elementByLikes = screen.queryByText(`Likes ${blog.likes}`)
   expect(elementByLikes).toBeDefined()
 })
+
+test('clicking the like button twice calls the event handler twice aswell', async () => {
+  const mockHandler = vi.fn()
+  render(<Blog blog={blog} user={user} onBlogLiked={mockHandler} />)
+  const testUser = userEvent.setup()
+
+  const button = screen.queryByText('view')
+  await testUser.click(button)
+
+  const likeButton = screen.getByRole('button', { name: 'like' })
+
+  await testUser.click(likeButton)
+  await testUser.click(likeButton)
+
+  expect(mockHandler.mock.calls).toHaveLength(2)
+})
