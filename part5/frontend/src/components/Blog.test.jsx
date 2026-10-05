@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import Blog from './Blog'
+import userEvent from '@testing-library/user-event'
 
 const blog = {
   _id: '5a422aa71b54a676234d17f8',
@@ -34,4 +35,18 @@ test('renders title and author but not url nor likes', () => {
 
   const elementByLikes = screen.queryByText(`Likes ${blog.likes}`)
   expect(elementByLikes).toBeNull()
+})
+
+test('url and likes are rendered after the button view is cliked', async () => {
+  render(<Blog blog={blog} user={user} />)
+
+  const testUser = userEvent.setup()
+  const button = screen.queryByText('view')
+  await testUser.click(button)
+
+  const elementByUrl = screen.queryByText(blog.url)
+  expect(elementByUrl).toBeDefined()
+
+  const elementByLikes = screen.queryByText(`Likes ${blog.likes}`)
+  expect(elementByLikes).toBeDefined()
 })
