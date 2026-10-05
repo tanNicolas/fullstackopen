@@ -31,6 +31,6 @@ test('renders title and author but not url nor likes', () => {
   const elementByUrl = screen.queryByText(blog.url)
   expect(elementByUrl).toBeNull()
 
-  const elementByLikes = screen.queryByText(blog.likes)
+  const elementByLikes = screen.queryByText(`Likes ${blog.likes}`)
   expect(elementByLikes).toBeNull()
 })
