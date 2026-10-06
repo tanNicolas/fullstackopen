@@ -53,5 +53,19 @@ describe('Blogs App', () => {
         'Blog added: Canonical string reduction by Edsger W. Dijkstra'
       )
     })
+
+    test('a created blog can be liked', async ({ page }) => {
+      await createBlog(
+        page,
+        'Canonical string reduction',
+        'Edsger W. Dijkstra',
+        'http://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html'
+      )
+      await page.getByRole('button', { name: 'view' }).click()
+      const likesLocator = page.locator('span.likes-count')
+      const initialLikes = await likesLocator.textContent()
+      await page.getByRole('button', { name: 'like' }).click()
+      await expect(likesLocator).toHaveText(`${Number(initialLikes) + 1}`)
+    })
   })
 })

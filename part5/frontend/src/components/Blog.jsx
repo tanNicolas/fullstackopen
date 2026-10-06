@@ -27,7 +27,7 @@ const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
       )}
       {isExpanded && (
         <div>
-          Likes {blog.likes}
+          Likes <span className="likes-count">{blog.likes}</span>
           <button onClick={() => onBlogLiked(blog)}>like</button>
         </div>
       )}
