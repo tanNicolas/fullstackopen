@@ -1,4 +1,5 @@
 const { test, expect, beforeEach, describe } = require('@playwright/test')
+const { loginWith, createBlog } = require('./helper')
 
 describe('Blogs App', () => {
   beforeEach(async ({ page, request }) => {
@@ -22,17 +23,13 @@ describe('Blogs App', () => {
 
   describe('Login', () => {
     test('succeeds with correct credentials', async ({ page }) => {
-      await page.getByLabel('username').fill('tannicolas')
-      await page.getByLabel('password').fill('securePassword')
-      await page.getByRole('button', { name: 'Login' }).click()
+      await loginWith(page, 'tannicolas', 'securePassword')
       const loggedInMessage = page.getByText('Nicolas Gaete Tan is logged in')
       await expect(loggedInMessage).toBeVisible()
     })
 
     test('fails with wrong credentials', async ({ page }) => {
-      await page.getByLabel('username').fill('tannicolas')
-      await page.getByLabel('password').fill('wrongpassword')
-      await page.getByRole('button', { name: 'Login' }).click()
+      await loginWith(page, 'tannicolas', 'wrongPassword')
       const errorDiv = page.locator('.error-message')
       await expect(errorDiv).toContainText('Wrong credentials')
       await expect(errorDiv).toHaveCSS('color', 'rgb(255, 0, 0)')
@@ -41,21 +38,16 @@ describe('Blogs App', () => {
 
   describe('When logged in', () => {
     beforeEach(async ({ page }) => {
-      await page.getByLabel('username').fill('tannicolas')
-      await page.getByLabel('password').fill('securePassword')
-      await page.getByRole('button', { name: 'Login' }).click()
+      await loginWith(page, 'tannicolas', 'securePassword')
     })
 
     test('a new blog can be created', async ({ page }) => {
-      await page.getByRole('button', { name: 'Create New Blog' }).click()
-      await page.getByLabel('title').fill('Canonical string reduction')
-      await page.getByLabel('author').fill('Edsger W. Dijkstra')
-      await page
-        .getByLabel('url')
-        .fill(
-          'http://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html'
-        )
-      await page.getByRole('button', { name: 'Create' }).click()
+      await createBlog(
+        page,
+        'Canonical string reduction',
+        'Edsger W. Dijkstra',
+        'http://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html'
+      )
       const notificationDiv = page.locator('.notification')
       await expect(notificationDiv).toHaveText(
         'Blog added: Canonical string reduction by Edsger W. Dijkstra'
