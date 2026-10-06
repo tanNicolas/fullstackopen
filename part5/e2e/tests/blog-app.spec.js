@@ -19,4 +19,23 @@ describe('Blogs App', () => {
     })
     await expect(headingLocator).toBeVisible()
   })
+
+  describe('Login', () => {
+    test('succeeds with correct credentials', async ({ page }) => {
+      await page.getByLabel('username').fill('tannicolas')
+      await page.getByLabel('password').fill('securePassword')
+      await page.getByRole('button', { name: 'Login' }).click()
+      const loggedInMessage = page.getByText('Nicolas Gaete Tan is logged in')
+      await expect(loggedInMessage).toBeVisible()
+    })
+
+    test('fails with wrong credentials', async ({ page }) => {
+      await page.getByLabel('username').fill('tannicolas')
+      await page.getByLabel('password').fill('wrongpassword')
+      await page.getByRole('button', { name: 'Login' }).click()
+      const errorDiv = page.locator('.error-message')
+      await expect(errorDiv).toContainText('Wrong credentials')
+      await expect(errorDiv).toHaveCSS('color', 'rgb(255, 0, 0)')
+    })
+  })
 })
