@@ -91,9 +91,10 @@ describe('Blogs App', () => {
       await expect(page.locator('.blog')).toHaveCount(0)
     })
 
-    test.only('only the user who added a blog can see the corresponding delete button', async ({
+    test('only the user who added a blog can see the corresponding delete button', async ({
       page
     }) => {
+      await page.getByRole('button', { name: 'Logout' }).click()
       await loginWith(page, 'mluukkai', 'salainen')
       await createBlog(
         page,
@@ -115,6 +116,64 @@ describe('Blogs App', () => {
       await expect(
         createdBlog.getByRole('button', { name: 'remove' })
       ).toHaveCount(0)
+    })
+
+    test.only('blogs are ordered according to the likes in descending way', async ({
+      page
+    }) => {
+      await createBlog(
+        page,
+        'Canonical string reduction',
+        'Edsger W. Dijkstra',
+        'http://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html'
+      )
+      const firstBlog = page
+        .locator('.blog')
+        .filter({ hasText: 'Canonical string reduction' })
+      await firstBlog.getByRole('button', { name: 'view' }).click()
+      await firstBlog.getByRole('button', { name: 'like' }).click()
+      await expect(firstBlog.locator('span.likes-count')).toHaveText('1')
+
+      await createBlog(
+        page,
+        'React patterns',
+        'Michael Chan',
+        'https://reactpatterns.com/'
+      )
+      const secondBlog = page
+        .locator('.blog')
+        .filter({ hasText: 'React patterns' })
+      await secondBlog.getByRole('button', { name: 'view' }).click()
+
+      await secondBlog.getByRole('button', { name: 'like' }).click()
+      await expect(secondBlog.locator('span.likes-count')).toHaveText('1')
+      await secondBlog.getByRole('button', { name: 'like' }).click()
+      await expect(secondBlog.locator('span.likes-count')).toHaveText('2')
+
+      await createBlog(
+        page,
+        'Go To Statement Considered Harmful',
+        'Michael Chan',
+        'http://www.u.arizona.edu/~rubinson/copyright_violations/Go_To_Considered_Harmful.html'
+      )
+      const thirdBlog = page
+        .locator('.blog')
+        .filter({ hasText: 'Go To Statement Considered Harmful' })
+      await thirdBlog.getByRole('button', { name: 'view' }).click()
+
+      await thirdBlog.getByRole('button', { name: 'like' }).click()
+      await expect(thirdBlog.locator('span.likes-count')).toHaveText('1')
+      await thirdBlog.getByRole('button', { name: 'like' }).click()
+      await expect(thirdBlog.locator('span.likes-count')).toHaveText('2')
+      await thirdBlog.getByRole('button', { name: 'like' }).click()
+      await expect(thirdBlog.locator('span.likes-count')).toHaveText('3')
+
+      const titles = await page.locator('span.title').allTextContents()
+      expect(titles).toEqual([
+        'Go To Statement Considered Harmful', // 3 likes
+        'React patterns', // 2 likes
+        'Canonical string reduction' // 1 like
+      ])
     })
   })
 })

@@ -15,8 +15,8 @@ const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
     borderRadius: 5
   }
   return (
-    <div className='blog' style={blogStyle}>
-      {blog.title} - {blog.author}
+    <div className="blog" style={blogStyle}>
+      <span className="title">{blog.title}</span> - <span className="author">{blog.author}</span>
       <button onClick={toggleVisibility}>{isExpanded ? 'hide' : 'view'}</button>
       {isExpanded && (
         <div>
