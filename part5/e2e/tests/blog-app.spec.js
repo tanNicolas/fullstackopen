@@ -54,7 +54,7 @@ describe('Blogs App', () => {
       )
     })
 
-    test('a created blog can be liked', async ({ page }) => {
+    test('a blog can be liked', async ({ page }) => {
       await createBlog(
         page,
         'Canonical string reduction',
@@ -66,6 +66,22 @@ describe('Blogs App', () => {
       const initialLikes = await likesLocator.textContent()
       await page.getByRole('button', { name: 'like' }).click()
       await expect(likesLocator).toHaveText(`${Number(initialLikes) + 1}`)
+    })
+
+    test.only('a blog can be deleted', async ({ page }) => {
+      await createBlog(
+        page,
+        'Canonical string reduction',
+        'Edsger W. Dijkstra',
+        'http://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html'
+      )
+      await page.getByRole('button', { name: 'view' }).click()
+      await expect(page.locator('.blog')).toContainText(
+        'Canonical string reduction - Edsger W. Dijkstra'
+      )
+      page.once('dialog', dialog => dialog.accept())
+      await page.getByRole('button', { name: 'remove' }).click()
+      await expect(page.locator('.blog')).toHaveCount(0)
     })
   })
 })
