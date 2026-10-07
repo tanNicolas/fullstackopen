@@ -85,11 +85,18 @@ const App = () => {
       await blogService.deleteBlog(blogToDelete.id)
       setBlogs(blogs.filter(b => b.id !== blogToDelete.id))
     } catch {
-      showToast('Couldn\'t delete blog')
+      showToast("Couldn't delete blog")
     }
   }
 
   const handleBlogCreated = createdBlog => {
+    // Complete the user info before updating blogs state
+    // in the same way as in lines 70-73
+    createdBlog.user = {
+      username: user.username,
+      name: user.name,
+      id: createdBlog.user
+    }
     setBlogs(blogs.concat(createdBlog))
     showToast(
       `Blog added: ${createdBlog.title} by ${createdBlog.author}`,
