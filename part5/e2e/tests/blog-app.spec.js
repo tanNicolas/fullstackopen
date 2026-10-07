@@ -11,6 +11,13 @@ describe('Blogs App', () => {
         password: 'securePassword'
       }
     })
+    await request.post('/api/users', {
+      data: {
+        name: 'Matti Luukkainen',
+        username: 'mluukkai',
+        password: 'salainen'
+      }
+    })
     await page.goto('/')
   })
 
@@ -68,7 +75,7 @@ describe('Blogs App', () => {
       await expect(likesLocator).toHaveText(`${Number(initialLikes) + 1}`)
     })
 
-    test.only('a blog can be deleted', async ({ page }) => {
+    test('a blog can be deleted', async ({ page }) => {
       await createBlog(
         page,
         'Canonical string reduction',
@@ -82,6 +89,32 @@ describe('Blogs App', () => {
       page.once('dialog', dialog => dialog.accept())
       await page.getByRole('button', { name: 'remove' }).click()
       await expect(page.locator('.blog')).toHaveCount(0)
+    })
+
+    test.only('only the user who added a blog can see the corresponding delete button', async ({
+      page
+    }) => {
+      await loginWith(page, 'mluukkai', 'salainen')
+      await createBlog(
+        page,
+        'Full Stack Open',
+        'University of Helsinki',
+        'https://fullstackopen.com/en/'
+      )
+      const createdBlog = page.locator('.blog').first()
+      await expect(createdBlog).toContainText(
+        'Full Stack Open - University of Helsinki'
+      )
+      await page.getByRole('button', { name: 'view' }).click()
+      await expect(
+        createdBlog.getByRole('button', { name: 'remove' })
+      ).toHaveCount(1)
+      await page.getByRole('button', { name: 'Logout' }).click()
+      await loginWith(page, 'tannicolas', 'securePassword')
+      await page.getByRole('button', { name: 'view' }).click()
+      await expect(
+        createdBlog.getByRole('button', { name: 'remove' })
+      ).toHaveCount(0)
     })
   })
 })
