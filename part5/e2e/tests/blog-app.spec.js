@@ -3,15 +3,15 @@ const { loginWith, createBlog } = require('./helper')
 
 describe('Blogs App', () => {
   beforeEach(async ({ page, request }) => {
-    await request.post('http://localhost:3003/api/testing/reset')
-    await request.post('http://localhost:3003/api/users', {
+    await request.post('/api/testing/reset')
+    await request.post('/api/users', {
       data: {
         name: 'Nicolas Gaete Tan',
         username: 'tannicolas',
         password: 'securePassword'
       }
     })
-    await page.goto('http://localhost:5173')
+    await page.goto('/')
   })
 
   test('Login form is shown', async ({ page }) => {
