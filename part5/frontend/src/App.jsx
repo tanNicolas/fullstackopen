@@ -92,9 +92,12 @@ const App = () => {
         <Link style={padding} to="/">
           Blogs
         </Link>
-        <Link style={padding} to="/login">
-          Login
-        </Link>
+        {!user && (
+          <Link style={padding} to="/login">
+            Login
+          </Link>
+        )}
+        {user && <Logout setUser={setUser} />}
       </div>
       <Routes>
         <Route
@@ -103,12 +106,7 @@ const App = () => {
             <div>
               <h2>Blogs</h2>
               <Toast toast={toast} />
-              {user && (
-                <div>
-                  {user.name} is logged in
-                  <Logout setUser={setUser} />
-                </div>
-              )}
+              {user && <div>{user.name} is logged in</div>}
               <Togglable buttonLabel="Create New Blog">
                 <h2>Create New Blog</h2>
                 <BlogForm
