@@ -93,23 +93,6 @@ const App = () => {
     padding: 5
   }
 
-  // if (user === null) {
-  //   return (
-  //     <div>
-  //       <h2>Log in to Blogs App</h2>
-  //       <Toast toast={toast} />
-  //       <LoginForm
-  //         username={username}
-  //         setUsername={setUsername}
-  //         password={password}
-  //         setPassword={setPassword}
-  //         loginService={loginService}
-  //         handleLogin={handleLogin}
-  //       />
-  //     </div>
-  //   )
-  // }
-
   return (
     <Router>
       <div>
