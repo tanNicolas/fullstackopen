@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link, Route, BrowserRouter as Router, Routes } from 'react-router-dom'
-import { useNavigate } from 'react-router-dom'
 import '../index.css'
 import Blog from './components/Blog'
 import BlogForm from './components/BlogForm'
@@ -9,7 +8,6 @@ import Logout from './components/Logout'
 import Toast from './components/Toast'
 import Togglable from './components/Togglable'
 import blogService from './services/blogs'
-import loginService from './services/login'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -38,21 +36,6 @@ const App = () => {
       blogService.setToken(user.token)
     }
   }, [])
-
-  const handleLogin = async event => {
-    event.preventDefault()
-
-    try {
-      const user = await loginService.login({ username, password })
-      window.localStorage.setItem('loggedBlogsAppUser', JSON.stringify(user))
-      blogService.setToken(user.token)
-      setUser(user)
-      setUsername('')
-      setPassword('')
-    } catch {
-      showToast('Wrong credentials', 'error-message')
-    }
-  }
 
   const handleLogout = event => {
     event.preventDefault()
@@ -185,8 +168,7 @@ const App = () => {
                 setUsername={setUsername}
                 password={password}
                 setPassword={setPassword}
-                loginService={loginService}
-                handleLogin={handleLogin}
+                setUser={setUser}
               />
             </div>
           }

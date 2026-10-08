@@ -1,10 +1,31 @@
+import loginService from '../services/login'
+import blogService from '../services/blogs'
+import { useNavigate } from 'react-router-dom'
+
 const LoginForm = ({
   username,
   setUsername,
   password,
   setPassword,
-  handleLogin
+  setUser
 }) => {
+  const navigate = useNavigate()
+
+  const handleLogin = async event => {
+    event.preventDefault()
+
+    try {
+      const user = await loginService.login({ username, password })
+      window.localStorage.setItem('loggedBlogsAppUser', JSON.stringify(user))
+      blogService.setToken(user.token)
+      setUser(user)
+      setUsername('')
+      setPassword('')
+      navigate('/')
+    } catch {
+      showToast('Wrong credentials', 'error-message')
+    }
+  }
 
   return (
     <form onSubmit={handleLogin}>
