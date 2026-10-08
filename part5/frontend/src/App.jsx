@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { Link, Route, BrowserRouter as Router, Routes } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import '../index.css'
 import Blog from './components/Blog'
 import BlogForm from './components/BlogForm'
@@ -104,51 +106,93 @@ const App = () => {
     )
   }
 
-  if (user === null) {
-    return (
-      <div>
-        <h2>Log in to Blogs App</h2>
-        <Toast toast={toast} />
-        <LoginForm
-          username={username}
-          setUsername={setUsername}
-          password={password}
-          setPassword={setPassword}
-          loginService={loginService}
-          handleLogin={handleLogin}
-        />
-      </div>
-    )
+  const padding = {
+    padding: 5
   }
 
+  // if (user === null) {
+  //   return (
+  //     <div>
+  //       <h2>Log in to Blogs App</h2>
+  //       <Toast toast={toast} />
+  //       <LoginForm
+  //         username={username}
+  //         setUsername={setUsername}
+  //         password={password}
+  //         setPassword={setPassword}
+  //         loginService={loginService}
+  //         handleLogin={handleLogin}
+  //       />
+  //     </div>
+  //   )
+  // }
+
   return (
-    <div>
-      <h2>Blogs</h2>
-      <Toast toast={toast} />
+    <Router>
       <div>
-        {user.name} is logged in
-        <Logout onClick={handleLogout} />
+        <Link style={padding} to="/">
+          Blogs
+        </Link>
+        <Link style={padding} to="/login">
+          Login
+        </Link>
       </div>
-      <br />
-      <Togglable buttonLabel="Create New Blog">
-        <h2>Create New Blog</h2>
-        <BlogForm showToast={showToast} onBlogCreated={handleBlogCreated} />
-      </Togglable>
-      <br />
-      <div>
-        {blogs
-          .sort((a, b) => b.likes - a.likes)
-          .map(blog => (
-            <Blog
-              key={blog.id}
-              blog={blog}
-              onBlogLiked={handleLike}
-              user={user}
-              onBlogDeleted={handleDelete}
-            />
-          ))}
-      </div>
-    </div>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <div>
+              <h2>Blogs</h2>
+              <Toast toast={toast} />
+              {user && (
+                <div>
+                  {user.name} is logged in
+                  <Logout onClick={handleLogout} />
+                </div>
+              )}
+              <Togglable buttonLabel="Create New Blog">
+                <h2>Create New Blog</h2>
+                <BlogForm
+                  showToast={showToast}
+                  onBlogCreated={handleBlogCreated}
+                />
+              </Togglable>
+              <br />
+              <div>
+                {blogs
+                  .sort((a, b) => b.likes - a.likes)
+                  .map(blog => (
+                    <Blog
+                      key={blog.id}
+                      blog={blog}
+                      onBlogLiked={handleLike}
+                      user={user}
+                      onBlogDeleted={handleDelete}
+                    />
+                  ))}
+              </div>
+            </div>
+          }
+        />
+        <Route
+          path="/login"
+          element={
+            <div>
+              <h2>Log in to Application</h2>
+              <Toast toast={toast} />
+              <LoginForm
+                username={username}
+                setUsername={setUsername}
+                password={password}
+                setPassword={setPassword}
+                loginService={loginService}
+                handleLogin={handleLogin}
+              />
+            </div>
+          }
+        />
+      </Routes>
+    </Router>
   )
 }
 
