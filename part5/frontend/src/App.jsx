@@ -37,13 +37,6 @@ const App = () => {
     }
   }, [])
 
-  const handleLogout = event => {
-    event.preventDefault()
-    console.log('Logging out')
-    window.localStorage.removeItem('loggedBlogsAppUser')
-    setUser(null)
-  }
-
   const handleLike = async likedBlog => {
     let updatedBlog = {
       ...likedBlog,
@@ -113,7 +106,7 @@ const App = () => {
               {user && (
                 <div>
                   {user.name} is logged in
-                  <Logout onClick={handleLogout} />
+                  <Logout setUser={setUser} />
                 </div>
               )}
               <Togglable buttonLabel="Create New Blog">
