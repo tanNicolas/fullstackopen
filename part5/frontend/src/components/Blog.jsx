@@ -16,7 +16,8 @@ const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
   }
   return (
     <div className="blog" style={blogStyle}>
-      <span className="title">{blog.title}</span> - <span className="author">{blog.author}</span>
+      <span className="title">{blog.title}</span> -{' '}
+      <span className="author">{blog.author}</span>
       <button onClick={toggleVisibility}>{isExpanded ? 'hide' : 'view'}</button>
       {isExpanded && (
         <div>
@@ -28,11 +29,11 @@ const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
       {isExpanded && (
         <div>
           Likes <span className="likes-count">{blog.likes}</span>
-          <button onClick={() => onBlogLiked(blog)}>like</button>
+          {user && <button onClick={() => onBlogLiked(blog)}>like</button>}
         </div>
       )}
       {isExpanded && <div>{blog.user.name}</div>}
-      {isExpanded && blog.user.username === user.username && (
+      {isExpanded && user && blog.user.username === user.username && (
         <button onClick={() => onBlogDeleted(blog)}>remove</button>
       )}
     </div>
