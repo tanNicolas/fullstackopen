@@ -150,6 +150,7 @@ const App = () => {
                 password={password}
                 setPassword={setPassword}
                 setUser={setUser}
+                showToast={showToast}
               />
             </div>
           }
