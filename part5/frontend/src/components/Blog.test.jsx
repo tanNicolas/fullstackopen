@@ -12,35 +12,33 @@ const anotherUser = {
   name: 'Full Stack Open'
 }
 
-const blogs = [
-  {
-    _id: '5a422a851b54a676234d17f7',
-    title: 'React patterns',
-    author: 'Michael Chan',
-    url: 'https://reactpatterns.com/',
-    likes: 7,
-    user: user,
-    __v: 0
-  }
-]
+const blog = {
+  _id: '5a422a851b54a676234d17f7',
+  title: 'React patterns',
+  author: 'Michael Chan',
+  url: 'https://reactpatterns.com/',
+  likes: 7,
+  user: user,
+  __v: 0
+}
 
 test('blog information and number of likes are displayed to unauth users, buttons are not', () => {
-  render(<Blog blogs={blogs} user={null} />)
+  render(<Blog blog={blog} user={null} />)
 
-  const elementByTitle = screen.getByText(blogs[0].title, {
+  const elementByTitle = screen.getByText(blog.title, {
     exact: false
   })
   expect(elementByTitle).toBeDefined()
 
-  const elementByAuthor = screen.getByText(blogs[0].author, {
+  const elementByAuthor = screen.getByText(blog.author, {
     exact: false
   })
   expect(elementByAuthor).toBeDefined()
 
-  const elementByUrl = screen.queryByText(blogs[0].url)
+  const elementByUrl = screen.queryByText(blog.url)
   expect(elementByUrl).toBeDefined()
 
-  const elementByLikes = screen.queryByText(`Likes ${blogs[0].likes}`)
+  const elementByLikes = screen.queryByText(`Likes ${blog.likes}`)
   expect(elementByLikes).toBeDefined()
 
   const likeButton = screen.queryByRole('button', { name: 'like' })
@@ -51,7 +49,7 @@ test('blog information and number of likes are displayed to unauth users, button
 })
 
 test("auth users who are not the blog's creator are shown only the like button", () => {
-  render(<Blog blogs={blogs} user={anotherUser} />)
+  render(<Blog blog={blog} user={anotherUser} />)
 
   const likeButton = screen.queryByRole('button', { name: 'like' })
   expect(likeButton).toBeDefined()
@@ -62,7 +60,7 @@ test("auth users who are not the blog's creator are shown only the like button",
 
 test('clicking the like button twice calls the event handler twice aswell', async () => {
   const mockHandler = vi.fn()
-  render(<Blog blogs={blogs} user={user} onBlogLiked={mockHandler} />)
+  render(<Blog blog={blog} user={user} onBlogLiked={mockHandler} />)
   const testUser = userEvent.setup()
 
   const button = screen.queryByText('view')
@@ -77,22 +75,22 @@ test('clicking the like button twice calls the event handler twice aswell', asyn
 })
 
 test('the blog creator can see blog info and all buttons', () => {
-  render(<Blog blogs={blogs} user={anotherUser} />)
+  render(<Blog blog={blog} user={anotherUser} />)
 
-  const elementByTitle = screen.getByText(blogs[0].title, {
+  const elementByTitle = screen.getByText(blog.title, {
     exact: false
   })
   expect(elementByTitle).toBeDefined()
 
-  const elementByAuthor = screen.getByText(blogs[0].author, {
+  const elementByAuthor = screen.getByText(blog.author, {
     exact: false
   })
   expect(elementByAuthor).toBeDefined()
 
-  const elementByUrl = screen.queryByText(blogs[0].url)
+  const elementByUrl = screen.queryByText(blog.url)
   expect(elementByUrl).toBeDefined()
 
-  const elementByLikes = screen.queryByText(`Likes ${blogs[0].likes}`)
+  const elementByLikes = screen.queryByText(`Likes ${blog.likes}`)
   expect(elementByLikes).toBeDefined()
 
   const likeButton = screen.queryByRole('button', { name: 'like' })
