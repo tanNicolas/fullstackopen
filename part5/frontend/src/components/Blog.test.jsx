@@ -60,7 +60,7 @@ test("auth users who are not the blog's creator are shown only the like button",
   expect(removeButton).toBeNull()
 })
 
-test.only('clicking the like button twice calls the event handler twice aswell', async () => {
+test('clicking the like button twice calls the event handler twice aswell', async () => {
   const mockHandler = vi.fn()
   render(<Blog blogs={blogs} user={user} onBlogLiked={mockHandler} />)
   const testUser = userEvent.setup()
@@ -74,4 +74,30 @@ test.only('clicking the like button twice calls the event handler twice aswell',
   await testUser.click(likeButton)
 
   expect(mockHandler.mock.calls).toHaveLength(2)
+})
+
+test('the blog creator can see blog info and all buttons', () => {
+  render(<Blog blogs={blogs} user={anotherUser} />)
+
+  const elementByTitle = screen.getByText(blogs[0].title, {
+    exact: false
+  })
+  expect(elementByTitle).toBeDefined()
+
+  const elementByAuthor = screen.getByText(blogs[0].author, {
+    exact: false
+  })
+  expect(elementByAuthor).toBeDefined()
+
+  const elementByUrl = screen.queryByText(blogs[0].url)
+  expect(elementByUrl).toBeDefined()
+
+  const elementByLikes = screen.queryByText(`Likes ${blogs[0].likes}`)
+  expect(elementByLikes).toBeDefined()
+
+  const likeButton = screen.queryByRole('button', { name: 'like' })
+  expect(likeButton).toBeDefined()
+
+  const removeButton = screen.queryByRole('button', { name: 'remove' })
+  expect(removeButton).toBeDefined()
 })
