@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Link, Route, BrowserRouter as Router, Routes } from 'react-router-dom'
+import {
+  Link,
+  Route,
+  BrowserRouter as Router,
+  Routes,
+  useMatch
+} from 'react-router-dom'
 import '../index.css'
 import Blog from './components/Blog'
 import BlogForm from './components/BlogForm'
@@ -90,6 +96,9 @@ const App = () => {
     padding: 5
   }
 
+  const match = useMatch('/blogs/:id')
+  const blog = match ? blogs.find(blog => blog.id === match.params.id) : null
+
   return (
     <>
       <div>
@@ -113,7 +122,7 @@ const App = () => {
           path="/blogs/:id"
           element={
             <Blog
-              blogs={blogs}
+              blog={blog}
               onBlogLiked={handleLike}
               onBlogDeleted={handleDelete}
               user={user}

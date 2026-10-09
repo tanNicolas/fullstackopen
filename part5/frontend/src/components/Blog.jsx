@@ -1,15 +1,19 @@
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 
-const Blog = ({ blogs, onBlogLiked, user, onBlogDeleted }) => {
+const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
   const [isExpanded, setIsExpanded] = useState(true)
 
   const toggleVisibility = () => {
     setIsExpanded(!isExpanded)
   }
 
-  const id = useParams().id
-  const blog = blogs.find(b => b.id === id)
+  // const id = useParams().id
+  // const blog = blogs.find(b => b.id === id)
+
+  if (!blog) {
+    return null
+  }
 
   const blogStyle = {
     padding: 10,
