@@ -8,6 +8,7 @@ import Logout from './components/Logout'
 import Toast from './components/Toast'
 import Togglable from './components/Togglable'
 import blogService from './services/blogs'
+import { useNavigate } from 'react-router-dom'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -15,6 +16,7 @@ const App = () => {
   const [password, setPassword] = useState('')
   const [user, setUser] = useState(null)
   const [toast, setToast] = useState({ message: null, type: null })
+  const navigate = useNavigate()
 
   const toastDuration = 3500
   const showToast = (message, type) => {
@@ -62,6 +64,7 @@ const App = () => {
     try {
       await blogService.deleteBlog(blogToDelete.id)
       setBlogs(blogs.filter(b => b.id !== blogToDelete.id))
+      navigate('/')
     } catch {
       showToast("Couldn't delete blog")
     }
@@ -80,6 +83,7 @@ const App = () => {
       `Blog added: ${createdBlog.title} by ${createdBlog.author}`,
       'notification'
     )
+    navigate('/')
   }
 
   const padding = {
@@ -87,7 +91,7 @@ const App = () => {
   }
 
   return (
-    <Router>
+    <>
       <div>
         <Link style={padding} to="/">
           Blogs
@@ -162,7 +166,7 @@ const App = () => {
           }
         />
       </Routes>
-    </Router>
+    </>
   )
 }
 
