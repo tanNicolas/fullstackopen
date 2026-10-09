@@ -37,7 +37,7 @@ const Blog = ({ blogs, onBlogLiked, user, onBlogDeleted }) => {
           {user && <button onClick={() => onBlogLiked(blog)}>like</button>}
         </div>
       )}
-      {isExpanded && <div>{blog.user.name}</div>}
+      {isExpanded && <div>Added by {blog.user.name}</div>}
       {isExpanded && user && blog.user.username === user.username && (
         <button onClick={() => onBlogDeleted(blog)}>remove</button>
       )}

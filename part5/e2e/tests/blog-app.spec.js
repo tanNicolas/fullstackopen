@@ -1,5 +1,5 @@
-const { test, expect, beforeEach, describe } = require('@playwright/test')
-const { loginWith, createBlog } = require('./helper')
+import { test, expect, beforeEach, describe } from '@playwright/test'
+import { loginWith, createBlog } from './helper'
 
 describe('Blogs App', () => {
   beforeEach(async ({ page, request }) => {
@@ -22,8 +22,9 @@ describe('Blogs App', () => {
   })
 
   test('Login form is shown', async ({ page }) => {
+    page.goto('/login')
     const headingLocator = page.getByRole('heading', {
-      name: 'Log in to Blogs App'
+      name: 'Log in to Application'
     })
     await expect(headingLocator).toBeVisible()
   })
@@ -68,7 +69,10 @@ describe('Blogs App', () => {
         'Edsger W. Dijkstra',
         'http://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html'
       )
-      await page.getByRole('button', { name: 'view' }).click()
+      await page
+        .locator('a')
+        .filter({ hasText: 'Canonical string reduction' })
+        .click()
       const likesLocator = page.locator('span.likes-count')
       const initialLikes = await likesLocator.textContent()
       await page.getByRole('button', { name: 'like' }).click()
@@ -82,10 +86,10 @@ describe('Blogs App', () => {
         'Edsger W. Dijkstra',
         'http://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html'
       )
-      await page.getByRole('button', { name: 'view' }).click()
-      await expect(page.locator('.blog')).toContainText(
-        'Canonical string reduction - Edsger W. Dijkstra'
-      )
+      await page
+        .locator('a')
+        .filter({ hasText: 'Canonical string reduction' })
+        .click()
       page.once('dialog', dialog => dialog.accept())
       await page.getByRole('button', { name: 'remove' }).click()
       await expect(page.locator('.blog')).toHaveCount(0)
@@ -102,23 +106,31 @@ describe('Blogs App', () => {
         'University of Helsinki',
         'https://fullstackopen.com/en/'
       )
+
+      await page
+        .locator('a')
+        .filter({ hasText: 'Full Stack Open by University of Helsinki' })
+        .click()
+
       const createdBlog = page.locator('.blog').first()
       await expect(createdBlog).toContainText(
         'Full Stack Open - University of Helsinki'
       )
-      await page.getByRole('button', { name: 'view' }).click()
       await expect(
         createdBlog.getByRole('button', { name: 'remove' })
       ).toHaveCount(1)
       await page.getByRole('button', { name: 'Logout' }).click()
       await loginWith(page, 'tannicolas', 'securePassword')
-      await page.getByRole('button', { name: 'view' }).click()
+      await page
+        .locator('a')
+        .filter({ hasText: 'Full Stack Open by University of Helsinki' })
+        .click()
       await expect(
         createdBlog.getByRole('button', { name: 'remove' })
       ).toHaveCount(0)
     })
 
-    test.only('blogs are ordered according to the likes in descending way', async ({
+    test('blogs are ordered according to the likes in descending way', async ({
       page
     }) => {
       await createBlog(
