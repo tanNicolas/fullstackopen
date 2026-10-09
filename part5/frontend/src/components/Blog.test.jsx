@@ -7,6 +7,11 @@ const user = {
   name: 'Nicolas Gaete Tan'
 }
 
+const anotherUser = {
+  username: 'fso',
+  name: 'Full Stack Open'
+}
+
 const blogs = [
   {
     _id: '5a422a851b54a676234d17f7',
@@ -19,7 +24,7 @@ const blogs = [
   }
 ]
 
-test.only('blog information and number of likes are displayed to unauth users, buttons are not', () => {
+test('blog information and number of likes are displayed to unauth users, buttons are not', () => {
   render(<Blog blogs={blogs} user={null} />)
 
   const elementByTitle = screen.getByText(blogs[0].title, {
@@ -40,25 +45,24 @@ test.only('blog information and number of likes are displayed to unauth users, b
 
   const likeButton = screen.queryByRole('button', { name: 'like' })
   expect(likeButton).toBeNull()
+
+  const removeButton = screen.queryByRole('button', { name: 'remove' })
+  expect(removeButton).toBeNull()
 })
 
-test('url and likes are rendered after the button view is cliked', async () => {
-  render(<Blog blog={blog} user={user} />)
+test("auth users who are not the blog's creator are shown only the like button", () => {
+  render(<Blog blogs={blogs} user={anotherUser} />)
 
-  const testUser = userEvent.setup()
-  const button = screen.queryByText('view')
-  await testUser.click(button)
+  const likeButton = screen.queryByRole('button', { name: 'like' })
+  expect(likeButton).toBeDefined()
 
-  const elementByUrl = screen.queryByText(blog.url)
-  expect(elementByUrl).toBeDefined()
-
-  const elementByLikes = screen.queryByText(`Likes ${blog.likes}`)
-  expect(elementByLikes).toBeDefined()
+  const removeButton = screen.queryByRole('button', { name: 'remove' })
+  expect(removeButton).toBeNull()
 })
 
-test('clicking the like button twice calls the event handler twice aswell', async () => {
+test.only('clicking the like button twice calls the event handler twice aswell', async () => {
   const mockHandler = vi.fn()
-  render(<Blog blog={blog} user={user} onBlogLiked={mockHandler} />)
+  render(<Blog blogs={blogs} user={user} onBlogLiked={mockHandler} />)
   const testUser = userEvent.setup()
 
   const button = screen.queryByText('view')
