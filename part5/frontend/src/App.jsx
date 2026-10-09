@@ -97,6 +97,11 @@ const App = () => {
             Login
           </Link>
         )}
+        {user && (
+          <Link style={padding} to="/new-blog">
+            New Blog
+          </Link>
+        )}
         {user && <Logout setUser={setUser} />}
       </div>
       <Routes>
@@ -118,13 +123,6 @@ const App = () => {
               <h2>Blogs</h2>
               <Toast toast={toast} />
               {user && <div>{user.name} is logged in</div>}
-              <Togglable buttonLabel="Create New Blog">
-                <h2>Create New Blog</h2>
-                <BlogForm
-                  showToast={showToast}
-                  onBlogCreated={handleBlogCreated}
-                />
-              </Togglable>
               <br />
               <div>
                 {blogs
@@ -154,6 +152,12 @@ const App = () => {
                 setUser={setUser}
               />
             </div>
+          }
+        />
+        <Route
+          path="/new-blog"
+          element={
+            <BlogForm showToast={showToast} onBlogCreated={handleBlogCreated} />
           }
         />
       </Routes>
