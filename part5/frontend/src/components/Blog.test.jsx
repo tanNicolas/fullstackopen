@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
-import Blog from './Blog'
 import userEvent from '@testing-library/user-event'
+import { expect, test, vi } from 'vitest'
+import Blog from './Blog'
 
 const user = {
   username: 'root',
