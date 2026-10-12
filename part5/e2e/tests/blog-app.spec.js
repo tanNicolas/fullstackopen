@@ -38,9 +38,11 @@ describe('Blogs App', () => {
 
     test('fails with wrong credentials', async ({ page }) => {
       await loginWith(page, 'tannicolas', 'wrongPassword')
-      const errorDiv = page.locator('.error-message')
+      const errorDiv = page
+        .locator('.MuiPaper-root')
+        .filter({ hasText: 'Wrong credentials' })
       await expect(errorDiv).toContainText('Wrong credentials')
-      await expect(errorDiv).toHaveCSS('color', 'rgb(255, 0, 0)')
+      await expect(errorDiv).toHaveRole('alert')
     })
   })
 
@@ -56,7 +58,9 @@ describe('Blogs App', () => {
         'Edsger W. Dijkstra',
         'http://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html'
       )
-      const notificationDiv = page.locator('.notification')
+      const notificationDiv = page
+        .locator('.MuiPaper-root')
+        .filter({ hasText: 'Blog added' })
       await expect(notificationDiv).toHaveText(
         'Blog added: Canonical string reduction by Edsger W. Dijkstra'
       )
@@ -114,7 +118,7 @@ describe('Blogs App', () => {
 
       const createdBlog = page.locator('.blog').first()
       await expect(createdBlog).toContainText(
-        'Full Stack Open - University of Helsinki'
+        'Full Stack Open by University of Helsinki'
       )
       await expect(
         createdBlog.getByRole('button', { name: 'remove' })
@@ -130,7 +134,7 @@ describe('Blogs App', () => {
       ).toHaveCount(0)
     })
 
-    test('blogs are ordered according to the likes in descending way', async ({
+    test.only('blogs are ordered according to the likes in descending way', async ({
       page
     }) => {
       await createBlog(

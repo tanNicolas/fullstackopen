@@ -32,7 +32,7 @@ const App = () => {
   const [toast, setToast] = useState({ message: null, type: null })
   const navigate = useNavigate()
 
-  const toastDuration = 3500
+  const toastDuration = 10000
   const showToast = (message, type) => {
     setToast({ message, type })
     setTimeout(() => {
