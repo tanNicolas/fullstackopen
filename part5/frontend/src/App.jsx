@@ -15,6 +15,7 @@ import Toast from './components/Toast'
 import Togglable from './components/Togglable'
 import blogService from './services/blogs'
 import { useNavigate } from 'react-router-dom'
+import { Container } from '@mui/material'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -100,7 +101,7 @@ const App = () => {
   const blog = match ? blogs.find(blog => blog.id === match.params.id) : null
 
   return (
-    <>
+    <Container>
       <div>
         <Link style={padding} to="/">
           Blogs
@@ -174,7 +175,7 @@ const App = () => {
           }
         />
       </Routes>
-    </>
+    </Container>
   )
 }
 

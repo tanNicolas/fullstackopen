@@ -1,6 +1,7 @@
-import loginService from '../services/login'
-import blogService from '../services/blogs'
+import { Button, TextField } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
+import blogService from '../services/blogs'
+import loginService from '../services/login'
 
 const LoginForm = ({
   username,
@@ -31,26 +32,27 @@ const LoginForm = ({
   return (
     <form onSubmit={handleLogin}>
       <div>
-        <label>
-          Username
-          <input
-            type="text"
-            value={username}
-            onChange={({ target }) => setUsername(target.value)}
-          />
-        </label>
+        <TextField
+          label="Username"
+          value={username}
+          onChange={({ target }) => setUsername(target.value)}
+          variant="standard"
+        />
       </div>
       <div>
-        <label>
-          Password
-          <input
-            type="password"
-            value={password}
-            onChange={({ target }) => setPassword(target.value)}
-          />
-        </label>
+        <TextField
+          label="Password"
+          value={password}
+          onChange={({ target }) => setPassword(target.value)}
+          variant="standard"
+          type='password'
+        />
       </div>
-      <button type="submit">Login</button>
+      <div>
+        <Button type="submit" variant="contained" style={{ marginTop: 10 }}>
+          Login
+        </Button>
+      </div>
     </form>
   )
 }
