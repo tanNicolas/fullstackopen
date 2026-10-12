@@ -15,7 +15,7 @@ import Toast from './components/Toast'
 import Togglable from './components/Togglable'
 import blogService from './services/blogs'
 import { useNavigate } from 'react-router-dom'
-import { Container } from '@mui/material'
+import { Container, AppBar, Toolbar, Button } from '@mui/material'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -102,22 +102,41 @@ const App = () => {
 
   return (
     <Container>
-      <div>
-        <Link style={padding} to="/">
-          Blogs
-        </Link>
-        {!user && (
-          <Link style={padding} to="/login">
-            Login
-          </Link>
-        )}
-        {user && (
-          <Link style={padding} to="/new-blog">
-            New Blog
-          </Link>
-        )}
-        {user && <Logout setUser={setUser} />}
-      </div>
+      <AppBar position="static">
+        <Toolbar>
+          <Button color="inherit" component={Link} style={padding} to="/">
+            Blogs
+          </Button>
+          {!user && (
+            <Button
+              color="inherit"
+              component={Link}
+              style={padding}
+              to="/login"
+            >
+              Login
+            </Button>
+          )}
+          {user && (
+            <Button
+              color="inherit"
+              component={Link}
+              style={padding}
+              to="/new-blog"
+            >
+              New Blog
+            </Button>
+          )}
+          {user && (
+            <Button
+              color="inherit"
+              component={Logout}
+              style={padding}
+              setUser={setUser}
+            ></Button>
+          )}
+        </Toolbar>
+      </AppBar>
       <Routes>
         <Route
           path="/blogs/:id"
