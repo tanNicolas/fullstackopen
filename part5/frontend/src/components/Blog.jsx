@@ -19,10 +19,10 @@ const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
     padding: 10,
     border: 'solid',
     borderWidth: 1,
-    marginBottom: 10,
     borderRadius: 5,
     marginTop: 10
   }
+
   return (
     <Box
       className="blog"
@@ -35,22 +35,22 @@ const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
       <h2>
         <span className="title">{blog.title}</span>
       </h2>
-      <div>
+      <p>
         <h3>
           by <span className="author">{blog.author}</span>
         </h3>
-      </div>
+      </p>
       {isExpanded && (
-        <div>
+        <p>
           <span>
             <a href={blog.url} target="_blank">
               {blog.url}
             </a>
           </span>
-        </div>
+        </p>
       )}
       {isExpanded && (
-        <div>
+        <p>
           Likes <span className="likes-count">{blog.likes}</span>
           {user && (
             <Button
@@ -62,9 +62,9 @@ const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
               like
             </Button>
           )}
-        </div>
+        </p>
       )}
-      {isExpanded && <div>Added by {blog.user.name}</div>}
+      {isExpanded && <p>Added by {blog.user.name}</p>}
       {isExpanded && user && blog.user.username === user.username && (
         <Button
           variant="outlined"

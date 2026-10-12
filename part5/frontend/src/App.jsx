@@ -109,7 +109,7 @@ const App = () => {
 
   return (
     <Container>
-      <AppBar position="static">
+      <AppBar position="static" style={{ borderRadius: 5 }}>
         <Toolbar>
           <Typography variant="h5">Blogs App</Typography>
           <Box sx={{ flexGrow: 1 }} />
