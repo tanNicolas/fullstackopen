@@ -136,7 +136,6 @@ const App = () => {
               <h2>Blogs</h2>
               <Toast toast={toast} />
               {user && <div>{user.name} is logged in</div>}
-              <br />
               <ul>
                 {blogs
                   .sort((a, b) => b.likes - a.likes)
