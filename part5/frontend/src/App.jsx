@@ -15,7 +15,14 @@ import Toast from './components/Toast'
 import Togglable from './components/Togglable'
 import blogService from './services/blogs'
 import { useNavigate } from 'react-router-dom'
-import { Container, AppBar, Toolbar, Button } from '@mui/material'
+import {
+  Container,
+  AppBar,
+  Toolbar,
+  Button,
+  Typography,
+  Box
+} from '@mui/material'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -104,6 +111,8 @@ const App = () => {
     <Container>
       <AppBar position="static">
         <Toolbar>
+          <Typography variant="h5">Blogs App</Typography>
+          <Box sx={{ flexGrow: 1 }} />
           <Button color="inherit" component={Link} style={padding} to="/">
             Blogs
           </Button>
