@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
+import { Box, Button } from '@mui/material'
 
 const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
   const [isExpanded, setIsExpanded] = useState(true)
@@ -19,33 +20,62 @@ const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
     padding: 10,
     border: 'solid',
     borderWidth: 1,
-    marginBottom: 5,
+    marginBottom: 10,
     borderRadius: 5,
-    marginTop: 5
+    marginTop: 10
   }
   return (
-    <div className="blog" style={blogStyle}>
-      <span className="title">{blog.title}</span> -{' '}
-      <span className="author">{blog.author}</span>
-      <button onClick={toggleVisibility}>{isExpanded ? 'hide' : 'view'}</button>
+    <Box
+      className="blog"
+      style={blogStyle}
+      sx={{
+        boxShadow: 4,
+        bgcolor: 'background.paper'
+      }}
+    >
+      <h2>
+        <span className="title">{blog.title}</span>
+      </h2>
+      <div>
+        <h3>
+          by <span className="author">{blog.author}</span>
+        </h3>
+      </div>
       {isExpanded && (
         <div>
-          <a href={blog.url} target="_blank">
-            {blog.url}
-          </a>
+          <span>
+            <a href={blog.url} target="_blank">
+              {blog.url}
+            </a>
+          </span>
         </div>
       )}
       {isExpanded && (
         <div>
           Likes <span className="likes-count">{blog.likes}</span>
-          {user && <button onClick={() => onBlogLiked(blog)}>like</button>}
+          {user && (
+            <Button
+              variant="outlined"
+              size="small"
+              style={{ marginLeft: 10 }}
+              onClick={() => onBlogLiked(blog)}
+            >
+              like
+            </Button>
+          )}
         </div>
       )}
       {isExpanded && <div>Added by {blog.user.name}</div>}
       {isExpanded && user && blog.user.username === user.username && (
-        <button onClick={() => onBlogDeleted(blog)}>remove</button>
+        <Button
+          variant="outlined"
+          color="error"
+          onClick={() => onBlogDeleted(blog)}
+        >
+          remove
+        </Button>
       )}
-    </div>
+    </Box>
   )
 }
 
