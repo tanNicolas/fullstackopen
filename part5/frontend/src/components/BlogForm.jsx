@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import blogService from '../services/blogs'
+import { Button, TextField } from '@mui/material'
 
 const BlogForm = ({ showToast, onBlogCreated }) => {
   const [title, setTitle] = useState('')
@@ -24,38 +25,45 @@ const BlogForm = ({ showToast, onBlogCreated }) => {
       <h2>Create New Blog</h2>
       <form onSubmit={addBlog}>
         <div>
-          <label>
-            title
-            <input
-              type="text"
-              value={title}
-              onChange={({ target }) => setTitle(target.value)}
-              required
-            />
-          </label>
+          <TextField
+            sx={{ width: '500px' }}
+            size="small"
+            label="title"
+            value={title}
+            onChange={({ target }) => setTitle(target.value)}
+            required
+            style={{ marginTop: 10 }}
+          />
         </div>
+
         <div>
-          <label>
-            author
-            <input
-              type="text"
-              value={author}
-              onChange={({ target }) => setAuthor(target.value)}
-            />
-          </label>
+          <TextField
+            sx={{ width: '500px' }}
+            size="small"
+            label="author"
+            value={author}
+            onChange={({ target }) => setAuthor(target.value)}
+            style={{ marginTop: 10 }}
+          />
         </div>
+
         <div>
-          <label>
-            url
-            <input
-              type="url"
-              value={url}
-              onChange={({ target }) => setUrl(target.value)}
-              required
-            />
-          </label>
+          <TextField
+            sx={{ width: '500px' }}
+            size="small"
+            label="url"
+            value={url}
+            onChange={({ target }) => setUrl(target.value)}
+            required
+            style={{ marginTop: 10 }}
+          />
         </div>
-        <button type="submit">Create</button>
+
+        <div>
+          <Button type="submit" variant="contained" style={{ marginTop: 20 }}>
+            Create
+          </Button>
+        </div>
       </form>
     </>
   )

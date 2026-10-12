@@ -37,6 +37,7 @@ const LoginForm = ({
           value={username}
           onChange={({ target }) => setUsername(target.value)}
           variant="standard"
+          required
         />
       </div>
       <div>
@@ -46,10 +47,11 @@ const LoginForm = ({
           onChange={({ target }) => setPassword(target.value)}
           variant="standard"
           type='password'
+          required
         />
       </div>
       <div>
-        <Button type="submit" variant="contained" style={{ marginTop: 10 }}>
+        <Button type="submit" variant="contained" style={{ marginTop: 20 }}>
           Login
         </Button>
       </div>
