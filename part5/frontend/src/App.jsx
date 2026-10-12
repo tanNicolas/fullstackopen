@@ -80,7 +80,7 @@ const App = () => {
       setBlogs(blogs.filter(b => b.id !== blogToDelete.id))
       navigate('/')
     } catch {
-      showToast("Couldn't delete blog", "error")
+      showToast('Couldn\'t delete blog', 'error')
     }
   }
 

@@ -1,11 +1,10 @@
 import { useState } from 'react'
-import { useParams } from 'react-router-dom'
 import { Box, Button } from '@mui/material'
 
 const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
   const [isExpanded, setIsExpanded] = useState(true)
 
-  const toggleVisibility = () => {
+  const _toggleVisibility = () => {
     setIsExpanded(!isExpanded)
   }
 
