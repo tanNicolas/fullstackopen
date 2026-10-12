@@ -25,7 +25,7 @@ const LoginForm = ({
       setPassword('')
       navigate('/')
     } catch {
-      showToast('Wrong credentials', 'error-message')
+      showToast('Wrong credentials', 'error')
     }
   }
 
