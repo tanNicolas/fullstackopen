@@ -35,9 +35,13 @@ const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
       <h2>
         <span className="title">{blog.title}</span>
       </h2>
-      <p>
-        <h3> by <span className="author">{blog.author}</span></h3>
-      </p>
+
+      <h3>
+        <p>
+          by <span className="author">{blog.author}</span>
+        </p>
+      </h3>
+
       {isExpanded && (
         <p>
           <span>
