@@ -4,9 +4,12 @@ const Statistics = () => {
   const good = useFeedbackStore(state => state.good)
   const neutral = useFeedbackStore(state => state.neutral)
   const bad = useFeedbackStore(state => state.bad)
-  const all = 0
-  const average = 0
-  const positive = 0
+  const all = good + neutral + bad
+  const average = (good - bad) / all
+  const positive = (good / all) * 100
+
+  if (all === 0)
+    return <div>No feedback given</div>
 
   return (
     <div>
@@ -35,7 +38,7 @@ const Statistics = () => {
           </tr>
           <tr>
             <td>positive</td>
-            <td>{positive}</td>
+            <td>{positive} %</td>
           </tr>
         </tbody>
       </table>
