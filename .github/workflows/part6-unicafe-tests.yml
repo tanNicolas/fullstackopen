@@ -3,6 +3,8 @@ name: Unicafe tests
 on:
   push:
     branches: [main]
+    paths:
+      - 'part6/**' # As i'm having all parts in the same repo this is to avoid running unnecessary gh actions
 
 jobs:
   playwright-tests:
