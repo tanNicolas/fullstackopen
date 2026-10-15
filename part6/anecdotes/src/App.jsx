@@ -1,16 +1,14 @@
-import { useAnecdotes } from "./store"
+import { useAnecdotes, useAnecdotesActions } from './store'
 
 const App = () => {
   const anecdotes = useAnecdotes()
 
-  const vote = (id) => {
-    console.log("vote", id)
-  }
+  const { vote } = useAnecdotesActions()
 
   return (
     <div>
       <h2>Anecdotes</h2>
-      {anecdotes.map((anecdote) => (
+      {anecdotes.map(anecdote => (
         <div key={anecdote.id}>
           <div>{anecdote.content}</div>
           <div>
