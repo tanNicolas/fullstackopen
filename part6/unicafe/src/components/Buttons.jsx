@@ -1,9 +1,9 @@
 import useFeedbackStore from '../store'
 
 const Buttons = () => {
-  const incrementGood = useFeedbackStore(state => state.incrementGood)
-  const incrementNeutral = useFeedbackStore(state => state.incrementNeutral)
-  const incrementBad = useFeedbackStore(state => state.incrementBad)
+  const { incrementGood, incrementNeutral, incrementBad } = useFeedbackStore(
+    state => state.actions
+  )
 
   return (
     <div>
