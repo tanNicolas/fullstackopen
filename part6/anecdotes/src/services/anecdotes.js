@@ -1,5 +1,3 @@
-import { asObject } from '../store'
-
 const baseUrl = 'http://localhost:3001/anecdotes'
 
 const getAll = async () => {
@@ -14,7 +12,7 @@ const createNew = async anecdote => {
   const options = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(asObject(anecdote))
+    body: JSON.stringify(anecdote)
   }
   const response = await fetch(baseUrl, options)
   if (!response.ok) {
