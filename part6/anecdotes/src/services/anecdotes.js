@@ -1,3 +1,5 @@
+import { asObject } from '../store'
+
 const baseUrl = 'http://localhost:3001/anecdotes'
 
 const getAll = async () => {
@@ -8,4 +10,17 @@ const getAll = async () => {
   return await response.json()
 }
 
-export default { getAll }
+const createNew = async anecdote => {
+  console.log(JSON.stringify(asObject(anecdote)))
+  const response = await fetch(baseUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(asObject(anecdote))
+  })
+  if (!response.ok) {
+    throw new Error('Failed to create new anecdote')
+  }
+  return await response.json()
+}
+
+export default { getAll, createNew }

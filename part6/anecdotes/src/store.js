@@ -12,7 +12,7 @@ const anecdotesAtStart = [
 
 const getId = () => (100000 * Math.random()).toFixed(0)
 
-const asObject = anecdote => ({
+export const asObject = anecdote => ({
   content: anecdote,
   id: getId(),
   votes: 0
@@ -30,10 +30,12 @@ const useAnecdoteStore = create(set => ({
             : anecdote
         )
       })),
-    add: anecdote =>
+    add: async anecdote => {
+      const addedAnecdote = await anecdotesService.createNew(anecdote)
       set(state => ({
-        anecdotes: state.anecdotes.concat(asObject(anecdote))
-      })),
+        anecdotes: state.anecdotes.concat(addedAnecdote)
+      }))
+    },
     setFilter: value => set(state => ({ filter: value })),
     initialize: async () => {
       const anecdotes = await anecdotesService.getAll()
