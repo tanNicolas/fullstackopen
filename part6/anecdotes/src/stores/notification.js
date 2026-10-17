@@ -4,8 +4,8 @@ const useNotificationStore = create(set => ({
   notification: { visible: false, message: null },
 
   actions: {
-    change: ({ visible, message }) => {
-      set(() => ({ visible, message }))
+    change: (visible, message) => {
+      set(() => ({ notification: { visible, message } }))
     }
   }
 }))

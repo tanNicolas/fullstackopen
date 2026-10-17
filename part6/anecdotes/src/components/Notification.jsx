@@ -1,12 +1,9 @@
-import {
-  useNotification,
-  useNotificationActions
-} from '../../stores/notification'
+import { useNotification, useNotificationActions } from '../stores/notification'
 
 const Notification = () => {
-  const { notification } = useNotification()
+  const notification = useNotification()
 
-  if (!notification) {
+  if (!notification.visible) {
     return null
   }
 
@@ -19,7 +16,7 @@ const Notification = () => {
 
   return (
     <div style={style} data-testid="notification">
-      render here notification...
+      {notification.message}
     </div>
   )
 }
