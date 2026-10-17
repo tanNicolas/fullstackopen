@@ -4,7 +4,6 @@ import AnecdoteForm from './components/AnecdoteForm'
 import AnecdoteList from './components/AnecdoteList'
 import Filter from './components/Filter'
 import Notification from './components/Notification'
-import showNotification from './helpers/notification'
 import { useNotificationActions } from './stores/notification'
 
 const App = () => {
@@ -12,7 +11,7 @@ const App = () => {
 
   const { initialize } = useAnecdotesActions()
 
-  const { change } = useNotificationActions()
+  const { show } = useNotificationActions()
 
   useEffect(() => {
     initialize()
@@ -21,7 +20,7 @@ const App = () => {
   return (
     <div>
       <Notification />
-      <button onClick={() => showNotification(change, 'This worked')}>Test</button>
+      <button onClick={() => show('Works')}>Test</button>
       <Filter />
       <h2>Anecdotes</h2>
       <AnecdoteList anecdotes={anecdotes} />

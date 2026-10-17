@@ -4,8 +4,12 @@ const useNotificationStore = create(set => ({
   notification: { visible: false, message: null },
 
   actions: {
-    change: (visible, message) => {
-      set(() => ({ notification: { visible, message } }))
+    show: message => {
+      set(() => ({ notification: { visible: true, message } }))
+      setTimeout(
+        () => set(() => ({ notification: { visible: false, message: null } })),
+        3000
+      )
     }
   }
 }))
