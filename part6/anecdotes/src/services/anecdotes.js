@@ -34,4 +34,16 @@ const update = async (id, anecdote) => {
   return await response.json()
 }
 
-export default { getAll, createNew, update }
+const deleteAnecdote = async id => {
+  const options = {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json' }
+  }
+  const response = await fetch(`${baseUrl}/${id}`, options)
+  if (!response.ok) {
+    throw new Error('Failed to delete anecdote')
+  }
+  return await response.json()
+}
+
+export default { getAll, createNew, update, deleteAnecdote }
