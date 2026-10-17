@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 
+const notificationTimeout = 5000
 const useNotificationStore = create(set => ({
   notification: { visible: false, message: null },
 
@@ -8,7 +9,7 @@ const useNotificationStore = create(set => ({
       set(() => ({ notification: { visible: true, message } }))
       setTimeout(
         () => set(() => ({ notification: { visible: false, message: null } })),
-        3000
+        notificationTimeout
       )
     }
   }
