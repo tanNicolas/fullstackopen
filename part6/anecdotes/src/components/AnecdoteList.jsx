@@ -1,7 +1,9 @@
 import { useAnecdotesActions, useFilter } from '../stores/anecdote'
+import { useNotificationActions } from '../stores/notification'
 
 const AnecdoteList = ({ anecdotes }) => {
   const { vote } = useAnecdotesActions()
+  const { show } = useNotificationActions()
   const filter = useFilter()
 
   const anecdotesToShow = filter
@@ -15,7 +17,14 @@ const AnecdoteList = ({ anecdotes }) => {
         <div>{anecdote.content}</div>
         <div>
           has {anecdote.votes}
-          <button onClick={() => vote(anecdote.id)}>vote</button>
+          <button
+            onClick={() => {
+              vote(anecdote.id)
+              show(`You voted for '${anecdote.content}'`)
+            }}
+          >
+            vote
+          </button>
         </div>
       </div>
     ))
