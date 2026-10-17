@@ -1,4 +1,4 @@
-import { useAnecdotesActions, useFilter } from '../store'
+import { useAnecdotesActions, useFilter } from '../../stores/anecdote'
 
 const AnecdoteList = ({ anecdotes }) => {
   const { vote } = useAnecdotesActions()

@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import anecdotesService from './services/anecdotes'
+import anecdotesService from '../src/services/anecdotes'
 
 const anecdotesAtStart = [
   'If it hurts, do it more often',

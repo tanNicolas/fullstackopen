@@ -1,4 +1,4 @@
-import { useAnecdotesActions } from '../store'
+import { useAnecdotesActions } from '../../stores/anecdote'
 
 const AnecdoteForm = () => {
   const { add } = useAnecdotesActions()

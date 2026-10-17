@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import AnecdoteForm from './components/AnecdoteForm'
 import AnecdoteList from './components/AnecdoteList'
 import Filter from './components/Filter'
-import { useAnecdotes, useAnecdotesActions } from './store'
+import { useAnecdotes, useAnecdotesActions } from '../stores/anecdote'
 
 const App = () => {
   const anecdotes = useAnecdotes()
