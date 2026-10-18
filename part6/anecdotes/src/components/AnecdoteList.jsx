@@ -7,8 +7,8 @@ const AnecdoteList = ({ anecdotes }) => {
   const filter = useFilter()
 
   const removeAnecdote = async (id, content) => {
-    const confirmDelete = window.confirm(`Remove anecdote "${content}"`)
-    if (!confirmDelete) return
+    // const confirmDelete = window.confirm(`Remove anecdote "${content}"`)
+    // if (!confirmDelete) return
     await remove(id)
   }
 
@@ -26,7 +26,7 @@ const AnecdoteList = ({ anecdotes }) => {
           <button
             onClick={() => {
               vote(anecdote.id)
-              show(`You voted for '${anecdote.content}'`)
+              show(`you voted '${anecdote.content}'`)
             }}
           >
             vote
