@@ -45,3 +45,16 @@ describe('useAnecdoteActions', () => {
     )
   })
 })
+
+describe('useAnecdoteStore', () => {
+  it('returns sorted data', () => {
+    useAnecdoteStore.setState({
+      anecdotes: [
+        { id: 1, votes: 1 },
+        { id: 2, votes: 10 }
+      ]
+    })
+    const { result } = renderHook(() => useAnecdotes())
+    expect(result.current.map(a => a.votes)).toEqual([10, 1])
+  })
+})
