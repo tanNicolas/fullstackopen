@@ -1,10 +1,16 @@
-import { useAnecdotesActions, useFilter } from '../stores/anecdote'
+import {
+  useAnecdotesActions,
+  useFilter,
+  useAnecdotes
+} from '../stores/anecdote'
 import { useNotificationActions } from '../stores/notification'
 
-const AnecdoteList = ({ anecdotes }) => {
+const AnecdoteList = () => {
   const { vote, remove } = useAnecdotesActions()
   const { show } = useNotificationActions()
   const filter = useFilter()
+
+  const anecdotes = useAnecdotes()
 
   const removeAnecdote = async (id, content) => {
     // const confirmDelete = window.confirm(`Remove anecdote "${content}"`)

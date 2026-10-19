@@ -6,8 +6,6 @@ import Filter from './components/Filter'
 import Notification from './components/Notification'
 
 const App = () => {
-  const anecdotes = useAnecdotes()
-
   const { initialize } = useAnecdotesActions()
 
   useEffect(() => {
@@ -19,7 +17,7 @@ const App = () => {
       <Notification />
       <Filter />
       <h2>Anecdotes</h2>
-      <AnecdoteList anecdotes={anecdotes} />
+      <AnecdoteList />
       <AnecdoteForm />
     </div>
   )
