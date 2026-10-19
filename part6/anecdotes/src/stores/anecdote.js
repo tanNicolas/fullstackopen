@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import anecdotesService from '../services/anecdotes'
 
-const anecdotesAtStart = [
+const _anecdotesAtStart = [
   'If it hurts, do it more often',
   'Adding manpower to a late software project makes it later!',
   'The first 90 percent of the code accounts for the first 90 percent of the development time...The remaining 10 percent of the code accounts for the other 90 percent of the development time.',
@@ -60,3 +60,5 @@ export const useAnecdotes = () => useAnecdoteStore(state => state.anecdotes)
 export const useAnecdotesActions = () =>
   useAnecdoteStore(state => state.actions)
 export const useFilter = () => useAnecdoteStore(state => state.filter)
+
+export default useAnecdoteStore
