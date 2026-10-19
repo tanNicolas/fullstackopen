@@ -56,7 +56,8 @@ const useAnecdoteStore = create((set, get) => ({
   }
 }))
 
-export const useAnecdotes = () => useAnecdoteStore(state => state.anecdotes)
+export const useAnecdotes = () =>
+  useAnecdoteStore(state => state.anecdotes.sort((a, b) => b.votes - a.votes))
 export const useAnecdotesActions = () =>
   useAnecdoteStore(state => state.actions)
 export const useFilter = () => useAnecdoteStore(state => state.filter)
