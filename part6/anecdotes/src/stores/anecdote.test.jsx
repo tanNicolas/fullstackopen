@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { renderHook, act, render } from '@testing-library/react'
+import AnecdoteList from '../components/AnecdoteList'
 
 vi.mock('../services/anecdotes', () => ({
   default: {
@@ -38,6 +39,9 @@ describe('useAnecdoteActions', () => {
     })
 
     const { result: anecdotesResult } = renderHook(() => useAnecdotes())
-    expect(anecdotesResult.current).toEqual(mockAnecdotes)
+
+    expect(anecdotesResult.current).toEqual(
+      mockAnecdotes.toSorted((a, b) => b.votes - a.votes)
+    )
   })
 })
