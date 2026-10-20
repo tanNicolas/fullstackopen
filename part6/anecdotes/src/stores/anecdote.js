@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import anecdotesService from '../services/anecdotes'
+import { useShallow } from 'zustand/shallow'
 
 const _anecdotesAtStart = [
   'If it hurts, do it more often',
@@ -57,9 +58,13 @@ const useAnecdoteStore = create((set, get) => ({
 }))
 
 export const useAnecdotes = () =>
-  useAnecdoteStore(state => state.anecdotes.sort((a, b) => b.votes - a.votes))
+  useAnecdoteStore(
+    useShallow(state => state.anecdotes.toSorted((a, b) => b.votes - a.votes))
+  )
+
 export const useAnecdotesActions = () =>
   useAnecdoteStore(state => state.actions)
+
 export const useFilter = () => useAnecdoteStore(state => state.filter)
 
 export default useAnecdoteStore
