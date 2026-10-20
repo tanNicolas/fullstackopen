@@ -91,7 +91,7 @@ describe('AnecdoteList', () => {
 })
 
 describe('Voting', () => {
-  it.only('increases the number of votes for an anecdote', async () => {
+  it('increases the number of votes for an anecdote', async () => {
     const mockAnecdotes = [{ id: '1', content: 'Least voted one', votes: 0 }]
     anecdotesService.getAll.mockResolvedValue(mockAnecdotes)
 

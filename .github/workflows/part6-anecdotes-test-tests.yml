@@ -2,7 +2,9 @@ name: Anecdotes tests check
 
 on:
   push:
-    branches: [xmain]
+    branches: [main]
+    paths:
+      - 'part6/**'
 
 jobs:
   unit-tests:

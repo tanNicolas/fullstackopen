@@ -3,6 +3,8 @@ name: Anecdotes tests
 on:
   push:
     branches: [main]
+    paths:
+      - 'part6/**'
 
 jobs:
   playwright-tests:
