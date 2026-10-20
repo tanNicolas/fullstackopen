@@ -3,7 +3,8 @@ import { renderHook, act, render, screen } from '@testing-library/react'
 
 vi.mock('../services/anecdotes', () => ({
   default: {
-    getAll: vi.fn()
+    getAll: vi.fn(),
+    update: vi.fn()
   }
 }))
 
@@ -52,9 +53,9 @@ describe('useAnecdoteActions', () => {
 describe('useAnecdoteStore', () => {
   it('returns sorted anecdotes by votes', async () => {
     const mockAnecdotes = [
-      { id: 1, content: 'Least voted one', votes: 1 },
-      { id: 2, content: 'Most voted one', votes: 10 },
-      { id: 3, content: 'Somewhat voted one', votes: 3 }
+      { id: '1', content: 'Least voted one', votes: 1 },
+      { id: '2', content: 'Most voted one', votes: 10 },
+      { id: '3', content: 'Somewhat voted one', votes: 3 }
     ]
     anecdotesService.getAll.mockResolvedValue(mockAnecdotes)
 
@@ -74,9 +75,9 @@ describe('AnecdoteList', () => {
   it('receives a properly filtered list of anecdotes', () => {
     useAnecdoteStore.setState({
       anecdotes: [
-        { id: 1, content: 'Least voted one', votes: 1 },
-        { id: 2, content: 'Most voted one', votes: 10 },
-        { id: 3, content: 'Somewhat voted one', votes: 3 }
+        { id: '1', content: 'Least voted one', votes: 1 },
+        { id: '2', content: 'Most voted one', votes: 10 },
+        { id: '3', content: 'Somewhat voted one', votes: 3 }
       ],
       filter: 'Least'
     })
@@ -86,5 +87,33 @@ describe('AnecdoteList', () => {
     useAnecdoteStore.setState({ filter: 'Most' })
     rerender()
     expect(result.current.map(a => a.content)).toEqual(['Most voted one'])
+  })
+})
+
+describe('Voting', () => {
+  it.only('increases the number of votes for an anecdote', async () => {
+    const mockAnecdotes = [{ id: '1', content: 'Least voted one', votes: 0 }]
+    anecdotesService.getAll.mockResolvedValue(mockAnecdotes)
+
+    const { result } = renderHook(() => useAnecdotesActions())
+
+    await act(async () => {
+      await result.current.initialize()
+    })
+    const { result: anecdotesResult } = renderHook(() => useAnecdotes())
+
+    expect(anecdotesResult.current.map(a => a.votes)).toEqual([0])
+
+    anecdotesService.update.mockImplementation(async (id, updated) => updated)
+    await act(async () => {
+      await result.current.vote('1')
+    })
+
+    expect(anecdotesResult.current.map(a => a.votes)).toEqual([1])
+
+    await act(async () => {
+      await result.current.vote('1')
+    })
+    expect(anecdotesResult.current.map(a => a.votes)).toEqual([2])
   })
 })
