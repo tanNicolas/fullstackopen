@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { renderHook, act, render, screen } from '@testing-library/react'
-import AnecdoteList from '../components/AnecdoteList'
 
 vi.mock('../services/anecdotes', () => ({
   default: {
@@ -75,7 +74,6 @@ describe('AnecdoteList', () => {
       filter: 'Least'
     })
     const { result, rerender } = renderHook(() => useFilteredAnecdotes())
-    console.log(result)
     expect(result.current.map(a => a.content)).toEqual(['Least voted one'])
 
     useAnecdoteStore.setState({ filter: 'Most' })
