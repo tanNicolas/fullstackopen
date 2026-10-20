@@ -26,7 +26,7 @@ const AnecdoteList = () => {
     // .toSorted((a, b) => b.votes - a.votes) <-- move the sorting from the component to the store
     .map(anecdote => (
       <div key={anecdote.id}>
-        <div>{anecdote.content}</div>
+        <div className='anecdote-content'>{anecdote.content}</div>
         <div>
           has {anecdote.votes}
           <button

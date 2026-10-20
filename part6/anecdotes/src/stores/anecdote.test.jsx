@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { renderHook, act, render } from '@testing-library/react'
+import { renderHook, act, render, screen } from '@testing-library/react'
+import AnecdoteList from '../components/AnecdoteList'
 
 vi.mock('../services/anecdotes', () => ({
   default: {
@@ -56,5 +57,23 @@ describe('useAnecdoteStore', () => {
     })
     const { result } = renderHook(() => useAnecdotes())
     expect(result.current.map(a => a.votes)).toEqual([10, 3, 1])
+  })
+})
+
+describe('AnecdoteList', () => {
+  it('receives a properly filtered list of anecdotes', () => {
+    useAnecdoteStore.setState({
+      anecdotes: [
+        { id: 1, content: 'Least voted one', votes: 1 },
+        { id: 2, content: 'Most voted one', votes: 10 },
+        { id: 3, content: 'Somewhat voted one', votes: 3 }
+      ],
+      filter: 'Least'
+    })
+    const { result } = renderHook(() => useAnecdotes())
+    console.log(result)
+    const { container } = render(<AnecdoteList />)
+    const anecdotesContents = container.querySelectorAll('.anecdote-content')
+    console.log(anecdotesContents.length)
   })
 })
