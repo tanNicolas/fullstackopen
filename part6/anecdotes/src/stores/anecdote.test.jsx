@@ -9,7 +9,11 @@ vi.mock('../services/anecdotes', () => ({
 }))
 
 import anecdotesService from '../services/anecdotes'
-import useAnecdoteStore, { useAnecdotes, useAnecdotesActions } from './anecdote'
+import useAnecdoteStore, {
+  useAnecdotes,
+  useAnecdotesActions,
+  useFilteredAnecdotes
+} from './anecdote'
 
 beforeEach(() => {
   useAnecdoteStore.setState({ anecdotes: [], filter: false })
@@ -70,10 +74,12 @@ describe('AnecdoteList', () => {
       ],
       filter: 'Least'
     })
-    const { result } = renderHook(() => useAnecdotes())
+    const { result, rerender } = renderHook(() => useFilteredAnecdotes())
     console.log(result)
-    const { container } = render(<AnecdoteList />)
-    const anecdotesContents = container.querySelectorAll('.anecdote-content')
-    console.log(anecdotesContents.length)
+    expect(result.current.map(a => a.content)).toEqual(['Least voted one'])
+
+    useAnecdoteStore.setState({ filter: 'Most' })
+    rerender()
+    expect(result.current.map(a => a.content)).toEqual(['Most voted one'])
   })
 })

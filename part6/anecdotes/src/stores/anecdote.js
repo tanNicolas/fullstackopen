@@ -62,6 +62,13 @@ export const useAnecdotes = () =>
     useShallow(state => state.anecdotes.toSorted((a, b) => b.votes - a.votes))
   )
 
+export const useFilteredAnecdotes = () => {
+  const anecdotes = useAnecdotes()
+  const filter = useFilter()
+
+  return filter ? anecdotes.filter(a => a.content.includes(filter)) : anecdotes
+}
+
 export const useAnecdotesActions = () =>
   useAnecdoteStore(state => state.actions)
 

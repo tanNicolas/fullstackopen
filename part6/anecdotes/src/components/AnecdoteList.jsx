@@ -1,7 +1,8 @@
 import {
   useAnecdotesActions,
   useFilter,
-  useAnecdotes
+  useAnecdotes,
+  useFilteredAnecdotes
 } from '../stores/anecdote'
 import { useNotificationActions } from '../stores/notification'
 
@@ -10,7 +11,7 @@ const AnecdoteList = () => {
   const { show } = useNotificationActions()
   const filter = useFilter()
 
-  const anecdotes = useAnecdotes()
+  const anecdotes = useFilteredAnecdotes()
 
   const removeAnecdote = async (id, content) => {
     // const confirmDelete = window.confirm(`Remove anecdote "${content}"`)
