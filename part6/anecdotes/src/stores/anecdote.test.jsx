@@ -50,16 +50,23 @@ describe('useAnecdoteActions', () => {
 })
 
 describe('useAnecdoteStore', () => {
-  it('returns sorted anecdotes by votes', () => {
-    useAnecdoteStore.setState({
-      anecdotes: [
-        { id: 1, content: 'Least voted one', votes: 1 },
-        { id: 2, content: 'Most voted one', votes: 10 },
-        { id: 3, content: 'Somewhat voted one', votes: 3 }
-      ]
+  it('returns sorted anecdotes by votes', async () => {
+    const mockAnecdotes = [
+      { id: 1, content: 'Least voted one', votes: 1 },
+      { id: 2, content: 'Most voted one', votes: 10 },
+      { id: 3, content: 'Somewhat voted one', votes: 3 }
+    ]
+    anecdotesService.getAll.mockResolvedValue(mockAnecdotes)
+
+    const { result } = renderHook(() => useAnecdotesActions())
+
+    await act(async () => {
+      await result.current.initialize()
     })
-    const { result } = renderHook(() => useAnecdotes())
-    expect(result.current.map(a => a.votes)).toEqual([10, 3, 1])
+
+    const { result: anecdotesResult } = renderHook(() => useAnecdotes())
+
+    expect(anecdotesResult.current.map(a => a.votes)).toEqual([10, 3, 1])
   })
 })
 
