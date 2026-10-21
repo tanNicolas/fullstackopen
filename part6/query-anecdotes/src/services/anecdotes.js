@@ -9,9 +9,9 @@ export const getAnecdotes = async () => {
 }
 
 export const createAnecdote = async anecdote => {
-  if (anecdote.content.length < 5) {
-    throw new Error('Anecdote content must be at least 5 chars long')
-  }
+  // if (anecdote.content.length < 5) {
+  //   throw new Error('Anecdote content must be at least 5 chars long')
+  // }
   const options = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

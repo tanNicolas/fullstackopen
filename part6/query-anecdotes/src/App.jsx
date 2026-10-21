@@ -32,7 +32,7 @@ const App = () => {
             <button
               onClick={() => {
                 voteAnecdote(anecdote)
-                showNotification(`anecdote '${anecdote.content}' voted`)
+                // showNotification(`anecdote '${anecdote.content}' voted`)
               }}
             >
               vote

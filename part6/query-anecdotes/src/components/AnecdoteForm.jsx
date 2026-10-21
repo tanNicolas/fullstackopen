@@ -11,16 +11,15 @@ const AnecdoteForm = ({ addAnecdote }) => {
     event.preventDefault()
     const content = event.target.anecdote.value
     event.target.reset()
-    // newAnecdoteMutation.mutate({ content, votes: 0 })
     addAnecdote(content)
-    showNotification(`'${content}' added`)
+    // showNotification(`'${content}' added`)
   }
 
   return (
     <div>
       <h3>create new</h3>
       <form onSubmit={onCreate}>
-        <input name="anecdote" required minLength={5} />
+        <input name="anecdote" required />
         <button type="submit">create</button>
       </form>
     </div>

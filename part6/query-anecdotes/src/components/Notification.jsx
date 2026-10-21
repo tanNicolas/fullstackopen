@@ -2,7 +2,7 @@ import { useContext } from 'react'
 import NotificationContext from '../contexts/NotificationContext'
 
 const Notification = () => {
-  const { notification, setNotification } = useContext(NotificationContext)
+  const { notification } = useContext(NotificationContext)
   const style = {
     border: 'solid',
     padding: 10,

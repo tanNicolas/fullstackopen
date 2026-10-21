@@ -4,8 +4,10 @@ import {
   getAnecdotes,
   updateAnecdote
 } from '../services/anecdotes'
+import { useNotification } from './useNotification'
 
 export const useAnecdote = () => {
+  const { showNotification } = useNotification()
   const queryClient = useQueryClient()
 
   const result = useQuery({
@@ -22,6 +24,7 @@ export const useAnecdote = () => {
         ['anecdotes'],
         anecdotes.map(a => (a.id === updatedAnecdote.id ? updatedAnecdote : a))
       )
+      showNotification(`anecdote '${updatedAnecdote.content}' voted`)
     }
   })
 
@@ -30,7 +33,9 @@ export const useAnecdote = () => {
     onSuccess: newAnecdote => {
       const anecdotes = queryClient.getQueryData(['anecdotes'])
       queryClient.setQueryData(['anecdotes'], anecdotes.concat(newAnecdote))
-    }
+      showNotification(`anecdote '${newAnecdote.content}' created`)
+    },
+    onError: () => showNotification('too short anecdote, must have length 5 or more')
   })
 
   return {
