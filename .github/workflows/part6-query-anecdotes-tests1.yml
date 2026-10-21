@@ -2,7 +2,9 @@ name: Query anecdotes tests 1
 
 on:
   push:
-    branches: [xmain]
+    branches: [main]
+    paths:
+      - 'part6/**'
 
 jobs:
   playwright-tests:
