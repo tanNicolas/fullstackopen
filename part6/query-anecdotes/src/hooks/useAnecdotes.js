@@ -1,8 +1,8 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
-  updateAnecdote,
   createAnecdote,
-  getAnecdotes
+  getAnecdotes,
+  updateAnecdote
 } from '../services/anecdotes'
 
 export const useAnecdote = () => {
@@ -20,7 +20,7 @@ export const useAnecdote = () => {
       const anecdotes = queryClient.getQueryData(['anecdotes'])
       queryClient.setQueryData(
         ['anecdotes'],
-        anecdotes.map(a => a.id === updatedAnecdote.id ? updatedAnecdote : a)
+        anecdotes.map(a => (a.id === updatedAnecdote.id ? updatedAnecdote : a))
       )
     }
   })
