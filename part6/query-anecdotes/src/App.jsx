@@ -1,12 +1,8 @@
 import AnecdoteForm from './components/AnecdoteForm'
 import Notification from './components/Notification'
 import { useAnecdote } from './hooks/useAnecdotes'
-import { useContext } from 'react'
-import NotificationContext from './contexts/NotificationContext'
-import { useNotification } from './hooks/useNotification'
 
 const App = () => {
-  const { showNotification } = useNotification()
   const { anecdotes, isPending, isError, voteAnecdote, addAnecdote } =
     useAnecdote()
 
@@ -29,14 +25,7 @@ const App = () => {
           <div>{anecdote.content}</div>
           <div>
             has {anecdote.votes}
-            <button
-              onClick={() => {
-                voteAnecdote(anecdote)
-                // showNotification(`anecdote '${anecdote.content}' voted`)
-              }}
-            >
-              vote
-            </button>
+            <button onClick={() => voteAnecdote(anecdote)}>vote</button>
           </div>
         </div>
       ))}
