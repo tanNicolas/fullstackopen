@@ -12,7 +12,7 @@ const App = () => {
 
   if (isError) {
     return (
-      <div>Anecdote service is not available due to problems in server</div>
+      <div>anecdote service not available due to problems in server</div>
     )
   }
 
