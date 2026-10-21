@@ -21,7 +21,7 @@ const AnecdoteForm = () => {
     <div>
       <h3>create new</h3>
       <form onSubmit={onCreate}>
-        <input name="anecdote" />
+        <input name="anecdote" required minLength={5} />
         <button type="submit">create</button>
       </form>
     </div>
