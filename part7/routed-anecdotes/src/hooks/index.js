@@ -12,10 +12,7 @@ export const useField = (name, type) => {
   }
 
   return {
-    name,
-    type,
-    value,
-    onChange,
+    inputProps: { name, type, value, onChange },
     reset
   }
 }
