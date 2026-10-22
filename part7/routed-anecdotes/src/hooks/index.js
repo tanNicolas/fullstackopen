@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import anecdotesService from '../services/anecdotes'
 
 export const useField = (name, type) => {
   const [value, setValue] = useState('')
@@ -17,8 +18,21 @@ export const useField = (name, type) => {
   }
 }
 
-// modules can have several named exports
-export const useAnotherHook = () => {
-  // ...
-  console.log('Hi')
+export const useAnecdotes = () => {
+  const [anecdotes, setAnecdotes] = useState([])
+  useEffect(() => {
+    // with promises
+    // anecdotesService.getAll().then(data => setAnecdotes(data))
+
+    // with async await one needs to define and call the async function
+    // can't be used directly as useEffect(async () => {
+    // because that returns a Promise
+    async function fetchData() {
+      const response = await anecdotesService.getAll()
+      setAnecdotes(response)
+    }
+    fetchData()
+  }, [])
+
+  return [anecdotes, setAnecdotes]
 }
