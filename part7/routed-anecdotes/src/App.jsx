@@ -6,6 +6,7 @@ import About from './components/About'
 import Footer from './components/Footer'
 import CreateNew from './components/CreateNew'
 
+
 const App = () => {
   const [anecdotes, setAnecdotes] = useState([
     {
@@ -24,8 +25,10 @@ const App = () => {
     }
   ])
 
-  const addAnecdote = (anecdote) => {
-    setAnecdotes(anecdotes.concat({ ...anecdote, id: Math.round(Math.random() * 10000) }))
+  const addAnecdote = anecdote => {
+    setAnecdotes(
+      anecdotes.concat({ ...anecdote, id: Math.round(Math.random() * 10000) })
+    )
   }
 
   return (
@@ -35,7 +38,10 @@ const App = () => {
         <Menu />
         <Routes>
           <Route path="/" element={<AnecdoteList anecdotes={anecdotes} />} />
-          <Route path="/create" element={<CreateNew addAnecdote={addAnecdote} />} />
+          <Route
+            path="/create"
+            element={<CreateNew addAnecdote={addAnecdote} />}
+          />
           <Route path="/about" element={<About />} />
         </Routes>
         <Footer />
