@@ -21,7 +21,7 @@ export const useField = (name, type) => {
 export const useAnecdotes = () => {
   const [anecdotes, setAnecdotes] = useState([])
 
-  const addNewAnecdote = async anecdote => {
+  const addAnecdote = async anecdote => {
     const response = await anecdotesService.createNew(anecdote)
     setAnecdotes(anecdotes.concat(response))
   }
@@ -45,5 +45,5 @@ export const useAnecdotes = () => {
     fetchData()
   }, [])
 
-  return { anecdotes, setAnecdotes, addNewAnecdote, deleteAnecdote }
+  return { anecdotes, setAnecdotes, addAnecdote, deleteAnecdote }
 }

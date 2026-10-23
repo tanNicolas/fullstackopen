@@ -7,11 +7,11 @@ const CreateNew = () => {
   const content = useField('content', 'text')
   const author = useField('author', 'text')
   const info = useField('info', 'text`')
-  const { addNewAnecdote } = useAnecdotes()
+  const { addAnecdote } = useAnecdotes()
 
   const handleSubmit = e => {
     e.preventDefault()
-    addNewAnecdote({
+    addAnecdote({
       content: content.inputProps.value,
       author: author.inputProps.value,
       info: info.inputProps.value,
