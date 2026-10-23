@@ -20,6 +20,12 @@ export const useField = (name, type) => {
 
 export const useAnecdotes = () => {
   const [anecdotes, setAnecdotes] = useState([])
+
+  const addNewAnecdote = async anecdote => {
+    const response = await anecdotesService.createNew(anecdote)
+    setAnecdotes(anecdotes.concat(response))
+  }
+
   useEffect(() => {
     // with promises
     // anecdotesService.getAll().then(data => setAnecdotes(data))
@@ -34,5 +40,5 @@ export const useAnecdotes = () => {
     fetchData()
   }, [])
 
-  return [anecdotes, setAnecdotes]
+  return { anecdotes, setAnecdotes, addNewAnecdote }
 }

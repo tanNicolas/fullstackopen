@@ -7,12 +7,10 @@ import Menu from './components/Menu'
 import { useAnecdotes } from './hooks'
 
 const App = () => {
-  const [anecdotes, setAnecdotes] = useAnecdotes()
+  const { anecdotes, setAnecdotes, addNewAnecdote } = useAnecdotes()
 
   const addAnecdote = anecdote => {
-    setAnecdotes(
-      anecdotes.concat({ ...anecdote, id: Math.round(Math.random() * 10000) })
-    )
+    addNewAnecdote(anecdote)
   }
 
   return (
