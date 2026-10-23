@@ -1,0 +1,32 @@
+body {
+  font-family: Verdana, sans-serif;
+}
+
+div.error-message {
+  color: red;
+  background: lightgrey;
+  font-size: 20px;
+  border-style: solid;
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+div.notification {
+  color: green;
+  background: lightgrey;
+  font-size: 20px;
+  border-style: solid;
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+input {
+  margin-left: 5px;
+  margin-top: 5px;
+}
+
+button {
+  margin-left: 5px;
+}
