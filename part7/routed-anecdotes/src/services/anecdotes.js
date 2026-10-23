@@ -10,18 +10,30 @@ const getAll = async () => {
   return await response.json()
 }
 
-const createNew = async (object) => {
+const createNew = async object => {
   const response = await fetch(baseUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(object),
+    body: JSON.stringify(object)
   })
-  
+
   if (!response.ok) {
     throw new Error('Failed to create anecdote')
   }
-  
+
   return await response.json()
 }
 
-export default { getAll, createNew }
+const deleteAnecdote = async id => {
+  const options = {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json' }
+  }
+  const response = await fetch(`${baseUrl}/${id}`, options)
+  if (!response.ok) {
+    throw new Error('Failed to delete anecdote')
+  }
+  return await response.json()
+}
+
+export default { getAll, createNew, deleteAnecdote }

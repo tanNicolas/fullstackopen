@@ -26,6 +26,11 @@ export const useAnecdotes = () => {
     setAnecdotes(anecdotes.concat(response))
   }
 
+  const deleteAnecdote = async id => {
+    const response = await anecdotesService.deleteAnecdote(id)
+    setAnecdotes(anecdotes.filter(a => a.id !== response.id))
+  }
+
   useEffect(() => {
     // with promises
     // anecdotesService.getAll().then(data => setAnecdotes(data))
@@ -40,5 +45,5 @@ export const useAnecdotes = () => {
     fetchData()
   }, [])
 
-  return { anecdotes, setAnecdotes, addNewAnecdote }
+  return { anecdotes, setAnecdotes, addNewAnecdote, deleteAnecdote }
 }

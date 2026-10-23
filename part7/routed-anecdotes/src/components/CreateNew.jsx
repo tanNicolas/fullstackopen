@@ -1,16 +1,17 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { useField } from '../hooks/index'
+import { useField, useAnecdotes } from '../hooks/index'
 
-const CreateNew = ({ addAnecdote }) => {
+const CreateNew = () => {
   const navigate = useNavigate()
   const content = useField('content', 'text')
   const author = useField('author', 'text')
   const info = useField('info', 'text`')
+  const { addNewAnecdote } = useAnecdotes()
 
   const handleSubmit = e => {
     e.preventDefault()
-    addAnecdote({
+    addNewAnecdote({
       content: content.inputProps.value,
       author: author.inputProps.value,
       info: info.inputProps.value,
