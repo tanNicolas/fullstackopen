@@ -24,22 +24,17 @@ import Logout from './components/Logout'
 import NotFoundError from './components/NotFoundError'
 import Toast from './components/Toast'
 import blogService from './services/blogs'
+import { useShowNotification } from './stores'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [user, setUser] = useState(null)
-  const [toast, setToast] = useState({ message: null, type: null })
-  const navigate = useNavigate()
 
-  const toastDuration = 10000
-  const showToast = (message, type) => {
-    setToast({ message, type })
-    setTimeout(() => {
-      setToast({ message: null, type: null })
-    }, toastDuration)
-  }
+  const showToast = useShowNotification()
+
+  const navigate = useNavigate()
 
   useEffect(() => {
     blogService.getAll().then(blogs => setBlogs(blogs))
@@ -81,7 +76,7 @@ const App = () => {
       setBlogs(blogs.filter(b => b.id !== blogToDelete.id))
       navigate('/')
     } catch {
-      showToast('Couldn\'t delete blog', 'error')
+      showToast("Couldn't delete blog", 'error')
     }
   }
 
@@ -165,7 +160,7 @@ const App = () => {
             element={
               <div>
                 <h2>Blogs</h2>
-                <Toast toast={toast} />
+                <Toast />
                 {user && <div>{user.name} is logged in</div>}
                 <ul>
                   {blogs
@@ -186,7 +181,7 @@ const App = () => {
             element={
               <div>
                 <h2>Log in to Application</h2>
-                <Toast toast={toast} />
+                <Toast />
                 <LoginForm
                   username={username}
                   setUsername={setUsername}

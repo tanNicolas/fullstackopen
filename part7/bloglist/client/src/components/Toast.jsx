@@ -1,6 +1,10 @@
 import { Alert } from '@mui/material'
+import { useToast } from '../stores'
 
-const Toast = ({ toast }) => {
+const Toast = () => {
+  const toast = useToast()
+  console.log(toast)
+
   if (toast.message === null) {
     return null
   }
