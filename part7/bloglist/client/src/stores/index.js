@@ -25,3 +25,14 @@ const useBlogStore = create(set => ({
 export const useBlogs = () => useBlogStore(state => state.blogs)
 
 export const useSetBlogs = () => useBlogStore(state => state.actions.setBlogs)
+
+const useUserStore = create(set => ({
+  user: null,
+  actions: {
+    setUser: user => set({ user })
+  }
+}))
+
+export const useUser = () => useUserStore(state => state.user)
+
+export const useSetUser = () => useUserStore(state => state.actions.setUser)

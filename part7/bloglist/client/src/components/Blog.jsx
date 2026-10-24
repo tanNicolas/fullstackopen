@@ -1,8 +1,10 @@
 import { Box, Button } from '@mui/material'
 import { useState } from 'react'
+import { useUser } from '../stores'
 
-const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
+const Blog = ({ blog, onBlogLiked, onBlogDeleted }) => {
   const [isExpanded, setIsExpanded] = useState(true)
+  const user = useUser()
 
   const _toggleVisibility = () => {
     setIsExpanded(!isExpanded)

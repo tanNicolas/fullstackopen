@@ -2,16 +2,17 @@ import { Button, TextField } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
 import blogService from '../services/blogs'
 import loginService from '../services/login'
+import { useSetUser } from '../stores'
 
 const LoginForm = ({
   username,
   setUsername,
   password,
   setPassword,
-  setUser,
   showToast
 }) => {
   const navigate = useNavigate()
+  const setUser = useSetUser()
 
   const handleLogin = async event => {
     event.preventDefault()

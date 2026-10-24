@@ -24,8 +24,13 @@ import Logout from './components/Logout'
 import NotFoundError from './components/NotFoundError'
 import Toast from './components/Toast'
 import blogService from './services/blogs'
-import { useShowNotification } from './stores'
-import { useBlogs, useSetBlogs } from './stores'
+import {
+  useBlogs,
+  useSetBlogs,
+  useSetUser,
+  useShowNotification,
+  useUser
+} from './stores'
 
 const App = () => {
   // const [blogs, setBlogs] = useState([])
@@ -33,7 +38,9 @@ const App = () => {
   const setBlogs = useSetBlogs()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
-  const [user, setUser] = useState(null)
+  // const [user, setUser] = useState(null)
+  const user = useUser()
+  const setUser = useSetUser()
 
   const showToast = useShowNotification()
 
@@ -136,12 +143,7 @@ const App = () => {
             </Button>
           )}
           {user && (
-            <Button
-              color="inherit"
-              component={Logout}
-              style={padding}
-              setUser={setUser}
-            ></Button>
+            <Button color="inherit" component={Logout} style={padding}></Button>
           )}
         </Toolbar>
       </AppBar>
@@ -154,7 +156,6 @@ const App = () => {
                 blog={blog}
                 onBlogLiked={handleLike}
                 onBlogDeleted={handleDelete}
-                user={user}
               />
             }
           />
@@ -190,7 +191,6 @@ const App = () => {
                   setUsername={setUsername}
                   password={password}
                   setPassword={setPassword}
-                  setUser={setUser}
                   showToast={showToast}
                 />
               </div>

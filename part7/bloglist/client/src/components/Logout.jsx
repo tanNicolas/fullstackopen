@@ -1,8 +1,10 @@
 import { Button } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
+import { useSetUser } from '../stores'
 
-const Logout = ({ setUser }) => {
+const Logout = () => {
   const navigate = useNavigate()
+  const setUser = useSetUser()
 
   const handleLogout = event => {
     event.preventDefault()
