@@ -16,6 +16,7 @@ import Togglable from './components/Togglable'
 import blogService from './services/blogs'
 import { useNavigate } from 'react-router-dom'
 import ErrorBoundary from './components/ErrorBoundary'
+import NotFoundError from './components/NotFoundError'
 import {
   Container,
   AppBar,
@@ -207,6 +208,7 @@ const App = () => {
               />
             }
           />
+          <Route path="*" element={<NotFoundError />} />
         </Routes>
       </ErrorBoundary>
     </Container>
