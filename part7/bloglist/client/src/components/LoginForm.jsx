@@ -46,7 +46,7 @@ const LoginForm = ({
           value={password}
           onChange={({ target }) => setPassword(target.value)}
           variant="standard"
-          type='password'
+          type="password"
           required
         />
       </div>

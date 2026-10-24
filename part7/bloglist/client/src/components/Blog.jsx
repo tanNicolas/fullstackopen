@@ -1,5 +1,5 @@
-import { useState } from 'react'
 import { Box, Button } from '@mui/material'
+import { useState } from 'react'
 
 const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
   const [isExpanded, setIsExpanded] = useState(true)

@@ -1,5 +1,5 @@
-import { useNavigate } from 'react-router-dom'
 import { Button } from '@mui/material'
+import { useNavigate } from 'react-router-dom'
 
 const Logout = ({ setUser }) => {
   const navigate = useNavigate()

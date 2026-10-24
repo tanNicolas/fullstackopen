@@ -1,30 +1,29 @@
+import {
+  AppBar,
+  Box,
+  Button,
+  Container,
+  Toolbar,
+  Typography
+} from '@mui/material'
 import { useEffect, useState } from 'react'
 import {
   Link,
   Route,
   BrowserRouter as Router,
   Routes,
-  useMatch
+  useMatch,
+  useNavigate
 } from 'react-router-dom'
 import '../index.css'
 import Blog from './components/Blog'
 import BlogForm from './components/BlogForm'
+import ErrorBoundary from './components/ErrorBoundary'
 import LoginForm from './components/LoginForm'
 import Logout from './components/Logout'
-import Toast from './components/Toast'
-import Togglable from './components/Togglable'
-import blogService from './services/blogs'
-import { useNavigate } from 'react-router-dom'
-import ErrorBoundary from './components/ErrorBoundary'
 import NotFoundError from './components/NotFoundError'
-import {
-  Container,
-  AppBar,
-  Toolbar,
-  Button,
-  Typography,
-  Box
-} from '@mui/material'
+import Toast from './components/Toast'
+import blogService from './services/blogs'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])

@@ -1,6 +1,6 @@
+import { Button, TextField } from '@mui/material'
 import { useState } from 'react'
 import blogService from '../services/blogs'
-import { Button, TextField } from '@mui/material'
 
 const BlogForm = ({ showToast, onBlogCreated }) => {
   const [title, setTitle] = useState('')
@@ -16,7 +16,7 @@ const BlogForm = ({ showToast, onBlogCreated }) => {
       setAuthor('')
       setUrl('')
     } catch {
-      showToast('Couldn\'t add Blog', 'error')
+      showToast("Couldn't add Blog", 'error')
     }
   }
 

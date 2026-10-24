@@ -49,7 +49,7 @@ test('blog information and number of likes are displayed to unauth users, button
   expect(removeButton).toBeNull()
 })
 
-test('auth users who are not the blog\'s creator are shown only the like button', () => {
+test("auth users who are not the blog's creator are shown only the like button", () => {
   render(<Blog blog={blog} user={anotherUser} />)
 
   const likeButton = screen.queryByRole('button', { name: 'like' })
