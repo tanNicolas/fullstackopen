@@ -166,7 +166,7 @@ const App = () => {
                 <Toast />
                 {user && <div>{user.name} is logged in</div>}
                 <ul>
-                  {blogs
+                  {[...blogs]
                     .sort((a, b) => b.likes - a.likes)
                     .map(blog => (
                       <li key={blog.id}>

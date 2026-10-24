@@ -3,7 +3,6 @@ import { useToast } from '../stores'
 
 const Toast = () => {
   const toast = useToast()
-  console.log(toast)
 
   if (toast.message === null) {
     return null
