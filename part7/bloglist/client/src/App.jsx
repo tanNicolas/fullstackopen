@@ -15,6 +15,7 @@ import Toast from './components/Toast'
 import Togglable from './components/Togglable'
 import blogService from './services/blogs'
 import { useNavigate } from 'react-router-dom'
+import ErrorBoundary from './components/ErrorBoundary'
 import {
   Container,
   AppBar,
@@ -80,7 +81,7 @@ const App = () => {
       setBlogs(blogs.filter(b => b.id !== blogToDelete.id))
       navigate('/')
     } catch {
-      showToast('Couldn\'t delete blog', 'error')
+      showToast("Couldn't delete blog", 'error')
     }
   }
 
@@ -146,63 +147,68 @@ const App = () => {
           )}
         </Toolbar>
       </AppBar>
-      <Routes>
-        <Route
-          path="/blogs/:id"
-          element={
-            <Blog
-              blog={blog}
-              onBlogLiked={handleLike}
-              onBlogDeleted={handleDelete}
-              user={user}
-            />
-          }
-        />
-        <Route
-          path="/"
-          element={
-            <div>
-              <h2>Blogs</h2>
-              <Toast toast={toast} />
-              {user && <div>{user.name} is logged in</div>}
-              <ul>
-                {blogs
-                  .sort((a, b) => b.likes - a.likes)
-                  .map(blog => (
-                    <li key={blog.id}>
-                      <Link to={`/blogs/${blog.id}`}>
-                        {blog.title} by {blog.author}
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
-            </div>
-          }
-        />
-        <Route
-          path="/login"
-          element={
-            <div>
-              <h2>Log in to Application</h2>
-              <Toast toast={toast} />
-              <LoginForm
-                username={username}
-                setUsername={setUsername}
-                password={password}
-                setPassword={setPassword}
-                setUser={setUser}
-                showToast={showToast}
+      <ErrorBoundary>
+        <Routes>
+          <Route
+            path="/blogs/:id"
+            element={
+              <Blog
+                blog={blog}
+                onBlogLiked={handleLike}
+                onBlogDeleted={handleDelete}
+                user={user}
               />
-            </div>
-          }
-        />
-        <Route
-          path="/new-blog"
-          element={
-            <BlogForm showToast={showToast} onBlogCreated={handleBlogCreated} />
-          }
-        />
-      </Routes>
+            }
+          />
+          <Route
+            path="/"
+            element={
+              <div>
+                <h2>Blogs</h2>
+                <Toast toast={toast} />
+                {user && <div>{user.name} is logged in</div>}
+                <ul>
+                  {blogs
+                    .sort((a, b) => b.likes - a.likes)
+                    .map(blog => (
+                      <li key={blog.id}>
+                        <Link to={`/blogs/${blog.id}`}>
+                          {blog.title} by {blog.author}
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            }
+          />
+          <Route
+            path="/login"
+            element={
+              <div>
+                <h2>Log in to Application</h2>
+                <Toast toast={toast} />
+                <LoginForm
+                  username={username}
+                  setUsername={setUsername}
+                  password={password}
+                  setPassword={setPassword}
+                  setUser={setUser}
+                  showToast={showToast}
+                />
+              </div>
+            }
+          />
+          <Route
+            path="/new-blog"
+            element={
+              <BlogForm
+                showToast={showToast}
+                onBlogCreated={handleBlogCreated}
+              />
+            }
+          />
+        </Routes>
+      </ErrorBoundary>
     </Container>
   )
 }
