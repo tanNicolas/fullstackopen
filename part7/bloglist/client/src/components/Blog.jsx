@@ -15,8 +15,6 @@ const Blog = ({ blog, onBlogLiked, user, onBlogDeleted }) => {
     return null
   }
 
-  throw new Error('Simulating error')
-
   const blogStyle = {
     padding: 10,
     border: 'solid',
