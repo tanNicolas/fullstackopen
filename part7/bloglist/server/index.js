@@ -2,7 +2,8 @@ const app = require('./app')
 const config = require('./utils/config')
 const logger = require('./utils/logger')
 const middleware = require('./utils/middleware')
-
+const express = require('express')
+const path = require('path');
 
 app.get('/api/ping', (req, res) => {
   res.json({ message: 'pong', time: new Date().toISOString() })
