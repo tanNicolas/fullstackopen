@@ -14,3 +14,14 @@ export const useToast = () => useToastStore(state => state.toast)
 
 export const useShowNotification = () =>
   useToastStore(state => state.actions.setNotification)
+
+const useBlogStore = create(set => ({
+  blogs: [],
+  actions: {
+    setBlogs: blogs => set({ blogs })
+  }
+}))
+
+export const useBlogs = () => useBlogStore(state => state.blogs)
+
+export const useSetBlogs = () => useBlogStore(state => state.actions.setBlogs)

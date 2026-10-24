@@ -25,9 +25,12 @@ import NotFoundError from './components/NotFoundError'
 import Toast from './components/Toast'
 import blogService from './services/blogs'
 import { useShowNotification } from './stores'
+import { useBlogs, useSetBlogs } from './stores'
 
 const App = () => {
-  const [blogs, setBlogs] = useState([])
+  // const [blogs, setBlogs] = useState([])
+  const blogs = useBlogs()
+  const setBlogs = useSetBlogs()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [user, setUser] = useState(null)
