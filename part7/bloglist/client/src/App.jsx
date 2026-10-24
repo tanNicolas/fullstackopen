@@ -48,7 +48,7 @@ const App = () => {
 
   useEffect(() => {
     blogService.getAll().then(blogs => setBlogs(blogs))
-  }, [])
+  }, [setBlogs])
 
   useEffect(() => {
     const loggedUserJSON = window.localStorage.getItem('loggedBlogsAppUser')
@@ -57,7 +57,7 @@ const App = () => {
       setUser(user)
       blogService.setToken(user.token)
     }
-  }, [])
+  }, [setUser])
 
   const handleLike = async likedBlog => {
     let updatedBlog = {
@@ -86,7 +86,7 @@ const App = () => {
       setBlogs(blogs.filter(b => b.id !== blogToDelete.id))
       navigate('/')
     } catch {
-      showToast("Couldn't delete blog", 'error')
+      showToast('Couldn\'t delete blog', 'error')
     }
   }
 

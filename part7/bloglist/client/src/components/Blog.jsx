@@ -10,9 +10,6 @@ const Blog = ({ blog, onBlogLiked, onBlogDeleted }) => {
     setIsExpanded(!isExpanded)
   }
 
-  // const id = useParams().id
-  // const blog = blogs.find(b => b.id === id)
-
   if (!blog) {
     return null
   }
