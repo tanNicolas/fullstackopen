@@ -32,14 +32,13 @@ import {
   useUser
 } from './stores'
 import UsersList from './components/UsersList'
+import userService from './services/users'
 
 const App = () => {
-  // const [blogs, setBlogs] = useState([])
   const blogs = useBlogs()
   const setBlogs = useSetBlogs()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
-  // const [user, setUser] = useState(null)
   const user = useUser()
   const setUser = useSetUser()
 
