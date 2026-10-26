@@ -50,4 +50,16 @@ usersRouter.get('/', async (req, res) => {
   res.status(200).json(users)
 })
 
+usersRouter.get('/:id', async (req, res) => {
+  const user = await User.findById(req.params.id).populate('blogs', {
+    url: 1,
+    title: 1,
+    author: 1
+  })
+  if (!user) {
+    return res.status(404).end()
+  }
+  res.json(user)
+})
+
 module.exports = usersRouter

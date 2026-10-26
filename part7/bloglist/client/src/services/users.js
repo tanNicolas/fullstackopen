@@ -8,4 +8,12 @@ const getAll = async () => {
   return await response.json()
 }
 
-export default { getAll }
+const getOne = async id => {
+  const response = await fetch(`${baseUrl}/${id}`)
+  if (!response.ok) {
+    throw new Error('Failed to fetch user')
+  }
+  return await response.json()
+}
+
+export default { getAll, getOne }
