@@ -31,6 +31,7 @@ import {
   useShowNotification,
   useUser
 } from './stores'
+import UsersList from './components/UsersList'
 
 const App = () => {
   // const [blogs, setBlogs] = useState([])
@@ -86,7 +87,7 @@ const App = () => {
       setBlogs(blogs.filter(b => b.id !== blogToDelete.id))
       navigate('/')
     } catch {
-      showToast('Couldn\'t delete blog', 'error')
+      showToast("Couldn't delete blog", 'error')
     }
   }
 
@@ -121,6 +122,9 @@ const App = () => {
           <Box sx={{ flexGrow: 1 }} />
           <Button color="inherit" component={Link} style={padding} to="/">
             Blogs
+          </Button>
+          <Button color="inherit" component={Link} style={padding} to="/users">
+            Users
           </Button>
           {!user && (
             <Button
@@ -205,6 +209,7 @@ const App = () => {
               />
             }
           />
+          <Route path="users" element={<UsersList />} />
           <Route path="*" element={<NotFoundError />} />
         </Routes>
       </ErrorBoundary>
