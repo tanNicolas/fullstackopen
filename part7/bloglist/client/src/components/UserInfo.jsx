@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react'
 import userService from '../services/users'
+import { useParams } from 'react-router-dom'
 
-const UserInfo = ({ profileMatch }) => {
+const UserInfo = ({}) => {
   const [userProfile, setUserProfile] = useState(null)
+  const { id } = useParams()
   useEffect(() => {
-    if (profileMatch)
-      userService
-        .getOne(profileMatch.params.id)
-        .then(user => setUserProfile(user))
-        .catch(setUserProfile(false))
-  }, [profileMatch])
+    userService
+      .getOne(id)
+      .then(user => setUserProfile(user))
+      .catch(setUserProfile(false))
+  }, [id])
 
   if (userProfile === null) return <h2>Loading ...</h2>
 
