@@ -1,5 +1,7 @@
 const UserInfo = ({ user }) => {
-  if (!user) return <h2>No user found</h2>
+  if (user === null) return <h2>Loading ...</h2>
+
+  if (user === false) return <h2>No user found</h2>
 
   return (
     <>

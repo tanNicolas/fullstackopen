@@ -121,7 +121,7 @@ const App = () => {
       userService
         .getOne(profileMatch.params.id)
         .then(user => setUserProfile(user))
-        .catch(setUserProfile(null))
+        .catch(setUserProfile(false))
   }, [profileMatch])
 
   return (
