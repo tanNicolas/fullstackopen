@@ -211,10 +211,7 @@ const App = () => {
               />
             }
           />
-          <Route
-            path="/users/:id"
-            element={<UserInfo />}
-          />
+          <Route path="/users/:id" element={<UserInfo />} />
           <Route path="/users" element={<UsersList />} />
           <Route path="*" element={<NotFoundError />} />
         </Routes>

@@ -4,15 +4,24 @@ import { useParams } from 'react-router-dom'
 
 const UserInfo = ({}) => {
   const [userProfile, setUserProfile] = useState(null)
+  const [isLoading, setIsLoading] = useState(true)
   const { id } = useParams()
+
   useEffect(() => {
+    setUserProfile(null)
     userService
       .getOne(id)
-      .then(user => setUserProfile(user))
-      .catch(setUserProfile(false))
+      .then(user => {
+        setUserProfile(user)
+        setIsLoading(false)
+      })
+      .catch(() => {
+        setUserProfile(false)
+        setIsLoading(false)
+      })
   }, [id])
 
-  if (userProfile === null) return <h2>Loading ...</h2>
+  if (isLoading) return <h2>Loading ...</h2>
 
   if (userProfile === false) return <h2>No user found</h2>
 
