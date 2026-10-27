@@ -33,6 +33,7 @@ import {
 } from './stores'
 import UsersList from './components/UsersList'
 import userService from './services/users'
+import UserInfo from './components/UserInfo'
 
 const App = () => {
   const blogs = useBlogs()
@@ -112,6 +113,16 @@ const App = () => {
 
   const match = useMatch('/blogs/:id')
   const blog = match ? blogs.find(blog => blog.id === match.params.id) : null
+
+  const profileMatch = useMatch('/users/:id')
+  const [userProfile, setUserProfile] = useState(null)
+  useEffect(() => {
+    if (profileMatch)
+      userService
+        .getOne(profileMatch.params.id)
+        .then(user => setUserProfile(user))
+        .catch(setUserProfile(null))
+  }, [profileMatch])
 
   return (
     <Container>
@@ -208,7 +219,8 @@ const App = () => {
               />
             }
           />
-          <Route path="users" element={<UsersList />} />
+          <Route path="/users/:id" element={<UserInfo user={userProfile} />} />
+          <Route path="/users" element={<UsersList />} />
           <Route path="*" element={<NotFoundError />} />
         </Routes>
       </ErrorBoundary>
