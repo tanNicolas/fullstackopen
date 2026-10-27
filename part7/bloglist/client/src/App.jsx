@@ -115,14 +115,6 @@ const App = () => {
   const blog = match ? blogs.find(blog => blog.id === match.params.id) : null
 
   const profileMatch = useMatch('/users/:id')
-  const [userProfile, setUserProfile] = useState(null)
-  useEffect(() => {
-    if (profileMatch)
-      userService
-        .getOne(profileMatch.params.id)
-        .then(user => setUserProfile(user))
-        .catch(setUserProfile(false))
-  }, [profileMatch])
 
   return (
     <Container>
@@ -219,7 +211,10 @@ const App = () => {
               />
             }
           />
-          <Route path="/users/:id" element={<UserInfo user={userProfile} />} />
+          <Route
+            path="/users/:id"
+            element={<UserInfo profileMatch={profileMatch} />}
+          />
           <Route path="/users" element={<UsersList />} />
           <Route path="*" element={<NotFoundError />} />
         </Routes>
