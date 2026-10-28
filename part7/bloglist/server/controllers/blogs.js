@@ -44,4 +44,12 @@ blogsRouter.put('/:id', middleware.userExtractor, async (req, res) => {
   res.json(updatedBlog)
 })
 
+blogsRouter.get('/:id', async (req, res) => {
+  const blog = await Blog.findById(req.params.id)
+  if (!blog) {
+    return res.status(404).end()
+  }
+  res.json(blog)
+})
+
 module.exports = blogsRouter
