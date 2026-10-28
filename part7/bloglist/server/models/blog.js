@@ -9,10 +9,7 @@ const blogSchema = mongoose.Schema({
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User'
   },
-  comments: {
-    type: [String],
-    required: false
-  }
+  comments: [{ text: String }]
 })
 
 blogSchema.set('toJSON', {

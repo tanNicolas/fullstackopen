@@ -57,7 +57,7 @@ blogsRouter.post('/:id/comments', async (req, res) => {
   if (!blog) {
     return res.status(404).end()
   }
-  blog.comments.push(req.body.comment)
+  blog.comments.push({ text: req.body.text })
   const updatedBlog = await blog.save()
   res.json(updatedBlog)
 })
