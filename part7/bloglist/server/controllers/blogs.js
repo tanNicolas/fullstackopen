@@ -52,4 +52,14 @@ blogsRouter.get('/:id', async (req, res) => {
   res.json(blog)
 })
 
+blogsRouter.post('/:id/comments', async (req, res) => {
+  const blog = await Blog.findById(req.params.id)
+  if (!blog) {
+    return res.status(404).end()
+  }
+  blog.comments.push(req.body.comment)
+  const updatedBlog = await blog.save()
+  res.json(updatedBlog)
+})
+
 module.exports = blogsRouter
