@@ -1,6 +1,7 @@
 import { Box, Button } from '@mui/material'
 import { useState } from 'react'
 import { useUser } from '../stores'
+import CommentForm from './CommentForm'
 
 const Blog = ({ blog, onBlogLiked, onBlogDeleted }) => {
   const [isExpanded, setIsExpanded] = useState(true)
@@ -77,6 +78,7 @@ const Blog = ({ blog, onBlogLiked, onBlogDeleted }) => {
       )}
       <hr />
       <h3>comments</h3>
+      <CommentForm />
       {blog.comments?.length === 0 && <div>no comments yet</div>}
       {blog.comments.length > 0 && (
         <ul>
