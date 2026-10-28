@@ -75,6 +75,16 @@ const Blog = ({ blog, onBlogLiked, onBlogDeleted }) => {
           remove
         </Button>
       )}
+      <hr />
+      <h3>comments</h3>
+      {blog.comments?.length === 0 && <div>no comments yet</div>}
+      {blog.comments.length > 0 && (
+        <ul>
+          {blog.comments.map(comment => (
+            <li key={comment._id}>{comment.text}</li>
+          ))}
+        </ul>
+      )}
     </Box>
   )
 }
