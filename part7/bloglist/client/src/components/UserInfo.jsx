@@ -8,7 +8,6 @@ const UserInfo = ({}) => {
   const { id } = useParams()
 
   useEffect(() => {
-    setUserProfile(null)
     userService
       .getOne(id)
       .then(user => {
