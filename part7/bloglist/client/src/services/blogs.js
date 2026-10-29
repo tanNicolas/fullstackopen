@@ -39,4 +39,12 @@ const deleteBlog = async id => {
   return await axios.delete(`${baseUrl}/${id}`, config)
 }
 
-export default { getAll, create, setToken, updateBlog, deleteBlog }
+const addComment = async (id, comment) => {
+  const config = {
+    headers: { Authorization: token }
+  }
+  const commentToAdd = { text: comment }
+  return await axios.post(`${baseUrl}/${id}/comments`, commentToAdd, config)
+}
+
+export default { getAll, create, setToken, updateBlog, deleteBlog, addComment }

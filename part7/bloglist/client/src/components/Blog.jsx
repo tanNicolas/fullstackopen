@@ -78,7 +78,7 @@ const Blog = ({ blog, onBlogLiked, onBlogDeleted }) => {
       )}
       <hr />
       <h3>comments</h3>
-      <CommentForm />
+      <CommentForm blogId={blog.id}/>
       {blog.comments?.length === 0 && <div>no comments yet</div>}
       {blog.comments.length > 0 && (
         <ul>
