@@ -11,7 +11,11 @@ const CommentForm = ({ blogId }) => {
       blogId,
       event.target.text.value
     )
-    setBlogs(blogs.map(b => (b.id === blogId ? response.data : b)))
+    setBlogs(
+      blogs.map(b =>
+        b.id === blogId ? { ...b, comments: response.data.comments } : b
+      )
+    )
     event.target.reset()
   }
   return (
