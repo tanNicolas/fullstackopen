@@ -44,7 +44,7 @@ blogsRouter.put('/:id', middleware.userExtractor, async (req, res) => {
   res.json(updatedBlog)
 })
 
-blogsRouter.get('/:id', async (req, res) => {
+blogsRouter.get('/:id', middleware.userExtractor, async (req, res) => {
   const blog = await Blog.findById(req.params.id)
   if (!blog) {
     return res.status(404).end()
@@ -52,14 +52,18 @@ blogsRouter.get('/:id', async (req, res) => {
   res.json(blog)
 })
 
-blogsRouter.post('/:id/comments', async (req, res) => {
-  const blog = await Blog.findById(req.params.id)
-  if (!blog) {
-    return res.status(404).end()
+blogsRouter.post(
+  '/:id/comments',
+  middleware.userExtractor,
+  async (req, res) => {
+    const blog = await Blog.findById(req.params.id)
+    if (!blog) {
+      return res.status(404).end()
+    }
+    blog.comments.push({ text: req.body.text })
+    const updatedBlog = await blog.save()
+    res.json(updatedBlog)
   }
-  blog.comments.push({ text: req.body.text })
-  const updatedBlog = await blog.save()
-  res.json(updatedBlog)
-})
+)
 
 module.exports = blogsRouter
