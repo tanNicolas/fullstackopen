@@ -26,8 +26,11 @@ export const useBlogs = () => useBlogStore(state => state.blogs)
 
 export const useSetBlogs = () => useBlogStore(state => state.actions.setBlogs)
 
+const loggedUserJSON = window.localStorage.getItem('loggedBlogsAppUser')
+const initialUser = loggedUserJSON ? JSON.parse(loggedUserJSON) : null
+
 const useUserStore = create(set => ({
-  user: null,
+  user: initialUser,
   actions: {
     setUser: user => set({ user })
   }

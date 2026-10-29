@@ -34,6 +34,7 @@ import {
 import UsersList from './components/UsersList'
 import userService from './services/users'
 import UserInfo from './components/UserInfo'
+import { Navigate } from 'react-router-dom'
 
 const App = () => {
   const blogs = useBlogs()
@@ -205,10 +206,14 @@ const App = () => {
           <Route
             path="/new-blog"
             element={
-              <BlogForm
-                showToast={showToast}
-                onBlogCreated={handleBlogCreated}
-              />
+              user ? (
+                <BlogForm
+                  showToast={showToast}
+                  onBlogCreated={handleBlogCreated}
+                />
+              ) : (
+                <Navigate to="/login" replace />
+              )
             }
           />
           <Route path="/users/:id" element={<UserInfo />} />
