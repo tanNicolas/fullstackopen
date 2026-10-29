@@ -7,13 +7,10 @@ const CommentForm = ({ blogId }) => {
 
   const addComment = async event => {
     event.preventDefault()
-    console.log(blogId)
-    console.log(event.target.text.value)
     const response = await blogService.addComment(
       blogId,
       event.target.text.value
     )
-    console.log(response)
     setBlogs(blogs.map(b => (b.id === blogId ? response.data : b)))
     event.target.reset()
   }
