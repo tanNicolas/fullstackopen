@@ -1,5 +1,7 @@
 import blogService from '../services/blogs'
 import { useSetBlogs, useBlogs } from '../stores'
+import Button from '@mui/material/Button'
+import TextField from '@mui/material/TextField'
 
 const CommentForm = ({ blogId }) => {
   const blogs = useBlogs()
@@ -20,8 +22,16 @@ const CommentForm = ({ blogId }) => {
   }
   return (
     <form onSubmit={addComment}>
-      <input type="text" placeholder="add a comment" name="text" required />
-      <input type="submit" value="ADD COMMENT" />
+      <TextField
+        type="text"
+        placeholder="add a comment"
+        name="text"
+        required
+        size="small"
+      />
+      <Button type="submit" variant="contained" sx={{ mx: 1 }}>
+        ADD COMMENT
+      </Button>
     </form>
   )
 }

@@ -2,6 +2,9 @@ import { Box, Button } from '@mui/material'
 import { useState } from 'react'
 import { useUser } from '../stores'
 import CommentForm from './CommentForm'
+import Divider from '@mui/material/Divider'
+import List from '@mui/material/List'
+import ListItem from '@mui/material/ListItem'
 
 const Blog = ({ blog, onBlogLiked, onBlogDeleted }) => {
   const [isExpanded, setIsExpanded] = useState(true)
@@ -76,16 +79,23 @@ const Blog = ({ blog, onBlogLiked, onBlogDeleted }) => {
           remove
         </Button>
       )}
-      <hr />
+      <Divider sx={{ my: 2 }} />
       <h3>comments</h3>
-      <CommentForm blogId={blog.id}/>
+      {user && (<CommentForm blogId={blog.id} />)}
       {blog.comments?.length === 0 && <div>no comments yet</div>}
       {blog.comments.length > 0 && (
-        <ul>
+        <List
+          sx={{
+            listStyleType: 'disc',
+            pl: 4
+          }}
+        >
           {blog.comments.map(comment => (
-            <li key={comment._id}>{comment.text}</li>
+            <ListItem sx={{ display: 'list-item' }} key={comment._id}>
+              {comment.text}
+            </ListItem>
           ))}
-        </ul>
+        </List>
       )}
     </Box>
   )
