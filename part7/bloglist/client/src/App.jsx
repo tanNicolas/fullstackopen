@@ -35,6 +35,7 @@ import UsersList from './components/UsersList'
 import userService from './services/users'
 import UserInfo from './components/UserInfo'
 import { Navigate } from 'react-router-dom'
+import persistentUserService from './services/persistentUser'
 
 const App = () => {
   const blogs = useBlogs()
@@ -53,7 +54,7 @@ const App = () => {
   }, [setBlogs])
 
   useEffect(() => {
-    const loggedUserJSON = window.localStorage.getItem('loggedBlogsAppUser')
+    const loggedUserJSON = persistentUserService.getUser()
     if (loggedUserJSON) {
       const user = JSON.parse(loggedUserJSON)
       setUser(user)

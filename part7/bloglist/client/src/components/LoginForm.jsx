@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import blogService from '../services/blogs'
 import loginService from '../services/login'
 import { useSetUser } from '../stores'
+import persistentUserService from '../services/persistentUser'
 
 const LoginForm = ({
   username,
@@ -19,7 +20,7 @@ const LoginForm = ({
 
     try {
       const user = await loginService.login({ username, password })
-      window.localStorage.setItem('loggedBlogsAppUser', JSON.stringify(user))
+      persistentUserService.saveUser(user)
       blogService.setToken(user.token)
       setUser(user)
       setUsername('')

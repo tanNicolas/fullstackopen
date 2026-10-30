@@ -1,6 +1,7 @@
 import { Button } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
 import { useSetUser } from '../stores'
+import persistentUserService from '../services/persistentUser'
 
 const Logout = () => {
   const navigate = useNavigate()
@@ -9,7 +10,7 @@ const Logout = () => {
   const handleLogout = event => {
     event.preventDefault()
     console.log('Logging out')
-    window.localStorage.removeItem('loggedBlogsAppUser')
+    persistentUserService.removeUser()
     setUser(null)
     navigate('/')
   }

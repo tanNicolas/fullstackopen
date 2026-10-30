@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import persistentUserService from '../services/persistentUser'
 
 const useToastStore = create(set => ({
   toast: { message: null, type: null },
@@ -26,7 +27,7 @@ export const useBlogs = () => useBlogStore(state => state.blogs)
 
 export const useSetBlogs = () => useBlogStore(state => state.actions.setBlogs)
 
-const loggedUserJSON = window.localStorage.getItem('loggedBlogsAppUser')
+const loggedUserJSON = persistentUserService.getUser()
 const initialUser = loggedUserJSON ? JSON.parse(loggedUserJSON) : null
 
 const useUserStore = create(set => ({
