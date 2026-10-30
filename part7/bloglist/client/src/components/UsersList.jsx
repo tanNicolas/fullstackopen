@@ -17,7 +17,7 @@ const UsersList = () => {
 
   useEffect(() => {
     userService.getAll().then(users => setUsers(users))
-  }, [])
+  }, [setUsers])
 
   return (
     <>

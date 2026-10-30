@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import userService from '../services/users'
 import { useParams } from 'react-router-dom'
 
-const UserInfo = ({}) => {
+const UserInfo = () => {
   const [userProfile, setUserProfile] = useState(null)
   const [isLoading, setIsLoading] = useState(true)
   const { id } = useParams()

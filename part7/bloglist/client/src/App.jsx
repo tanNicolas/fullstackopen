@@ -32,7 +32,6 @@ import {
   useUser
 } from './stores'
 import UsersList from './components/UsersList'
-import userService from './services/users'
 import UserInfo from './components/UserInfo'
 import { Navigate } from 'react-router-dom'
 import persistentUserService from './services/persistentUser'
@@ -89,7 +88,7 @@ const App = () => {
       setBlogs(blogs.filter(b => b.id !== blogToDelete.id))
       navigate('/')
     } catch {
-      showToast("Couldn't delete blog", 'error')
+      showToast('Couldn\'t delete blog', 'error')
     }
   }
 
@@ -115,8 +114,6 @@ const App = () => {
 
   const match = useMatch('/blogs/:id')
   const blog = match ? blogs.find(blog => blog.id === match.params.id) : null
-
-  const profileMatch = useMatch('/users/:id')
 
   return (
     <Container>
