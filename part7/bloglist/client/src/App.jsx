@@ -124,10 +124,10 @@ const App = () => {
           <Typography variant="h5">Blogs App</Typography>
           <Box sx={{ flexGrow: 1 }} />
           <Button color="inherit" component={Link} style={padding} to="/">
-            Blogs
+            blogs
           </Button>
           <Button color="inherit" component={Link} style={padding} to="/users">
-            Users
+            users
           </Button>
           {!user && (
             <Button
@@ -136,7 +136,7 @@ const App = () => {
               style={padding}
               to="/login"
             >
-              Login
+              login
             </Button>
           )}
           {user && (
@@ -146,7 +146,7 @@ const App = () => {
               style={padding}
               to="/new-blog"
             >
-              New Blog
+              new blog
             </Button>
           )}
           {user && (
@@ -170,7 +170,7 @@ const App = () => {
             path="/"
             element={
               <div>
-                <h2>Blogs</h2>
+                <h2>blogs</h2>
                 <Toast />
                 {user && <div>{user.name} is logged in</div>}
                 <ul>

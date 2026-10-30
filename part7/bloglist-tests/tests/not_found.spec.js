@@ -24,6 +24,6 @@ test.describe('Nonexisting routes', () => {
     await page.getByRole('link', { name: 'blogs', exact: true }).click()
 
     await expect(page).toHaveURL('/')
-    await expect(page.getByRole('heading', { name: 'blogs' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'blogs', exact: true })).toBeVisible()
   })
 })

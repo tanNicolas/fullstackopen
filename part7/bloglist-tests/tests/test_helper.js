@@ -23,7 +23,7 @@ export const createBlogViaApi = async (request, token, blog) => {
 }
 
 export const login = async (page, { username, password }) => {
-  await page.getByRole('link', { name: 'Login', exact: true }).click()
+  await page.getByRole('link', { name: 'login', exact: true }).click()
   const inputs = page.locator('form input')
   await inputs.nth(0).fill(username)
   await inputs.nth(1).fill(password)
