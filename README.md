@@ -1,6 +1,6 @@
 # Full Stack Open
 
-My responses to [Full Stack Open](https://fullstackopen.com/en) "A Deep Dive Into Modern Web Development", taught by [The University of Helsinki](https://www.helsinki.fi/fi) in colaboration with [The Finnish Houston Inc.](https://www.houston-inc.com/).
+My responses to [Full Stack Open](https://fullstackopen.com/en): **A Deep Dive Into Modern Web Development**. Taught by [The University of Helsinki](https://www.helsinki.fi/fi) in colaboration with [The Finnish Houston Inc.](https://www.houston-inc.com/).
 
 ## Developer
 
@@ -8,6 +8,14 @@ Nicolás Gaete Tan
 
 ## Certificates
 
-Core Course (Parts 0-5)
+- Core Course (Parts 0-5) [Validation Link](https://studies.cs.helsinki.fi/stats/api/certificate/fullstackopen/en/e9363dc8588fd0daca3cff3471047485)
 
-![Base Certificate](https://studies.cs.helsinki.fi/stats/api/certificate/fullstackopen/en/e9363dc8588fd0daca3cff3471047485)
+![Base Certificate](./course-certificates/certificate-fullstack.png)
+
+- Part 6: State Management [Validation Link](https://courses.mooc.fi/certificates/validate/gb3qsarv2hasm5e)
+
+![Part 6 Certificate](./course-certificates/part6.png)
+
+- Part 7: Extension [Validation Link](https://courses.mooc.fi/certificates/validate/cib77gfa6m7hjjf)
+
+![Part 7 Certificate](./course-certificates/part7.png)
