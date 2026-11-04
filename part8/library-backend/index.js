@@ -129,6 +129,10 @@ const typeDefs = /* GraphQL */ `
       genres: [String!]!
     ): Book
   }
+
+  type Mutation {
+    editAuthor(name: String!, setBornTo: Int!): Author
+  }
 `
 
 const resolvers = {
@@ -157,6 +161,13 @@ const resolvers = {
       }
       books = books.concat(book)
       return book
+    },
+    editAuthor: (root, args) => {
+      const authorNames = authors.map(author => author.name)
+      if (!authorNames.includes(args.name)) return null
+      let author = authors.find(author => author.name === args.name)
+      author.born = args.setBornTo
+      return author
     }
   }
 }
