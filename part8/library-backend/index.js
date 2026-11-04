@@ -151,6 +151,10 @@ const resolvers = {
   Mutation: {
     addBook: (root, args) => {
       const book = { ...args, id: uuid() }
+      const authorNames = authors.map(author => author.name)
+      if (!authorNames.includes(book.author)) {
+        authors = authors.concat({ name: book.author, id: uuid() })
+      }
       books = books.concat(book)
       return book
     }
