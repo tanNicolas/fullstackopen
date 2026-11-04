@@ -101,7 +101,7 @@ const typeDefs = /* GraphQL */ `
   type Query {
     bookCount: Int!
     authorCount: Int!
-    allBooks(author: String): [Book]!
+    allBooks(author: String, genre: String): [Book]!
     allAuthors: [Author!]!
   }
 
@@ -124,7 +124,13 @@ const resolvers = {
   Query: {
     bookCount: () => books.length,
     authorCount: () => authors.length,
-    allBooks: (root, args) => books.filter(book => book.author === args.author),
+    allBooks: (root, args) =>
+      books.filter(
+        book =>
+          // short circuit evaluation
+          (!args.author || book.author === args.author) && // if no author is provided: !args.author = true => true or anything = true, get all books
+          (!args.genre || book.genres.includes(args.genre)) // on the other hand if genre is provided: false or expression, evaluate right expression
+      ),
     allAuthors: () =>
       authors.map(item => ({
         ...item,
