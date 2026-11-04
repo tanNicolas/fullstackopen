@@ -2,7 +2,10 @@ const Authors = (props) => {
   if (!props.show) {
     return null
   }
-  const authors = []
+  // const authors = []
+  if (!props.authors) {
+    return <div>Loading...</div>
+  }
 
   return (
     <div>
@@ -14,7 +17,7 @@ const Authors = (props) => {
             <th>born</th>
             <th>books</th>
           </tr>
-          {authors.map((a) => (
+          {props.authors.map((a) => (
             <tr key={a.id}>
               <td>{a.name}</td>
               <td>{a.born}</td>
