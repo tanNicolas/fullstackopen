@@ -110,6 +110,7 @@ const typeDefs = /* GraphQL */ `
     title: String!
     author: String!
     published: Int!
+    id: ID!
     genres: [String!]!
   }
 
@@ -150,6 +151,7 @@ const resolvers = {
   Mutation: {
     addBook: (root, args) => {
       const book = { ...args, id: uuid() }
+      console.log(book)
       books.concat(book)
       return book
     }
