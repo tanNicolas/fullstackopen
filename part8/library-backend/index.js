@@ -151,8 +151,7 @@ const resolvers = {
   Mutation: {
     addBook: (root, args) => {
       const book = { ...args, id: uuid() }
-      console.log(book)
-      books.concat(book)
+      books = books.concat(book)
       return book
     }
   }
