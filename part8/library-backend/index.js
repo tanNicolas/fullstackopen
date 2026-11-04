@@ -101,7 +101,7 @@ const typeDefs = /* GraphQL */ `
   type Query {
     bookCount: Int!
     authorCount: Int!
-    allBooks(author: String!): [Book!]!
+    allBooks(author: String): [Book]!
     allAuthors: [Author!]!
   }
 
