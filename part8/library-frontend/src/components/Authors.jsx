@@ -1,9 +1,6 @@
-import { gql } from '@apollo/client'
-import { useQuery } from '@apollo/client/react'
-import { ALL_AUTHORS } from '../queries'
-import { UPDATE_AUTHOR_BIRTH } from '../queries'
-import { useMutation } from '@apollo/client/react'
+import { useMutation, useQuery } from '@apollo/client/react'
 import { useState } from 'react'
+import { ALL_AUTHORS, UPDATE_AUTHOR_BIRTH } from '../queries'
 
 const Authors = props => {
   const [author, setAuthor] = useState('')
@@ -26,8 +23,8 @@ const Authors = props => {
     await updateAuthor({
       variables: { author: author, born: parseInt(born) }
     })
-    // setAuthor('')
-    // setBorn('')
+    setAuthor('')
+    setBorn('')
   }
 
   return (
@@ -50,28 +47,29 @@ const Authors = props => {
         </tbody>
       </table>
       <h3>Set birthyear</h3>
-      <form onSubmit={updateAuthorBirth}>
-        <div>
-          <label>
-            name
-            <input
-              type="text"
-              value={author}
-              onChange={({ target }) => setAuthor(target.value)}
-            />
-          </label>
-        </div>
-        <div>
-          <label>
-            born
-            <input
-              type="number"
-              value={born}
-              onChange={({ target }) => setBorn(target.value)}
-            />
-          </label>
-        </div>
-        <button type="submit">update author</button>
+      <form
+        onSubmit={updateAuthorBirth}
+        style={{ display: 'flex', flexDirection: 'column' }}
+      >
+        <label>
+          name
+          <input
+            type="text"
+            value={author}
+            onChange={({ target }) => setAuthor(target.value)}
+          />
+        </label>
+        <label>
+          born
+          <input
+            type="number"
+            value={born}
+            onChange={({ target }) => setBorn(target.value)}
+          />
+        </label>
+        <button type="submit" style={{ width: 'fit-content' }}>
+          update author
+        </button>
       </form>
     </div>
   )

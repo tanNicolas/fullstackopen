@@ -39,7 +39,10 @@ const NewBook = props => {
 
   return (
     <div>
-      <form onSubmit={submit}>
+      <form
+        onSubmit={submit}
+        style={{ display: 'flex', flexDirection: 'column' }}
+      >
         <label>
           title
           <input
@@ -74,7 +77,9 @@ const NewBook = props => {
           </button>
         </div>
         <div>genres: {genres.join(' ')}</div>
-        <button type="submit">create book</button>
+        <button type="submit" style={{ width: 'fit-content' }}>
+          create book
+        </button>
       </form>
     </div>
   )
