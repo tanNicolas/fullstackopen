@@ -1,6 +1,6 @@
 const mongoose = require('mongoose')
 
-const authorSchema = new mongoose.Schema({
+const authorSchema = mongoose.Schema({
   name: { type: String, required: true },
   born: { type: Number }
 })

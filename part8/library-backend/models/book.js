@@ -1,6 +1,6 @@
 const mongoose = require('mongoose')
 
-const bookSchema = new mongoose.schema({
+const bookSchema = mongoose.Schema({
   title: {
     type: String,
     required: true
