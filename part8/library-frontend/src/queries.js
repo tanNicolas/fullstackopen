@@ -43,3 +43,13 @@ export const ALL_AUTHORS = gql`
     }
   }
 `
+
+export const UPDATE_AUTHOR_BIRTH = gql`
+  mutation update($author: String!, $born: Int!) {
+    editAuthor(name: $author, setBornTo: $born) {
+      name
+      id
+      born
+    }
+  }
+`
