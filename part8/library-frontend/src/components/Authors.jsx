@@ -53,11 +53,17 @@ const Authors = props => {
       >
         <label>
           name
-          <input
-            type="text"
+          <select
+            id="author"
             value={author}
             onChange={({ target }) => setAuthor(target.value)}
-          />
+          >
+            {authors.map(a => (
+              <option key={a.id} value={a.name}>
+                {a.name}
+              </option>
+            ))}
+          </select>
         </label>
         <label>
           born
