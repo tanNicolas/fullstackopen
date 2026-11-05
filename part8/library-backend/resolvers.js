@@ -1,3 +1,5 @@
+const { v1: uuid } = require('uuid')
+
 let authors = [
   {
     name: 'Robert Martin',
