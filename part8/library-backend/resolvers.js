@@ -1,6 +1,8 @@
 const Book = require('./models/book')
 const Author = require('./models/author')
 const { GraphQLError } = require('graphql')
+const jwt = require('jsonwebtoken')
+const User = require('./models/user')
 
 let _authors = [
   {
@@ -120,10 +122,13 @@ const resolvers = {
         ).length
       }
       return authors
+    },
+    me: (root, args, context) => {
+      return context.currentUser
     }
   },
   Mutation: {
-    addBook: async (root, args) => {
+    addBook: async (root, args, context) => {
       // no db implementation, i'll leave this commented for study purposes
       // const book = { ...args, id: uuid() }
       // const authorNames = authors.map(author => author.name)
@@ -132,6 +137,15 @@ const resolvers = {
       // }
       // books = books.concat(book)
       // return book
+
+      const currentUser = context.currentUser
+      if (!currentUser) {
+        throw new GraphQLError('not authenticated', {
+          extensions: {
+            code: 'UNAUTHENTICATED'
+          }
+        })
+      }
 
       if (args.author.length < AUTHOR_MINIMAL_LENGTH) {
         throw new GraphQLError(
@@ -196,7 +210,7 @@ const resolvers = {
         })
       }
     },
-    editAuthor: async (root, args) => {
+    editAuthor: async (root, args, context) => {
       // no db implementation, i'll leave this commented for study purposes
       // const authorNames = authors.map(author => author.name)
       // if (!authorNames.includes(args.name)) return null
@@ -204,11 +218,50 @@ const resolvers = {
       // author.born = args.setBornTo
       // return author
 
+      const currentUser = context.currentUser
+      if (!currentUser) {
+        throw new GraphQLError('not authenticated', {
+          extensions: {
+            code: 'UNAUTHENTICATED'
+          }
+        })
+      }
+
       const author = await Author.findOne({ name: args.name })
       if (!author) return null
       author.born = args.setBornTo
       await author.save()
       return author
+    },
+    createUser: async (root, args) => {
+      const user = new User({ username: args.username })
+      return user.save().catch(error => {
+        throw new GraphQLError(`Error creating user ${error.message}`, {
+          extensions: {
+            code: 'BAD_USER_INPUT',
+            invalidArgs: args.username,
+            error
+          }
+        })
+      })
+    },
+    login: async (root, args) => {
+      const user = await User.findOne({ username: args.username })
+
+      if (!user || args.password !== 'secret') {
+        throw new GraphQLError('wrong credentials', {
+          extensions: {
+            code: 'BAD_USER_INPUT'
+          }
+        })
+      }
+
+      const userForToken = {
+        username: user.username,
+        id: user._id
+      }
+
+      return { value: jwt.sign(userForToken, process.env.JWT_SECRET) }
     }
   },
   Book: {
