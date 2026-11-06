@@ -3,7 +3,8 @@ const mongoose = require('mongoose')
 const bookSchema = mongoose.Schema({
   title: {
     type: String,
-    required: true
+    required: true,
+    minlength: 2
   },
   published: {
     type: Number,
