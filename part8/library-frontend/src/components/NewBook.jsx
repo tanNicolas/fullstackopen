@@ -10,7 +10,8 @@ const NewBook = props => {
   const [genres, setGenres] = useState([])
 
   const [createBook] = useMutation(CREATE_BOOK, {
-    refetchQueries: [{ query: ALL_BOOKS }, { query: ALL_AUTHORS }]
+    refetchQueries: [{ query: ALL_BOOKS }, { query: ALL_AUTHORS }],
+    onError: (error) => props.setError(error.message)
   })
 
   if (!props.show) {
@@ -30,7 +31,6 @@ const NewBook = props => {
     setAuthor('')
     setGenres([])
     setGenre('')
-    props.setPage('books')
   }
 
   const addGenre = () => {
@@ -49,6 +49,7 @@ const NewBook = props => {
           <input
             value={title}
             onChange={({ target }) => setTitle(target.value)}
+            required
           />
         </label>
         <label>
@@ -56,6 +57,7 @@ const NewBook = props => {
           <input
             value={author}
             onChange={({ target }) => setAuthor(target.value)}
+            required
           />
         </label>
         <label>
@@ -64,6 +66,7 @@ const NewBook = props => {
             type="number"
             value={published}
             onChange={({ target }) => setPublished(target.value)}
+            required
           />
         </label>
         <div>

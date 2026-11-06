@@ -1,8 +1,8 @@
-const { v1: uuid } = require('uuid')
 const Book = require('./models/book')
 const Author = require('./models/author')
+const { GraphQLError } = require('graphql')
 
-let authors = [
+let _authors = [
   {
     name: 'Robert Martin',
     id: 'afa51ab0-344d-11e9-a414-719c6709cf3e',
@@ -28,7 +28,7 @@ let authors = [
   }
 ]
 
-let books = [
+let _books = [
   {
     title: 'Clean Code',
     published: 2008,
@@ -80,6 +80,9 @@ let books = [
   }
 ]
 
+const AUTHOR_MINIMAL_LENGTH = 2
+const TITLE_MINIMAL_LENGTH = 2
+
 const resolvers = {
   Query: {
     bookCount: async () => Book.collection.countDocuments(),
@@ -130,8 +133,41 @@ const resolvers = {
       // books = books.concat(book)
       // return book
 
+      if (args.author.length < AUTHOR_MINIMAL_LENGTH) {
+        throw new GraphQLError(
+          `Author name must be at least ${AUTHOR_MINIMAL_LENGTH} chars long`,
+          {
+            extensions: {
+              code: 'BAD_USER_INPUT',
+              invalidArgs: args.author
+            }
+          }
+        )
+      }
+      if (args.title.length < TITLE_MINIMAL_LENGTH) {
+        throw new GraphQLError(
+          `Title name must be at least ${AUTHOR_MINIMAL_LENGTH} chars long`,
+          {
+            extensions: {
+              code: 'BAD_USER_INPUT',
+              invalidArgs: args.title
+            }
+          }
+        )
+      }
+      const bookExists = await Book.findOne({ title: args.title })
+      if (bookExists) {
+        throw (
+          new GraphQLError('A book with this title already exists'),
+          {
+            extensions: {
+              code: 'BAD_USER_INPUT',
+              invalidArgs: args.title
+            }
+          }
+        )
+      }
       const authors = await Author.distinct('name')
-      console.log(authors)
       if (!authors.includes(args.author)) {
         await Author.create({
           name: args.author
@@ -156,7 +192,7 @@ const resolvers = {
     }
   },
   Book: {
-    author: (root) => {
+    author: root => {
       return {
         name: root.author
       }
