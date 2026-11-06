@@ -32,6 +32,7 @@ const typeDefs = /* GraphQL */ `
     editAuthor(name: String!, setBornTo: Int!): Author
     createUser(username: String!, favoriteGenre: String!): User
     login(username: String!, password: String!): Token
+    _resetDatabase: Boolean
   }
 
   type User {
