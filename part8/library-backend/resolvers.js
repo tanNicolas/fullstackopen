@@ -98,7 +98,7 @@ const resolvers = {
         query.author = args.author
       }
       if (args.genre) {
-        query.genre = args.genre
+        query.genres = args.genre
       }
       return Book.find(query)
     },
