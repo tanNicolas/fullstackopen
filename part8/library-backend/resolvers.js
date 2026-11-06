@@ -82,8 +82,8 @@ let _books = [
   }
 ]
 
-const AUTHOR_MINIMAL_LENGTH = 2
-const TITLE_MINIMAL_LENGTH = 2
+const AUTHOR_MINIMAL_LENGTH = 3
+const TITLE_MINIMAL_LENGTH = 3
 
 const resolvers = {
   Query: {
