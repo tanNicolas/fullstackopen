@@ -1,4 +1,6 @@
 const { v1: uuid } = require('uuid')
+const Book = require('./models/book')
+const Author = require('./models/author')
 
 let authors = [
   {
@@ -80,36 +82,76 @@ let books = [
 
 const resolvers = {
   Query: {
-    bookCount: () => books.length,
-    authorCount: () => authors.length,
-    allBooks: (root, args) =>
-      books.filter(
-        book =>
-          // short circuit evaluation
-          (!args.author || book.author === args.author) && // if no author is provided: !args.author = true => true or anything = true, get all books
-          (!args.genre || book.genres.includes(args.genre)) // on the other hand if genre is provided: false or expression, evaluate right expression
-      ),
-    allAuthors: () =>
-      authors.map(item => ({
-        ...item,
-        bookCount: books.filter(book => book.author === item.name).length
-      }))
+    bookCount: async () => Book.collection.countDocuments(),
+    authorCount: async () => Author.collection.countDocuments(),
+    allBooks: async (root, args) => {
+      // no db implementation, i'll leave this commented for study purposes
+      // books.filter(
+      //   book =>
+      //     // short circuit evaluation
+      //     (!args.author || book.author === args.author) && // if no author is provided: !args.author = true => true or anything = true, get all books
+      //     (!args.genre || book.genres.includes(args.genre)) // on the other hand if genre is provided: false or expression, evaluate right expression
+      // ),
+
+      const query = {}
+      if (args.author) {
+        query.author = args.author
+      }
+      if (args.genre) {
+        query.genre = args.genre
+      }
+      return Book.find(query)
+    },
+    allAuthors: async () => {
+      // no db implementation, i'll leave this commented for study purposes
+      // authors.map(item => ({
+      //   ...item,
+      //   bookCount: books.filter(book => book.author === item.name).length
+      // }))
+
+      const authors = await Author.find({})
+      const books = await Book.find({})
+      for (const author of authors) {
+        author.bookCount = books.filter(
+          book => book.author === author.name
+        ).length
+      }
+      return authors
+    }
   },
   Mutation: {
-    addBook: (root, args) => {
-      const book = { ...args, id: uuid() }
-      const authorNames = authors.map(author => author.name)
-      if (!authorNames.includes(book.author)) {
-        authors = authors.concat({ name: book.author, id: uuid() })
+    addBook: async (root, args) => {
+      // no db implementation, i'll leave this commented for study purposes
+      // const book = { ...args, id: uuid() }
+      // const authorNames = authors.map(author => author.name)
+      // if (!authorNames.includes(book.author)) {
+      //   authors = authors.concat({ name: book.author, id: uuid() })
+      // }
+      // books = books.concat(book)
+      // return book
+
+      const authors = await Author.distinct('name')
+      console.log(authors)
+      if (!authors.includes(args.author)) {
+        await Author.create({
+          name: args.author
+        })
       }
-      books = books.concat(book)
+      const book = await Book.create({ ...args })
       return book
     },
-    editAuthor: (root, args) => {
-      const authorNames = authors.map(author => author.name)
-      if (!authorNames.includes(args.name)) return null
-      let author = authors.find(author => author.name === args.name)
+    editAuthor: async (root, args) => {
+      // no db implementation, i'll leave this commented for study purposes
+      // const authorNames = authors.map(author => author.name)
+      // if (!authorNames.includes(args.name)) return null
+      // let author = authors.find(author => author.name === args.name)
+      // author.born = args.setBornTo
+      // return author
+
+      const author = await Author.findOne({ name: args.name })
+      if (!author) return null
       author.born = args.setBornTo
+      await author.save()
       return author
     }
   }
