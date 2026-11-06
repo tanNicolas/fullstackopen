@@ -169,12 +169,32 @@ const resolvers = {
       }
       const authors = await Author.distinct('name')
       if (!authors.includes(args.author)) {
-        await Author.create({
-          name: args.author
+        try {
+          await Author.create({
+            name: args.author
+          })
+        } catch (error) {
+          throw new GraphQLError(`Saving Author failed: ${error.message}`, {
+            extensions: {
+              code: 'BAD_USER_INPUT',
+              invalidArgs: args.author,
+              error
+            }
+          })
+        }
+      }
+      try {
+        const book = await Book.create({ ...args })
+        return book
+      } catch (error) {
+        throw new GraphQLError(`Saving Book failed: ${error.message}`, {
+          extensions: {
+            code: 'BAD_USER_INPUT',
+            invalidArgs: args,
+            error
+          }
         })
       }
-      const book = await Book.create({ ...args })
-      return book
     },
     editAuthor: async (root, args) => {
       // no db implementation, i'll leave this commented for study purposes
