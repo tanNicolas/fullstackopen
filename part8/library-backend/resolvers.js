@@ -154,6 +154,13 @@ const resolvers = {
       await author.save()
       return author
     }
+  },
+  Book: {
+    author: (root) => {
+      return {
+        name: root.author
+      }
+    }
   }
 }
 
