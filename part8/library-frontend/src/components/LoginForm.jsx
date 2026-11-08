@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useMutation } from '@apollo/client/react'
 import { LOGIN } from '../queries'
 
-const LoginForm = ({ setError, setToken, show }) => {
+const LoginForm = ({ setError, setToken, show, setPage }) => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
 
@@ -11,6 +11,9 @@ const LoginForm = ({ setError, setToken, show }) => {
       const token = data.login.value
       setToken(token)
       localStorage.setItem('phonebook-user-token', token)
+      setPage('authors')
+      setUsername('')
+      setPassword('')
     },
     onError: error => {
       setError(error.message)
@@ -33,6 +36,7 @@ const LoginForm = ({ setError, setToken, show }) => {
           <input
             value={username}
             onChange={({ target }) => setUsername(target.value)}
+            required
           />
         </div>
         <div>
@@ -41,6 +45,7 @@ const LoginForm = ({ setError, setToken, show }) => {
             type="password"
             value={password}
             onChange={({ target }) => setPassword(target.value)}
+            required
           />
         </div>
         <button type="submit">login</button>
