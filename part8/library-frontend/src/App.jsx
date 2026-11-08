@@ -12,6 +12,7 @@ const App = () => {
   const [token, setToken] = useState(
     localStorage.getItem('phonebook-user-token')
   )
+  const client = useApolloClient()
 
   const notify = message => {
     setErrorMessage(message)
@@ -24,6 +25,7 @@ const App = () => {
     setToken(null)
     localStorage.clear()
     client.resetStore()
+    setPage('authors')
   }
 
   return (
@@ -31,9 +33,9 @@ const App = () => {
       <div>
         <button onClick={() => setPage('authors')}>authors</button>
         <button onClick={() => setPage('books')}>books</button>
-        <button onClick={() => setPage('add')}>add book</button>
+        {token && <button onClick={() => setPage('add')}>add book</button>}
         {!token && <button onClick={() => setPage('login')}>login</button>}
-        {token && <button onClick={() => onLogout}>logout</button>}
+        {token && <button onClick={() => onLogout()}>logout</button>}
       </div>
 
       <Notify errorMessage={errorMessage} />
@@ -44,7 +46,12 @@ const App = () => {
 
       <NewBook show={page === 'add'} setPage={setPage} setError={notify} />
 
-      <LoginForm show={page === 'login'} />
+      <LoginForm
+        show={page === 'login'}
+        setToken={setToken}
+        setError={notify}
+        setPage={setPage}
+      />
     </div>
   )
 }
