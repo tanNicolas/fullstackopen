@@ -1,8 +1,9 @@
 name: Test library-backend
 
 on:
-  # push:
-  #   branches: [ main, master ]
+  push:
+    branches: [main]
+    paths: 'part8/**'
   workflow_dispatch:
 
 jobs:
