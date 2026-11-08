@@ -234,7 +234,10 @@ const resolvers = {
       return author
     },
     createUser: async (root, args) => {
-      const user = new User({ username: args.username, favoriteGenre: args.favoriteGenre })
+      const user = new User({
+        username: args.username,
+        favoriteGenre: args.favoriteGenre
+      })
       return user.save().catch(error => {
         throw new GraphQLError(`Error creating user ${error.message}`, {
           extensions: {
