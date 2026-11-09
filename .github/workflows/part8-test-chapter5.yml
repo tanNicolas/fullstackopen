@@ -28,7 +28,7 @@ jobs:
         run: npm ci
 
       - name: Install E2E test dependencies
-        working-directory: tests-chapter5
+        working-directory: part8/tests-chapter5
         run: npm ci
 
       - name: Install Playwright browsers

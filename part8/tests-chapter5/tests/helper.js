@@ -8,44 +8,44 @@ const initialBooks = [
     title: 'Clean Code',
     published: 2008,
     author: 'Robert Martin',
-    genres: ['refactoring'],
+    genres: ['refactoring']
   },
   {
     title: 'Agile software development',
     published: 2002,
     author: 'Robert Martin',
-    genres: ['agile', 'patterns', 'design'],
+    genres: ['agile', 'patterns', 'design']
   },
   {
     title: 'Refactoring, edition 2',
     published: 2018,
     author: 'Martin Fowler',
-    genres: ['refactoring'],
+    genres: ['refactoring']
   },
   {
     title: 'Refactoring to patterns',
     published: 2008,
     author: 'Joshua Kerievsky',
-    genres: ['refactoring', 'patterns'],
+    genres: ['refactoring', 'patterns']
   },
   {
     title: 'Crime and punishment',
     published: 1866,
     author: 'Fyodor Dostoevsky',
-    genres: ['classic', 'crime'],
-  },
+    genres: ['classic', 'crime']
+  }
 ]
 
 const gql = async (request, query, variables, token) => {
   const headers = token ? { Authorization: `Bearer ${token}` } : {}
   const response = await request.post(GRAPHQL_URL, {
     data: { query, variables },
-    headers,
+    headers
   })
   return response.json()
 }
 
-const seedDatabase = async (request) => {
+const seedDatabase = async request => {
   await gql(request, 'mutation { _resetDatabase }')
 
   await gql(
@@ -53,7 +53,7 @@ const seedDatabase = async (request) => {
     `mutation($username: String!, $favoriteGenre: String!) {
       createUser(username: $username, favoriteGenre: $favoriteGenre) { id }
     }`,
-    TEST_USER,
+    TEST_USER
   )
 
   const loginResult = await gql(
@@ -61,7 +61,7 @@ const seedDatabase = async (request) => {
     `mutation($username: String!, $password: String!) {
       login(username: $username, password: $password) { value }
     }`,
-    { username: TEST_USER.username, password: TEST_PASSWORD },
+    { username: TEST_USER.username, password: TEST_PASSWORD }
   )
   const token = loginResult.data.login.value
 
@@ -72,7 +72,7 @@ const seedDatabase = async (request) => {
         addBook(title: $title, author: $author, published: $published, genres: $genres) { id }
       }`,
       book,
-      token,
+      token
     )
   }
 
@@ -80,7 +80,7 @@ const seedDatabase = async (request) => {
   const authorBirthYears = [
     { name: 'Robert Martin', setBornTo: 1952 },
     { name: 'Martin Fowler', setBornTo: 1963 },
-    { name: 'Fyodor Dostoevsky', setBornTo: 1821 },
+    { name: 'Fyodor Dostoevsky', setBornTo: 1821 }
   ]
   for (const author of authorBirthYears) {
     await gql(
@@ -89,7 +89,7 @@ const seedDatabase = async (request) => {
         editAuthor(name: $name, setBornTo: $setBornTo) { id }
       }`,
       author,
-      token,
+      token
     )
   }
 }
