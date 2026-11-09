@@ -17,7 +17,7 @@ const Books = props => {
   let allGenres = []
   books.forEach(book => (allGenres = [...allGenres, ...book.genres]))
   allGenres = [...new Set(allGenres)]
-  allGenres.push('all')
+  allGenres.push('all genres')
 
   const onFilter = event => {
     console.log(event.target.value)
@@ -25,7 +25,7 @@ const Books = props => {
     // if (event.target.value === 'all') setFilter(null)      react state implementation
 
     result.refetch({ genre: event.target.value })
-    if (event.target.value === 'all') result.refetch({ genre: null })
+    if (event.target.value === 'all genres') result.refetch({ genre: null })
     else result.refetch({ genre: event.target.value })
   }
 
