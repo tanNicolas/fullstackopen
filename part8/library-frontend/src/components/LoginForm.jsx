@@ -16,7 +16,7 @@ const LoginForm = ({ setError, setToken, show, setPage }) => {
       setPassword('')
     },
     onError: error => {
-      setError(error.message)
+      setError('login failed')
     }
   })
 
