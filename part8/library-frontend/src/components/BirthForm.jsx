@@ -31,6 +31,7 @@ const BirthForm = ({ authors }) => {
             id="author"
             value={author}
             onChange={({ target }) => setAuthor(target.value)}
+            name='name'
           >
             {authors.map(a => (
               <option key={a.id} value={a.name}>
