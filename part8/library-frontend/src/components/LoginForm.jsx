@@ -31,15 +31,15 @@ const LoginForm = ({ setError, setToken, show, setPage }) => {
     <div>
       <h2>login</h2>
       <form onSubmit={submit}>
-        <div>
+        <label>
           username{' '}
           <input
             value={username}
             onChange={({ target }) => setUsername(target.value)}
             required
           />
-        </div>
-        <div>
+        </label>
+        <label>
           password{' '}
           <input
             type="password"
@@ -47,7 +47,7 @@ const LoginForm = ({ setError, setToken, show, setPage }) => {
             onChange={({ target }) => setPassword(target.value)}
             required
           />
-        </div>
+        </label>
         <button type="submit">login</button>
       </form>
     </div>
