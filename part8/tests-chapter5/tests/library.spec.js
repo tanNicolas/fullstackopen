@@ -92,8 +92,8 @@ describe('Library app', () => {
       })
 
       await page.getByRole('button', { name: 'books' }).click()
-      await expect(page.getByText('Test Book')).toBeVisible()
-      await expect(page.getByText('Test Author')).toBeVisible()
+      await expect(page.getByText('Test Book', { exact: true })).toBeVisible()
+      await expect(page.getByText('Test Author', { exact: true })).toBeVisible()
     })
 
     test('author birth year can be updated', async ({ page }) => {
