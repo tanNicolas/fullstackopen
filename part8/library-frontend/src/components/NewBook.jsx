@@ -10,8 +10,17 @@ const NewBook = props => {
   const [genres, setGenres] = useState([])
 
   const [createBook] = useMutation(CREATE_BOOK, {
-    refetchQueries: [{ query: ALL_BOOKS }, { query: ALL_AUTHORS }],
-    onError: (error) => props.setError(error.message)
+    // refetchQueries: [{ query: ALL_BOOKS }, { query: ALL_AUTHORS }],
+
+    update: (cache, response) => {
+      cache.updateQuery({ query: ALL_BOOKS }, ({ allBooks }) => {
+        console.log(allBooks)
+        return {
+          allBooks: allBooks.concat(response.data.addBook)
+        }
+      })
+    },
+    onError: error => props.setError(error.message)
   })
 
   if (!props.show) {
