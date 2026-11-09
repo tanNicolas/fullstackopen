@@ -5,6 +5,7 @@ import { useState } from 'react'
 const Books = props => {
   // const [filter, setFilter] = useState(null)      react state implementation
   const result = useQuery(ALL_BOOKS)
+  const [currentFilter, setCurrentFilter] = useState('all genres')
 
   if (!props.show) {
     return null
@@ -20,10 +21,10 @@ const Books = props => {
   allGenres.push('all genres')
 
   const onFilter = event => {
-    console.log(event.target.value)
     // setFilter(event.target.value)      react state implementation
     // if (event.target.value === 'all') setFilter(null)      react state implementation
 
+    setCurrentFilter(event.target.value)
     result.refetch({ genre: event.target.value })
     if (event.target.value === 'all genres') result.refetch({ genre: null })
     else result.refetch({ genre: event.target.value })
@@ -34,6 +35,9 @@ const Books = props => {
   return (
     <div>
       <h2>books</h2>
+      <div>
+        in genre: <span id="genre">{currentFilter}</span>
+      </div>
 
       <table>
         <tbody>
