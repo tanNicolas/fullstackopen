@@ -5,6 +5,7 @@ import NewBook from './components/NewBook'
 import Notify from './components/Notify'
 import LoginForm from './components/LoginForm'
 import { useApolloClient } from '@apollo/client/react'
+import Recommendations from './components/Recommendations'
 
 const App = () => {
   const [page, setPage] = useState('authors')
@@ -35,6 +36,9 @@ const App = () => {
         <button onClick={() => setPage('books')}>books</button>
         {token && <button onClick={() => setPage('add')}>add book</button>}
         {!token && <button onClick={() => setPage('login')}>login</button>}
+        {token && (
+          <button onClick={() => setPage('recommendations')}>recommend</button>
+        )}
         {token && <button onClick={() => onLogout()}>logout</button>}
       </div>
 
@@ -52,6 +56,8 @@ const App = () => {
         setError={notify}
         setPage={setPage}
       />
+
+      <Recommendations show={page === 'recommendations'} />
     </div>
   )
 }
