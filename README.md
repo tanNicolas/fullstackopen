@@ -23,3 +23,9 @@ Nicolás Gaete Tan
 - Part 7: Extension [Validation Link](https://courses.mooc.fi/certificates/validate/cib77gfa6m7hjjf)
 
 ![Part 7 Certificate](./course-certificates/part7.png)
+
+---
+
+- Part 8: GraphQL [Validation Link](https://courses.mooc.fi/certificates/validate/874gfym5im524jy)
+
+![Part 8 Certificate](./course-certificates/part8.png)
