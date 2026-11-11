@@ -42,4 +42,41 @@ function calculateExercises(dailyExercise: number[], target: number): Result {
   };
 }
 
-console.log(calculateExercises([3, 0, 2, 4.5, 0, 3, 1], 2));
+// console.log(calculateExercises([3, 0, 2, 4.5, 0, 3, 1], 2));
+
+interface ParsedArgs {
+  target: number;
+  exercises: number[];
+}
+
+const parseArgs = (args: string[]): ParsedArgs => {
+  if (args.length < 4) throw new Error('Not enough arguments');
+  if (args.length > 34) throw new Error('Too many arguments');
+
+  const argTarget = args[2];
+  const argExercises = args.slice(3);
+
+  const target = Number(argTarget);
+  const exercises = argExercises.map(Number);
+
+  if (isNaN(target) || exercises.includes(NaN)) {
+    throw new Error('Target and Exercises must be numbers');
+  }
+
+  return {
+    target,
+    exercises
+  };
+};
+
+try {
+  const { target, exercises } = parseArgs(process.argv);
+  const result = calculateExercises(exercises, target);
+  console.log(result);
+} catch (error: unknown) {
+  let errorMessage = 'Something bad happened.';
+  if (error instanceof Error) {
+    errorMessage += ' Error: ' + error.message;
+  }
+  console.log(errorMessage);
+}
