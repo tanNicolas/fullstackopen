@@ -10,4 +10,38 @@ const calculateBmi = (height: number, weight: number): string => {
   return 'Obese (Class III)';
 };
 
-console.log(calculateBmi(180, 74))
+const parseArgs = (args: string[]) => {
+  if (args.length !== 4)
+    throw new Error('Incorrect number of arguments, must be equal to 4');
+  const heighArg = args[2];
+  const weightArg = args[3];
+  const height = Number(heighArg);
+  const weight = Number(weightArg);
+  if ([height, weight].includes(NaN)) {
+    throw new Error('Weight and Height must be numbers');
+  }
+  return {
+    height,
+    weight
+  };
+};
+
+const cliEntry = () => {
+  try {
+    const { height, weight } = parseArgs(process.argv);
+    const result = calculateBmi(height, weight);
+    console.log(result);
+  } catch (error: unknown) {
+    let errorMessage = 'Something bad happened.';
+    if (error instanceof Error) {
+      errorMessage += ' Error: ' + error.message;
+    }
+    console.log(errorMessage);
+  }
+};
+
+if (process.argv[1] === import.meta.filename) {
+  cliEntry();
+}
+
+export default calculateBmi;
