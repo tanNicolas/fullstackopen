@@ -69,14 +69,20 @@ const parseArgs = (args: string[]): ParsedArgs => {
   };
 };
 
-try {
-  const { target, exercises } = parseArgs(process.argv);
-  const result = calculateExercises(exercises, target);
-  console.log(result);
-} catch (error: unknown) {
-  let errorMessage = 'Something bad happened.';
-  if (error instanceof Error) {
-    errorMessage += ' Error: ' + error.message;
+const cliEntry = () => {
+  try {
+    const { target, exercises } = parseArgs(process.argv);
+    const result = calculateExercises(exercises, target);
+    console.log(result);
+  } catch (error: unknown) {
+    let errorMessage = 'Something bad happened.';
+    if (error instanceof Error) {
+      errorMessage += ' Error: ' + error.message;
+    }
+    console.log(errorMessage);
   }
-  console.log(errorMessage);
+};
+
+if (process.argv[1] === import.meta.filename) {
+  cliEntry();
 }

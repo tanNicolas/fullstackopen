@@ -10,7 +10,12 @@ const calculateBmi = (height: number, weight: number): string => {
   return 'Obese (Class III)';
 };
 
-const parseArgs = (args: string[]) => {
+interface ParsedArgs {
+  height: number;
+  weight: number;
+}
+
+const parseArgs = (args: string[]): ParsedArgs => {
   if (args.length !== 4)
     throw new Error('Incorrect number of arguments, must be equal to 4');
   const heighArg = args[2];
