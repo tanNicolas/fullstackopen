@@ -18,7 +18,10 @@ const getRating = (average: number, target: number): Rating => {
   return 1;
 };
 
-function calculateExercises(dailyExercise: number[], target: number): Result {
+export function calculateExercises(
+  dailyExercise: number[],
+  target: number
+): Result {
   const periodLength = dailyExercise.length;
   const trainingDays = dailyExercise.filter(d => d > 0).length;
   const average =

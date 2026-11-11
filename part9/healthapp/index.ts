@@ -1,7 +1,9 @@
 import express from 'express';
+import type { Request, Response } from 'express';
 const app = express();
 
 import calculateBmi from './bmiCalculator.ts';
+import { calculateExercises } from './exerciseCalculator.ts';
 
 app.get('/hello', (_req, res) => {
   res.send('Hello Full Stack');
@@ -29,7 +31,30 @@ app.get('/bmi', (req, res) => {
   });
 });
 
-const PORT = 3003;
+app.use(express.json());
+
+app.post('/exercises', (req: Request, res: Response) => {
+  const body = req.body as ExercisesArgs; // "dirty" trick
+  const dailyExerciseArg = body.daily_exercises;
+  const targetArg = body.target;
+  if (!dailyExerciseArg || !targetArg)
+    return res.json({ error: 'parameters missing' });
+  const dailyExercise = dailyExerciseArg.map(Number);
+  const target = Number(targetArg);
+  if (dailyExercise.includes(NaN) || isNaN(target))
+    return res.json({ error: 'malformatted parameters' });
+  const result = calculateExercises(dailyExercise, target);
+  return res.json({
+    result
+  });
+});
+
+interface ExercisesArgs {
+  target: number;
+  daily_exercises: number[];
+}
+
+const PORT = 3000;
 
 app.listen(PORT, () => {
   console.log(
