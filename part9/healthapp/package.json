@@ -8,7 +8,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "calculateBmi": "tsc && node bmiCalculator.ts",
     "calculateExercises": "tsc && node exerciseCalculator.ts",
-    "start": "tsc && node index.ts"
+    "start": "tsc && node index.ts",
+    "dev": "tsc && node --watch index.ts"
   },
   "author": "",
   "license": "ISC",
