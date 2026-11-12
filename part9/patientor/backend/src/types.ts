@@ -18,3 +18,11 @@ export interface PatientEntry {
 export type PatientEntrySafe = Omit<PatientEntry, 'ssn'>;
 
 export type NewPatientEntry = Omit<PatientEntry, 'id'>;
+
+export const GenderValues = {
+  Male: 'male',
+  Female: 'female',
+  Other: 'other'
+};
+
+export type Gender = (typeof GenderValues)[keyof typeof GenderValues];

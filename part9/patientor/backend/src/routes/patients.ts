@@ -1,6 +1,11 @@
-import express, { type Response } from 'express';
+import express, { type Response, type Request } from 'express';
 import patientsService from '../services/patients.ts';
-import type { PatientEntrySafe } from '../types.ts';
+import type {
+  PatientEntrySafe,
+  NewPatientEntry,
+  PatientEntry
+} from '../types.ts';
+import parseNewPatientEntry from '../utils.ts';
 
 const router = express.Router();
 
@@ -9,16 +14,13 @@ router.get('/', (_req, res: Response<PatientEntrySafe[]>) => {
   res.send(data);
 });
 
-router.post('/', (req, res) => {
-  const { name, dateOfBirth, ssn, gender, occupation } = req.body;
-  const addedEntry = patientsService.addPatient({
-    name,
-    dateOfBirth,
-    ssn,
-    gender,
-    occupation
-  });
-  res.json(addedEntry);
-});
+router.post(
+  '/',
+  (req: Request<{}, {}, NewPatientEntry>, res: Response<PatientEntry>) => {
+    const newEntry = parseNewPatientEntry(req.body);
+    const addedEntry = patientsService.addPatient(newEntry);
+    res.json(addedEntry);
+  }
+);
 
 export default router;

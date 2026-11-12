@@ -1,8 +1,8 @@
 import patientsData from '../../data/patients.ts';
-import type { PatientPublicData, NewPatientEntry } from '../types.ts';
+import type { PatientEntrySafe, NewPatientEntry } from '../types.ts';
 import { v1 as uuid } from 'uuid';
 
-const getEntries = (): PatientPublicData[] => {
+const getEntries = (): PatientEntrySafe[] => {
   return patientsData.map(({ id, name, dateOfBirth, gender, occupation }) => ({
     id,
     name,
