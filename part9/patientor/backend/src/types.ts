@@ -15,6 +15,6 @@ export interface PatientEntry {
   occupation: string;
 }
 
-export type PatientPublicData = Omit<PatientEntry, 'ssn'>;
+export type PatientEntrySafe = Omit<PatientEntry, 'ssn'>;
 
 export type NewPatientEntry = Omit<PatientEntry, 'id'>;
