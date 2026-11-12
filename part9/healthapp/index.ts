@@ -6,21 +6,21 @@ import calculateBmi from './bmiCalculator.ts';
 import { calculateExercises } from './exerciseCalculator.ts';
 
 app.get('/hello', (_req, res) => {
-  res.send('Hello Full Stack');
+  res.send('Hello Full Stack!');
 });
 
 app.get('/bmi', (req, res) => {
   const heightParam = req.query.height;
   const weightParam = req.query.weight;
-  if (!heightParam && !weightParam) {
-    return res.json({
+  if (!heightParam || !weightParam) {
+    return res.status(400).json({
       error: 'malformatted parameters'
     });
   }
   const height = Number(heightParam);
   const weight = Number(weightParam);
   if (isNaN(height) || isNaN(weight)) {
-    return res.json({
+    return res.status(400).json({
       error: 'malformatted parameters'
     });
   }
@@ -45,7 +45,7 @@ app.post('/exercises', (req: Request, res: Response) => {
     return res.json({ error: 'malformatted parameters' });
   const result = calculateExercises(dailyExercise, target);
   return res.json({
-    result
+    ...result
   });
 });
 
