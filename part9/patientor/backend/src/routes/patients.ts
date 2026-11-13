@@ -1,11 +1,13 @@
 import express, { type Response, type Request } from 'express';
 import patientsService from '../services/patients.ts';
+import { NewPatientEntrySchema } from '../types.ts';
 import type {
-  PatientEntrySafe,
   NewPatientEntry,
-  PatientEntry
+  PatientEntry,
+  PatientEntryError,
+  PatientEntrySafe
 } from '../types.ts';
-import parseNewPatientEntry from '../utils.ts';
+import z from 'zod';
 
 const router = express.Router();
 
@@ -16,10 +18,21 @@ router.get('/', (_req, res: Response<PatientEntrySafe[]>) => {
 
 router.post(
   '/',
-  (req: Request<{}, {}, NewPatientEntry>, res: Response<PatientEntry>) => {
-    const newEntry = parseNewPatientEntry(req.body);
-    const addedEntry = patientsService.addPatient(newEntry);
-    res.json(addedEntry);
+  (
+    req: Request<{}, {}, NewPatientEntry>,
+    res: Response<PatientEntry | PatientEntryError>
+  ) => {
+    try {
+      const newEntry = NewPatientEntrySchema.parse(req.body);
+      const addedEntry = patientsService.addPatient(newEntry);
+      res.json(addedEntry);
+    } catch (error: unknown) {
+      if (error instanceof z.ZodError) {
+        res.status(400).send({ error: error.issues });
+      } else {
+        res.status(400).send({ error: 'unknown error' });
+      }
+    }
   }
 );
 
