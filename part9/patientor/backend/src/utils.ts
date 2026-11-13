@@ -50,7 +50,7 @@ const parseDate = (date: unknown): string => {
 };
 
 const isGender = (gender: string): gender is Gender => {
-  return (Object.values(GenderValues) as string[]).includes(gender);
+  return (Object.values<string>(GenderValues)).includes(gender);
 };
 
 const parseGender = (gender: unknown): Gender => {

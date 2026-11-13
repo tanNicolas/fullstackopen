@@ -19,7 +19,7 @@ router.get('/', (_req, res: Response<PatientEntrySafe[]>) => {
 router.post(
   '/',
   (
-    req: Request<{}, {}, NewPatientEntry>,
+    req: Request<unknown, unknown, NewPatientEntry>,
     res: Response<PatientEntry | PatientEntryError>
   ) => {
     try {
