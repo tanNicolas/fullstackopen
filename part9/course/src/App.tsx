@@ -7,23 +7,30 @@ interface CoursePartBase {
   exerciseCount: number;
 }
 
-interface CoursePartBasic extends CoursePartBase {
+interface CoursePartBaseExtended extends CoursePartBase {
   description: string;
+}
+
+export interface CoursePartBasic extends CoursePartBaseExtended {
+  // description: string;
   kind: 'basic';
 }
 
-interface CoursePartGroup extends CoursePartBase {
+export interface CoursePartGroup extends CoursePartBase {
   groupProjectCount: number;
   kind: 'group';
 }
 
-interface CoursePartBackground extends CoursePartBase {
-  description: string;
+export interface CoursePartBackground extends CoursePartBaseExtended {
+  // description: string;
   backgroundMaterial: string;
   kind: 'background';
 }
 
-type CoursePart = CoursePartBasic | CoursePartGroup | CoursePartBackground;
+export type CoursePart =
+  | CoursePartBasic
+  | CoursePartGroup
+  | CoursePartBackground;
 
 const courseParts: CoursePart[] = [
   {
