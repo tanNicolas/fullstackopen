@@ -27,10 +27,16 @@ export interface CoursePartBackground extends CoursePartBaseExtended {
   kind: 'background';
 }
 
+export interface CoursePartSpecial extends CoursePartBaseExtended {
+  requirements: string[];
+  kind: 'special';
+}
+
 export type CoursePart =
   | CoursePartBasic
   | CoursePartGroup
-  | CoursePartBackground;
+  | CoursePartBackground
+  | CoursePartSpecial;
 
 const courseParts: CoursePart[] = [
   {
@@ -64,6 +70,13 @@ const courseParts: CoursePart[] = [
     exerciseCount: 10,
     description: 'a hard part',
     kind: 'basic'
+  },
+  {
+    name: 'Backend development',
+    exerciseCount: 21,
+    description: 'Typing the backend',
+    requirements: ['nodejs', 'jest'],
+    kind: 'special'
   }
 ];
 

@@ -44,6 +44,20 @@ const Part = ({ part }: PartProps) => {
           <div>submit to {part.backgroundMaterial}</div>
         </>
       );
+    case 'special':
+      return (
+        <>
+          <div>
+            <b>
+              {part.name} {part.exerciseCount}
+            </b>
+          </div>
+          <div>
+            <i>{part.description}</i>
+          </div>
+          <div>required skills: {part.requirements.join(', ')}</div>
+        </>
+      );
   }
 };
 
