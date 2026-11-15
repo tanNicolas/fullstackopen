@@ -6,12 +6,15 @@ import Entries from './components/Entries';
 const App = () => {
   const [diaries, setDiaries] = useState<Diary[]>([]);
   useEffect(() => {
+    // to allow async await syntax we have to define the function inside
+    // and call it inmediatly as useEffect callbacks are expected to
+    // return either nothing (undefined) or a cleanup function to run when the component unmounts
     const fetchDiaries = async () => {
       const response = await diariesService.getAll();
       setDiaries(response);
     };
     fetchDiaries();
-  });
+  }, []);
 
   return (
     <>
