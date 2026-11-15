@@ -40,6 +40,7 @@ const DiaryEntry = ({ diaries, setDiaries }: DiaryEntryProps) => {
               type="text"
               value={date}
               onChange={event => setDate(event.target.value)}
+              required
             ></input>
           </label>
         </div>
@@ -50,6 +51,7 @@ const DiaryEntry = ({ diaries, setDiaries }: DiaryEntryProps) => {
               type="text"
               value={visibility}
               onChange={event => setVisibility(event.target.value)}
+              required
             ></input>
           </label>
         </div>
@@ -60,6 +62,7 @@ const DiaryEntry = ({ diaries, setDiaries }: DiaryEntryProps) => {
               type="text"
               value={weather}
               onChange={event => setWeather(event.target.value)}
+              required
             ></input>
           </label>
         </div>
@@ -70,6 +73,7 @@ const DiaryEntry = ({ diaries, setDiaries }: DiaryEntryProps) => {
               type="text"
               value={comment}
               onChange={event => setComment(event.target.value)}
+              required
             ></input>
           </label>
         </div>
