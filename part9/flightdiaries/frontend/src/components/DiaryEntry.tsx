@@ -23,6 +23,10 @@ const DiaryEntry = ({ diaries, setDiaries }: DiaryEntryProps) => {
     };
     const addedDiary = await diariesService.addDiary(diaryToAdd);
     setDiaries(diaries.concat(addedDiary));
+    setDate('');
+    setVisibility('');
+    setWeather('');
+    setComment('');
   };
 
   return (
