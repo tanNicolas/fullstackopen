@@ -1,5 +1,24 @@
+import { useState, useEffect } from 'react';
+import type { Diary } from './types';
+import diariesService from './services/diaries';
+import Entries from './components/Entries';
+
 const App = () => {
-  return <h2>Diary entries</h2>;
+  const [diaries, setDiaries] = useState<Diary[]>([]);
+  useEffect(() => {
+    const fetchDiaries = async () => {
+      const response = await diariesService.getAll();
+      setDiaries(response);
+    };
+    fetchDiaries();
+  });
+
+  return (
+    <>
+      <h2>Diary entries</h2>
+      <Entries diaries={diaries} />
+    </>
+  );
 };
 
 export default App;

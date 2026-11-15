@@ -11,4 +11,4 @@ const getAll = async (): Promise<Diary[]> => {
   return result;
 };
 
-getAll();
+export default { getAll };
