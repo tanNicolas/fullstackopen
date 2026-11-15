@@ -5,8 +5,23 @@ export interface Diary {
   visibility: Visibility;
 }
 
-export type Weather = 'rainy' | 'sunny' | 'windy' | 'cloudy';
+export const Weather = {
+  Sunny: 'sunny',
+  Rainy: 'rainy',
+  Cloudy: 'cloudy',
+  Stormy: 'stormy',
+  Windy: 'windy'
+} as const;
 
-export type Visibility = 'poor' | 'good';
+export type Weather = (typeof Weather)[keyof typeof Weather];
+
+export const Visibility = {
+  Great: 'great',
+  Good: 'good',
+  Ok: 'ok',
+  Poor: 'poor'
+} as const;
+
+export type Visibility = (typeof Visibility)[keyof typeof Visibility];
 
 export type NewDiary = Omit<Diary, 'id'>;
