@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import type { Diary } from './types';
 import diariesService from './services/diaries';
 import Entries from './components/Entries';
+import DiaryEntry from './components/DiaryEntry';
 
 const App = () => {
   const [diaries, setDiaries] = useState<Diary[]>([]);
@@ -18,6 +19,7 @@ const App = () => {
 
   return (
     <>
+      <DiaryEntry setDiaries={setDiaries} diaries={diaries} />
       <h2>Diary entries</h2>
       <Entries diaries={diaries} />
     </>

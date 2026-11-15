@@ -1,10 +1,12 @@
 export interface Diary {
-  id: string;
+  id: number;
   date: string;
   weather: Weather;
   visibility: Visibility;
 }
 
-type Weather = 'rainy' | 'sunny' | 'windy' | 'cloudy';
+export type Weather = 'rainy' | 'sunny' | 'windy' | 'cloudy';
 
-type Visibility = 'poor' | 'good';
+export type Visibility = 'poor' | 'good';
+
+export type NewDiary = Omit<Diary, 'id'>;
