@@ -1,4 +1,4 @@
-import type { Diary, NewDiary } from '../types.ts';
+import type { Diary, NewDiary, ValidationError } from '../types.ts';
 
 const apiBaseUrl = 'http://localhost:3000/api';
 
@@ -23,7 +23,9 @@ const addDiary = async (diary: NewDiary): Promise<Diary> => {
   if (!response.ok) {
     const message = Array.isArray(result.error)
       ? result.error
-          .map((err: any) => `${err.path.join('.')}: ${err.message}`)
+          .map(
+            (err: ValidationError) => `${err.path.join('.')}: ${err.message}`
+          )
           .join('\n')
       : 'HTTP Error';
     throw new Error(message);

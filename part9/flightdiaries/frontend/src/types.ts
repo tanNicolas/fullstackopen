@@ -30,3 +30,8 @@ export interface NotificationType {
   type: null | 'success' | 'error';
   message: null | string;
 }
+
+export interface ValidationError {
+  path: (string | number)[];
+  message: string;
+}
