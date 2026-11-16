@@ -74,6 +74,7 @@ const DiaryEntry = ({
                   checked={visibility === value}
                   onChange={event => setVisibility(event.target.value)}
                   required
+                  name={value}
                 />
                 <label htmlFor={value}>{key}</label>
               </div>
@@ -86,14 +87,15 @@ const DiaryEntry = ({
             {Object.entries(Weather).map(([key, value]) => (
               <div key={value}>
                 <input
-                  type='radio'
+                  type="radio"
                   id={value}
                   value={value}
                   checked={weather === value}
                   onChange={event => setWeather(event.target.value)}
                   required
-                 />
-                 <label htmlFor={value}>{key}</label>
+                  name={value}
+                />
+                <label htmlFor={value}>{key}</label>
               </div>
             ))}
           </fieldset>
