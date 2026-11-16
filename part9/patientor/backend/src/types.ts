@@ -23,7 +23,7 @@ export const NewPatientEntrySchema = z.object({
   occupation: z.string()
 });
 
-export type PatientEntrySafe = Omit<PatientEntry, 'ssn'>;
+export type PatientEntrySafe = Omit<PatientEntry, 'ssn' | 'entries'>;
 
 export type NewPatientEntry = z.infer<typeof NewPatientEntrySchema>;
 
@@ -34,3 +34,18 @@ export interface PatientEntry extends NewPatientEntry {
 export interface PatientEntryError {
   error: string | $ZodIssue[];
 }
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface Entry {}
+
+export interface Patient {
+  id: string;
+  name: string;
+  ssn: string;
+  occupation: string;
+  gender: Gender;
+  dateOfBirth: string;
+  entries: Entry[];
+}
+
+export type NonSensitivePatient = Omit<Patient, 'ssn' | 'entries'>;

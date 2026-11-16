@@ -36,4 +36,13 @@ router.post(
   }
 );
 
+router.get('/:id', (req, res) => {
+  const { id } = req.params;
+  const patient = patientsService.getPatientInfo(id);
+  if (!patient) {
+    return res.status(404).end();
+  }
+  return res.json(patient);
+});
+
 export default router;
