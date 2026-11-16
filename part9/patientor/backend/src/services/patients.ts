@@ -15,7 +15,8 @@ const getEntries = (): PatientEntrySafe[] => {
 const addPatient = (entry: NewPatientEntry) => {
   const newPatientEntry = {
     id: uuid(),
-    ...entry
+    ...entry,
+    entries: []
   };
   patientsData.push(newPatientEntry);
   return newPatientEntry;
@@ -24,10 +25,7 @@ const addPatient = (entry: NewPatientEntry) => {
 const getPatientInfo = (id: string): null | Patient => {
   const patient = patientsData.find(patient => patient.id === id);
   if (!patient) return null;
-  return {
-    ...patient,
-    entries: []
-  };
+  return patient;
 };
 
 export default { getEntries, addPatient, getPatientInfo };
