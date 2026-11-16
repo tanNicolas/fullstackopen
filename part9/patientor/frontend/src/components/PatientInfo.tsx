@@ -1,7 +1,11 @@
-import { useState, useEffect } from 'react';
-import { Patient } from '../types';
-import patientsService from '../services/patients';
+import FemaleIcon from '@mui/icons-material/Female';
+import MaleIcon from '@mui/icons-material/Male';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import patientsService from '../services/patients';
+import { Patient } from '../types';
+
+import { Box, Typography } from '@mui/material';
 
 const PatientInfo = () => {
   const [patient, setPatient] = useState<Patient>();
@@ -20,13 +24,16 @@ const PatientInfo = () => {
 
   return (
     <>
-      <h1>
+      <Typography variant="h5" sx={{ mb: 2 }}>
         <span>{patient.name}</span>
-        <span>{patient.gender}</span>
-      </h1>
-      <div>ssn: {patient.ssn}</div>
-      <div>occupation: {patient.occupation}</div>
-      <div>date of birth: {patient.dateOfBirth}</div>
+        {patient.gender === 'male' && <MaleIcon />}
+        {patient.gender === 'female' && <FemaleIcon />}
+      </Typography>
+      <Typography>
+        <Box>ssn: {patient.ssn}</Box>
+        <Box>occupation: {patient.occupation}</Box>
+        <Box>date of birth: {patient.dateOfBirth}</Box>
+      </Typography>
     </>
   );
 };
