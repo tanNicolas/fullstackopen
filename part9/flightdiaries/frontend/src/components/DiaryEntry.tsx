@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 import diariesService from '../services/diaries';
-import type { Weather, Visibility, Diary, NotificationType } from '../types';
+import {
+  Visibility,
+  Weather,
+  type Diary,
+  type NotificationType
+} from '../types';
 
 interface DiaryEntryProps {
   diaries: Diary[];
@@ -50,7 +55,7 @@ const DiaryEntry = ({
           <label>
             date
             <input
-              type="text"
+              type="date"
               value={date}
               onChange={event => setDate(event.target.value)}
               required
@@ -58,26 +63,40 @@ const DiaryEntry = ({
           </label>
         </div>
         <div>
-          <label>
-            visibility
-            <input
-              type="text"
-              value={visibility}
-              onChange={event => setVisibility(event.target.value)}
-              required
-            ></input>
-          </label>
+          <fieldset>
+            <legend>Select visibility:</legend>
+            {Object.entries(Visibility).map(([key, value]) => (
+              <div key={value}>
+                <input
+                  type="radio"
+                  id={value}
+                  value={value}
+                  checked={visibility === value}
+                  onChange={event => setVisibility(event.target.value)}
+                  required
+                />
+                <label htmlFor={value}>{key}</label>
+              </div>
+            ))}
+          </fieldset>
         </div>
         <div>
-          <label>
-            weather
-            <input
-              type="text"
-              value={weather}
-              onChange={event => setWeather(event.target.value)}
-              required
-            ></input>
-          </label>
+          <fieldset>
+            <label>Select weather:</label>
+            {Object.entries(Weather).map(([key, value]) => (
+              <div key={value}>
+                <input
+                  type='radio'
+                  id={value}
+                  value={value}
+                  checked={weather === value}
+                  onChange={event => setWeather(event.target.value)}
+                  required
+                 />
+                 <label htmlFor={value}>{key}</label>
+              </div>
+            ))}
+          </fieldset>
         </div>
         <div>
           <label>
