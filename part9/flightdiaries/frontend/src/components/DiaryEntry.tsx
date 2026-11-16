@@ -1,37 +1,50 @@
 import React, { useState } from 'react';
 import diariesService from '../services/diaries';
-import type { Weather, Visibility, Diary } from '../types';
+import type { Weather, Visibility, Diary, NotificationType } from '../types';
 
 interface DiaryEntryProps {
   diaries: Diary[];
   setDiaries: React.Dispatch<React.SetStateAction<Diary[]>>;
+  showNotification: (notification: NotificationType) => void;
 }
 
-const DiaryEntry = ({ diaries, setDiaries }: DiaryEntryProps) => {
+const DiaryEntry = ({
+  diaries,
+  setDiaries,
+  showNotification
+}: DiaryEntryProps) => {
   const [date, setDate] = useState('');
   const [visibility, setVisibility] = useState('');
   const [weather, setWeather] = useState('');
   const [comment, setComment] = useState('');
 
   const diaryCreation = async (event: React.SyntheticEvent) => {
-    event.preventDefault();
-    const diaryToAdd = {
-      date,
-      visibility: visibility as Visibility, // dirty trick
-      weather: weather as Weather, // dirty trick
-      comment
-    };
-    const addedDiary = await diariesService.addDiary(diaryToAdd);
-    setDiaries(diaries.concat(addedDiary));
-    setDate('');
-    setVisibility('');
-    setWeather('');
-    setComment('');
+    try {
+      event.preventDefault();
+      const diaryToAdd = {
+        date,
+        visibility: visibility as Visibility, // dirty trick
+        weather: weather as Weather, // dirty trick
+        comment
+      };
+      const addedDiary = await diariesService.addDiary(diaryToAdd);
+      setDiaries(diaries.concat(addedDiary));
+      setDate('');
+      setVisibility('');
+      setWeather('');
+      setComment('');
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        showNotification({
+          type: 'error',
+          message: error.message
+        });
+      }
+    }
   };
 
   return (
     <>
-      <h2>Add new entry</h2>
       <form onSubmit={diaryCreation}>
         <div>
           <label>

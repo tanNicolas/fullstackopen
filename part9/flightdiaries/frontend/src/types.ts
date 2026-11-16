@@ -25,3 +25,8 @@ export const Visibility = {
 export type Visibility = (typeof Visibility)[keyof typeof Visibility];
 
 export type NewDiary = Omit<Diary, 'id'>;
+
+export interface NotificationType {
+  type: null | 'success' | 'error';
+  message: null | string;
+}
