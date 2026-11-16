@@ -10,30 +10,44 @@ import { Box, Typography } from '@mui/material';
 const PatientInfo = () => {
   const [patient, setPatient] = useState<Patient>();
   const { id } = useParams();
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchPatient = async (id: string) => {
-      const response = await patientsService.getOne(id);
-      setPatient(response);
+      try {
+        const response = await patientsService.getOne(id);
+        setPatient(response);
+      } catch (e: unknown) {
+        setError('Patient not found');
+      }
     };
     if (!id) return;
     fetchPatient(id);
-  }, []);
+  }, [id]);
 
+  if (error)
+    return (
+      <Typography variant="h5" color="error">
+        {error}
+      </Typography>
+    );
   if (!patient) return null;
 
   return (
     <>
-      <Typography variant="h5" sx={{ mb: 2 }}>
-        <span>{patient.name}</span>
+      <Typography
+        variant="h5"
+        sx={{ mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}
+      >
+        {patient.name}
         {patient.gender === 'male' && <MaleIcon />}
         {patient.gender === 'female' && <FemaleIcon />}
       </Typography>
-      <Typography>
-        <Box>ssn: {patient.ssn}</Box>
-        <Box>occupation: {patient.occupation}</Box>
-        <Box>date of birth: {patient.dateOfBirth}</Box>
-      </Typography>
+      <Box>
+        <Typography>ssn: {patient.ssn}</Typography>
+        <Typography>occupation: {patient.occupation}</Typography>
+        <Typography>date of birth: {patient.dateOfBirth}</Typography>
+      </Box>
     </>
   );
 };
