@@ -19,10 +19,15 @@ const addDiary = async (diary: NewDiary): Promise<Diary> => {
     },
     body: JSON.stringify(diary)
   });
-  if (!response.ok) {
-    throw new Error('HTTP error');
-  }
   const result = await response.json();
+  if (!response.ok) {
+    const message = Array.isArray(result.error)
+      ? result.error
+          .map((err: any) => `${err.path.join('.')}: ${err.message}`)
+          .join('\n')
+      : 'HTTP Error';
+    throw new Error(message);
+  }
   return result;
 };
 
