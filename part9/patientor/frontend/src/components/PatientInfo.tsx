@@ -5,7 +5,8 @@ import { useParams } from 'react-router-dom';
 import patientsService from '../services/patients';
 import { Patient } from '../types';
 
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, Divider } from '@mui/material';
+import Diagnosis from './Diagnosis';
 
 const PatientInfo = () => {
   const [patient, setPatient] = useState<Patient>();
@@ -43,10 +44,26 @@ const PatientInfo = () => {
         {patient.gender === 'male' && <MaleIcon />}
         {patient.gender === 'female' && <FemaleIcon />}
       </Typography>
-      <Box>
+      <Box sx={{ my: 2 }}>
         <Typography>ssn: {patient.ssn}</Typography>
         <Typography>occupation: {patient.occupation}</Typography>
         <Typography>date of birth: {patient.dateOfBirth}</Typography>
+      </Box>
+      <Divider />
+      <Box sx={{ my: 2 }}>
+        <Typography sx={{ fontWeight: 'bold', my: 1 }}>entries</Typography>
+        {!patient.entries.length && <Typography>no entries</Typography>}
+        {patient.entries.length > 0 &&
+          patient.entries.map(entry => (
+            <>
+              <Typography>
+                {entry.date}: <i>{entry.description}</i>
+              </Typography>
+              {entry.diagnosisCodes?.length && (
+                <Diagnosis diagnosisCodes={entry.diagnosisCodes} />
+              )}
+            </>
+          ))}
       </Box>
     </>
   );
