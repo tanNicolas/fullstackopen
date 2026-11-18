@@ -9,7 +9,15 @@ interface Props {
 
 const HospitalE = ({ entry }: Props) => {
   return (
-    <Box sx={{ border: 'solid', borderWidth: 1, padding: 1, borderRadius: 2 }}>
+    <Box
+      sx={{
+        border: 'solid',
+        borderWidth: 1,
+        padding: 1,
+        borderRadius: 2,
+        my: 1
+      }}
+    >
       <LocalHospitalIcon />
       <Typography>
         {entry.date}: <i>{entry.description}</i>

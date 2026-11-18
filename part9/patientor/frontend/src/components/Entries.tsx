@@ -1,22 +1,24 @@
-import { Box, Typography } from '@mui/material';
 import { Entry } from '../types';
-import Diagnosis from './Diagnosis';
+
+import HealthCheckE from './HealthCheckEntry';
+import HospitalE from './HospitalEntry';
+import OccupationalHealthecareE from './OccupationalHealthecareEntry';
 
 interface Props {
   entries: Entry[];
 }
 
 const Entries = ({ entries }: Props) => {
-  return entries.map(entry => (
-    <Box sx={{ border: 'solid', borderWidth: 1, padding: 1, borderRadius: 2 }}>
-      <Typography>
-        {entry.date}: <i>{entry.description}</i>
-      </Typography>
-      {entry.diagnosisCodes?.length && (
-        <Diagnosis diagnosisCodes={entry.diagnosisCodes} />
-      )}
-    </Box>
-  ));
+  return entries.map(entry => {
+    switch (entry.type) {
+      case 'HealthCheck':
+        return <HealthCheckE entry={entry} />;
+      case 'Hospital':
+        return <HospitalE entry={entry} />;
+      case 'OccupationalHealthcare':
+        return <OccupationalHealthecareE entry={entry} />;
+    }
+  });
 };
 
 export default Entries;

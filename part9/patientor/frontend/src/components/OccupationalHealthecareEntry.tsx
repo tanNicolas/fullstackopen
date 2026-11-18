@@ -9,7 +9,15 @@ interface Props {
 
 const OccupationalHealthecareE = ({ entry }: Props) => {
   return (
-    <Box sx={{ border: 'solid', borderWidth: 1, padding: 1, borderRadius: 2 }}>
+    <Box
+      sx={{
+        border: 'solid',
+        borderWidth: 1,
+        padding: 1,
+        borderRadius: 2,
+        my: 1
+      }}
+    >
       <HealingIcon />
       <Typography>
         {entry.date}: <i>{entry.description}</i>
