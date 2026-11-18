@@ -95,7 +95,7 @@ type HealthCheckRating =
 //   | HealthCheckEntry;
 
 const BaseEntrySchema = z.object({
-  id: z.string(),
+  // id: z.string(),
   description: z.string(),
   date: z.iso.date(),
   specialist: z.string(),
@@ -133,10 +133,7 @@ export const NewEntrySchema = z.discriminatedUnion('type', [
   })
 ]);
 
-export type Entry = z.infer<typeof NewEntrySchema>;
+export const EntrySchema = NewEntrySchema.and(z.object({ id: z.string() }));
 
-type UnionOmit<T, K extends string | number | symbol> = T extends unknown
-  ? Omit<T, K>
-  : never;
-
-export type NewEntry = UnionOmit<Entry, 'id'>;
+export type NewEntry = z.infer<typeof NewEntrySchema>;
+export type Entry = z.infer<typeof EntrySchema>;
