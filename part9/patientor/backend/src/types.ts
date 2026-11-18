@@ -47,13 +47,13 @@ export interface Patient {
 
 export type NonSensitivePatient = Omit<Patient, 'ssn' | 'entries'>;
 
-interface BaseEntry {
-  id: string;
-  description: string;
-  date: string;
-  specialist: string;
-  diagnosisCodes?: Array<DiagnoseEntry['code']>;
-}
+// interface BaseEntry {
+//   id: string;
+//   description: string;
+//   date: string;
+//   specialist: string;
+//   diagnosisCodes?: Array<DiagnoseEntry['code']>;
+// }
 
 const HealthCheckRating = {
   Healthy: 0,
@@ -65,34 +65,34 @@ const HealthCheckRating = {
 type HealthCheckRating =
   (typeof HealthCheckRating)[keyof typeof HealthCheckRating];
 
-interface HealthCheckEntry extends BaseEntry {
-  type: 'HealthCheck';
-  healthCheckRating: HealthCheckRating;
-}
+// interface HealthCheckEntry extends BaseEntry {
+//   type: 'HealthCheck';
+//   healthCheckRating: HealthCheckRating;
+// }
 
-interface HospitalEntry extends BaseEntry {
-  type: 'Hospital';
-  discharge: {
-    date: string;
-    criteria: string;
-  };
-}
+// interface HospitalEntry extends BaseEntry {
+//   type: 'Hospital';
+//   discharge: {
+//     date: string;
+//     criteria: string;
+//   };
+// }
 
-interface OccupationalHealthcareEntry extends BaseEntry {
-  type: 'OccupationalHealthcare';
-  employerName: string;
-  startDate?: string;
-  endDate?: string;
-  sickLeave?: {
-    startDate: string;
-    endDate: string;
-  };
-}
+// interface OccupationalHealthcareEntry extends BaseEntry {
+//   type: 'OccupationalHealthcare';
+//   employerName: string;
+//   startDate?: string;
+//   endDate?: string;
+//   sickLeave?: {
+//     startDate: string;
+//     endDate: string;
+//   };
+// }
 
-export type Entry =
-  | HospitalEntry
-  | OccupationalHealthcareEntry
-  | HealthCheckEntry;
+// export type Entry =
+//   | HospitalEntry
+//   | OccupationalHealthcareEntry
+//   | HealthCheckEntry;
 
 const BaseEntrySchema = z.object({
   id: z.string(),
@@ -133,4 +133,10 @@ export const NewEntrySchema = z.discriminatedUnion('type', [
   })
 ]);
 
-export type NewEntry = z.infer<typeof NewEntrySchema>;
+export type Entry = z.infer<typeof NewEntrySchema>;
+
+type UnionOmit<T, K extends string | number | symbol> = T extends unknown
+  ? Omit<T, K>
+  : never;
+
+export type NewEntry = UnionOmit<Entry, 'id'>;
