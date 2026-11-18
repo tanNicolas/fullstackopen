@@ -111,7 +111,7 @@ export const NewEntrySchema = z.discriminatedUnion('type', [
     })
   }),
   BaseEntrySchema.extend({
-    type: z.literal('Healthcheck'),
+    type: z.literal('HealthCheck'),
     healthCheckRating: z.union([
       z.literal(HealthCheckRating.Healthy),
       z.literal(HealthCheckRating.LowRisk),
