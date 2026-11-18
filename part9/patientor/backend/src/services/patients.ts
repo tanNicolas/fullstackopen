@@ -1,5 +1,10 @@
 import patientsData from '../../data/patients.ts';
-import type { PatientEntrySafe, NewPatientEntry, Patient } from '../types.ts';
+import type {
+  PatientEntrySafe,
+  NewPatientEntry,
+  Patient,
+  NewEntry
+} from '../types.ts';
 import { v1 as uuid } from 'uuid';
 
 const getEntries = (): PatientEntrySafe[] => {
@@ -28,4 +33,15 @@ const getPatientInfo = (id: string): null | Patient => {
   return patient;
 };
 
-export default { getEntries, addPatient, getPatientInfo };
+const addEntryToPatient = (id: string, newEntry: NewEntry) => {
+  const patient = patientsData.find(patient => patient.id === id);
+  if (!patient) return null;
+  const newEntryToAdd = {
+    id: uuid(),
+    ...newEntry
+  };
+  patient.entries.push(newEntryToAdd);
+  return newEntryToAdd;
+};
+
+export default { getEntries, addPatient, getPatientInfo, addEntryToPatient };
