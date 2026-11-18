@@ -86,10 +86,51 @@ interface OccupationalHealthcareEntry extends BaseEntry {
   sickLeave?: {
     startDate: string;
     endDate: string;
-  }
+  };
 }
 
 export type Entry =
   | HospitalEntry
   | OccupationalHealthcareEntry
   | HealthCheckEntry;
+
+const BaseEntrySchema = z.object({
+  id: z.string(),
+  description: z.string(),
+  date: z.iso.date(),
+  specialist: z.string(),
+  diagnosisCodes: z.array(z.custom<DiagnoseEntry['code']>()).optional()
+});
+
+export const NewEntrySchema = z.discriminatedUnion('type', [
+  BaseEntrySchema.extend({
+    type: z.literal('Hospital'),
+    discharge: z.object({
+      date: z.iso.date(),
+      criteria: z.string()
+    })
+  }),
+  BaseEntrySchema.extend({
+    type: z.literal('Healthcheck'),
+    healthCheckRating: z.union([
+      z.literal(HealthCheckRating.Healthy),
+      z.literal(HealthCheckRating.LowRisk),
+      z.literal(HealthCheckRating.HighRisk),
+      z.literal(HealthCheckRating.CriticalRisk)
+    ])
+  }),
+  BaseEntrySchema.extend({
+    type: z.literal('OccupationalHealthcare'),
+    employerName: z.string(),
+    startDate: z.iso.date().optional(),
+    endDate: z.iso.date().optional(),
+    sickLeave: z
+      .object({
+        startDate: z.iso.date().optional(),
+        endDate: z.iso.date().optional()
+      })
+      .optional()
+  })
+]);
+
+export type NewEntry = z.infer<typeof NewEntrySchema>;
