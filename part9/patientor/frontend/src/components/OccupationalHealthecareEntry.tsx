@@ -7,7 +7,7 @@ interface Props {
   entry: OccupationalHealthcareEntry;
 }
 
-const HospitalEntry = ({ entry }: Props) => {
+const OccupationalHealthecareE = ({ entry }: Props) => {
   return (
     <Box sx={{ border: 'solid', borderWidth: 1, padding: 1, borderRadius: 2 }}>
       <HealingIcon />
@@ -33,4 +33,4 @@ const HospitalEntry = ({ entry }: Props) => {
   );
 };
 
-export default HospitalEntry;
+export default OccupationalHealthecareE;

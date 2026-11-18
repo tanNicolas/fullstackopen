@@ -7,7 +7,7 @@ interface Props {
   entry: HealthCheckEntry;
 }
 
-const HealthCheckEntry = ({ entry }: Props) => {
+const HealthCheckE = ({ entry }: Props) => {
   return (
     <Box sx={{ border: 'solid', borderWidth: 1, padding: 1, borderRadius: 2 }}>
       <LocalHospitalIcon />
@@ -23,4 +23,4 @@ const HealthCheckEntry = ({ entry }: Props) => {
   );
 };
 
-export default HealthCheckEntry;
+export default HealthCheckE;
