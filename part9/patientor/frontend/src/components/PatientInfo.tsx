@@ -7,6 +7,7 @@ import { Patient } from '../types';
 
 import { Box, Typography, Divider } from '@mui/material';
 import Entries from './Entries';
+import NotInterestedIcon from '@mui/icons-material/NotInterested';
 
 const PatientInfo = () => {
   const [patient, setPatient] = useState<Patient>();
@@ -52,7 +53,11 @@ const PatientInfo = () => {
       <Divider />
       <Box sx={{ my: 2 }}>
         <Typography sx={{ fontWeight: 'bold', my: 1 }}>entries</Typography>
-        {!patient.entries.length && <Typography>no entries</Typography>}
+        {!patient.entries.length && (
+          <Typography sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+            <NotInterestedIcon fontSize="small" /> no entries
+          </Typography>
+        )}
         {patient.entries.length > 0 && <Entries entries={patient.entries} />}
       </Box>
     </>
