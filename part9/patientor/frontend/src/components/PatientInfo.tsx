@@ -5,9 +5,10 @@ import { useParams } from 'react-router-dom';
 import patientsService from '../services/patients';
 import { Patient } from '../types';
 
-import { Box, Typography, Divider, Button } from '@mui/material';
+import { Box, Typography, Divider } from '@mui/material';
 import Entries from './Entries';
 import NotInterestedIcon from '@mui/icons-material/NotInterested';
+import EntryForm from './EntryForm';
 
 const PatientInfo = () => {
   const [patient, setPatient] = useState<Patient>();
@@ -59,7 +60,7 @@ const PatientInfo = () => {
           </Typography>
         )}
         {patient.entries.length > 0 && <Entries entries={patient.entries} />}
-        <Button variant="contained">Add entry</Button>
+        <EntryForm />
       </Box>
     </>
   );
