@@ -8,6 +8,12 @@ interface Props {
   entries: Entry[];
 }
 
+const assertNever = (value: never): never => {
+  throw new Error(
+    `Unhandled discriminated union member: ${JSON.stringify(value)}`
+  );
+};
+
 const Entries = ({ entries }: Props) => {
   return entries.map(entry => {
     switch (entry.type) {
@@ -17,6 +23,8 @@ const Entries = ({ entries }: Props) => {
         return <HospitalE entry={entry} />;
       case 'OccupationalHealthcare':
         return <OccupationalHealthecareE entry={entry} />;
+      default:
+        assertNever(entry);
     }
   });
 };
