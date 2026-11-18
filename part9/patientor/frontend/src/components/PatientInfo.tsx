@@ -6,7 +6,7 @@ import patientsService from '../services/patients';
 import { Patient } from '../types';
 
 import { Box, Typography, Divider } from '@mui/material';
-import Diagnosis from './Diagnosis';
+import Entries from './Entries';
 
 const PatientInfo = () => {
   const [patient, setPatient] = useState<Patient>();
@@ -53,17 +53,7 @@ const PatientInfo = () => {
       <Box sx={{ my: 2 }}>
         <Typography sx={{ fontWeight: 'bold', my: 1 }}>entries</Typography>
         {!patient.entries.length && <Typography>no entries</Typography>}
-        {patient.entries.length > 0 &&
-          patient.entries.map(entry => (
-            <>
-              <Typography>
-                {entry.date}: <i>{entry.description}</i>
-              </Typography>
-              {entry.diagnosisCodes?.length && (
-                <Diagnosis diagnosisCodes={entry.diagnosisCodes} />
-              )}
-            </>
-          ))}
+        {patient.entries.length > 0 && <Entries entries={patient.entries} />}
       </Box>
     </>
   );
