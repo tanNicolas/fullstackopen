@@ -5,9 +5,10 @@ import { useParams } from 'react-router-dom';
 import patientsService from '../services/patients';
 import { Patient } from '../types';
 
-import { Box, Typography, Divider } from '@mui/material';
-import Entries from './Entries';
 import NotInterestedIcon from '@mui/icons-material/NotInterested';
+import TransgenderIcon from '@mui/icons-material/Transgender';
+import { Box, Divider, Typography } from '@mui/material';
+import Entries from './Entries';
 import EntryForm from './EntryForm';
 
 const PatientInfo = () => {
@@ -45,6 +46,7 @@ const PatientInfo = () => {
         {patient.name}
         {patient.gender === 'male' && <MaleIcon />}
         {patient.gender === 'female' && <FemaleIcon />}
+        {patient.gender === 'other' && <TransgenderIcon />}
       </Typography>
       <Box sx={{ my: 2 }}>
         <Typography>ssn: {patient.ssn}</Typography>
