@@ -6,6 +6,7 @@ import Notification from './Notification';
 import patientsService from '../services/patients';
 import { AxiosError } from 'axios';
 import type { $ZodIssue } from 'zod/v4/core';
+import { parseCommaList } from '../helpers';
 
 interface Props {
   patientId: string;
@@ -54,12 +55,14 @@ const Form = ({ patientId, onCancel }: FormProps) => {
     event.preventDefault();
     try {
       const formData = new FormData(event.currentTarget);
-      const data: unknown = Object.fromEntries(formData);
-      // console.log(data);
-      const response = await patientsService.addEntry(
-        patientId,
-        data as NewEntry
-      );
+      console.log(formData);
+      const raw = Object.fromEntries(formData);
+      const payload = {
+        ...raw,
+        diagnosisCodes: parseCommaList(raw.diagnosisCodes),
+        healthCheckRating: Number(raw.healthCheckRating)
+      };
+      const response = await patientsService.addEntry(patientId, payload);
       console.log(response);
       event.target.reset();
     } catch (error: unknown) {
@@ -144,6 +147,7 @@ const Form = ({ patientId, onCancel }: FormProps) => {
               variant="outlined"
               size="small"
               required
+              inputMode='numeric'
             />
           )}
         </Box>
