@@ -28,8 +28,8 @@ interface Props {
 
 const ENTRY_TYPES = [
   'HealthCheck',
-  'Hospital',
-  'OccupationalHealthcare'
+  // 'Hospital',
+  // 'OccupationalHealthcare'
 ] as const;
 type EntryTypes = (typeof ENTRY_TYPES)[number];
 
@@ -70,8 +70,7 @@ const Form = ({ onCancel }: Props) => {
             value={formType}
             onChange={event => setFormType(event.target.value as EntryTypes)}
             sx={{ minWidth: 120 }}
-            disabled
-            size='small'
+            size="small"
           >
             {ENTRY_TYPES.map(entry => (
               <MenuItem key={entry} value={entry}>
@@ -117,7 +116,9 @@ const Form = ({ onCancel }: Props) => {
           )}
         </Box>
         <Box sx={{ display: 'flex', gap: 1, mt: 1 }}>
-          <Button variant="contained">Submit</Button>
+          <Button type="submit" variant="contained">
+            Add
+          </Button>
           <Button variant="outlined" onClick={onCancel}>
             Cancel
           </Button>
