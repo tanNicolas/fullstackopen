@@ -62,7 +62,7 @@ const PatientInfo = () => {
           </Typography>
         )}
         {patient.entries.length > 0 && <Entries entries={patient.entries} />}
-        <EntryForm />
+        <EntryForm patientId={patient.id}/>
       </Box>
     </>
   );

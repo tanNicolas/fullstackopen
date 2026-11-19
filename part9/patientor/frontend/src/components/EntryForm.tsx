@@ -1,8 +1,17 @@
 import { Box, Typography, Button, TextField, MenuItem } from '@mui/material';
 
 import React, { useState } from 'react';
+import type { NewEntry, NotificationType } from '../types';
+import Notification from './Notification';
+import patientsService from '../services/patients';
+import { AxiosError } from 'axios';
+import type { $ZodIssue } from 'zod/v4/core';
 
-const EntryForm = () => {
+interface Props {
+  patientId: string;
+}
+
+const EntryForm = ({ patientId }: Props) => {
   const [showForm, setShowForm] = useState(false);
 
   return (
@@ -16,32 +25,54 @@ const EntryForm = () => {
           Add entry
         </Button>
       ) : (
-        <Form onCancel={() => setShowForm(false)} />
+        <Form patientId={patientId} onCancel={() => setShowForm(false)} />
       )}
     </Box>
   );
 };
 
-interface Props {
+interface FormProps {
   onCancel: () => void;
+  patientId: string;
 }
 
 const ENTRY_TYPES = [
-  'HealthCheck',
+  'HealthCheck'
   // 'Hospital',
   // 'OccupationalHealthcare'
 ] as const;
 type EntryTypes = (typeof ENTRY_TYPES)[number];
 
-const Form = ({ onCancel }: Props) => {
+const Form = ({ patientId, onCancel }: FormProps) => {
   const [formType, setFormType] = useState<EntryTypes>('HealthCheck');
+  const [notification, setNotification] = useState<NotificationType>({
+    type: null,
+    message: null
+  });
 
-  const onSubmit = (event: React.SubmitEvent<HTMLFormElement>): void => {
+  const onSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const data = Object.fromEntries(formData);
-    console.log(data);
-    event.target.reset();
+    try {
+      const formData = new FormData(event.currentTarget);
+      const data: unknown = Object.fromEntries(formData);
+      // console.log(data);
+      const response = await patientsService.addEntry(
+        patientId,
+        data as NewEntry
+      );
+      console.log(response);
+      event.target.reset();
+    } catch (error: unknown) {
+      if (error instanceof AxiosError) {
+        const issues: $ZodIssue[] = error.response?.data?.error ?? [];
+        setNotification({
+          type: 'error',
+          message: issues
+            .map(err => `${err.path.join('.')}: ${err.message}`)
+            .join('\n')
+        });
+      }
+    }
   };
 
   return (
@@ -61,6 +92,7 @@ const Form = ({ onCancel }: Props) => {
       >
         New Entry
       </Typography>
+      <Notification notification={notification} />
       <form onSubmit={onSubmit}>
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
           <TextField
