@@ -1,4 +1,4 @@
-import { Box, Typography, Button, TextField } from '@mui/material';
+import { Box, Typography, Button, TextField, MenuItem } from '@mui/material';
 
 import React, { useState } from 'react';
 
@@ -26,7 +26,16 @@ interface Props {
   onCancel: () => void;
 }
 
+const ENTRY_TYPES = [
+  'HealthCheck',
+  'Hospital',
+  'OccupationalHealthcare'
+] as const;
+type EntryTypes = (typeof ENTRY_TYPES)[number];
+
 const Form = ({ onCancel }: Props) => {
+  const [formType, setFormType] = useState<EntryTypes>('HealthCheck');
+
   const onSubmit = (event: React.SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -55,6 +64,22 @@ const Form = ({ onCancel }: Props) => {
       <form onSubmit={onSubmit}>
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
           <TextField
+            select
+            label="Type"
+            name="type"
+            value={formType}
+            onChange={event => setFormType(event.target.value as EntryTypes)}
+            sx={{ minWidth: 120 }}
+            disabled
+            size='small'
+          >
+            {ENTRY_TYPES.map(entry => (
+              <MenuItem key={entry} value={entry}>
+                {entry}
+              </MenuItem>
+            ))}
+          </TextField>
+          <TextField
             name="date"
             label="Date"
             variant="outlined"
@@ -81,6 +106,15 @@ const Form = ({ onCancel }: Props) => {
             variant="outlined"
             size="small"
           />
+          {formType === 'HealthCheck' && (
+            <TextField
+              name="healthCheckRating"
+              label="Healthcheck Rating"
+              variant="outlined"
+              size="small"
+              required
+            />
+          )}
         </Box>
         <Box sx={{ display: 'flex', gap: 1, mt: 1 }}>
           <Button variant="contained">Submit</Button>
