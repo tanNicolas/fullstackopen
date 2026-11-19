@@ -22,6 +22,8 @@ export interface Patient {
 
 export type NonSensitivePatient = Omit<Patient, 'ssn' | 'entries'>;
 
+export type PatientFormValues = Omit<Patient, 'id' | 'entries'>;
+
 interface BaseEntry {
   id: string;
   description: string;
@@ -78,3 +80,9 @@ export interface ValidationError {
   path: (string | number)[];
   message: string;
 }
+
+type UnionOmit<T, K extends string | number | symbol> = T extends unknown
+  ? Omit<T, K>
+  : never;
+
+export type NewEntry = UnionOmit<Entry, 'id'>;
