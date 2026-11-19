@@ -18,11 +18,11 @@ const Entries = ({ entries }: Props) => {
   return entries.map(entry => {
     switch (entry.type) {
       case 'HealthCheck':
-        return <HealthCheckE entry={entry} />;
+        return <HealthCheckE entry={entry} key={entry.id} />;
       case 'Hospital':
-        return <HospitalE entry={entry} />;
+        return <HospitalE entry={entry} key={entry.id} />;
       case 'OccupationalHealthcare':
-        return <OccupationalHealthecareE entry={entry} />;
+        return <OccupationalHealthecareE entry={entry} key={entry.id} />;
       default:
         assertNever(entry);
     }

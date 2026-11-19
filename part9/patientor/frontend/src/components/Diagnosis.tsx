@@ -17,7 +17,7 @@ const Diagnosis = ({ diagnosisCodes }: Props) => {
   if (!diagnosis) return;
 
   return (
-    <Typography>
+    <Typography component="div">
       <List sx={{ listStyleType: 'disc', pl: 4 }}>
         {diagnosisCodes.map(code => (
           <ListItem key={code} sx={{ display: 'list-item', py: 0.2 }}>
