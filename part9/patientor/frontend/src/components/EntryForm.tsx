@@ -152,6 +152,7 @@ const Form = ({ patient, setPatient, onCancel }: FormProps) => {
             variant="outlined"
             size="small"
           />
+
           {formType === 'HealthCheck' && (
             <TextField
               name="healthCheckRating"
@@ -160,6 +161,69 @@ const Form = ({ patient, setPatient, onCancel }: FormProps) => {
               size="small"
               required
               inputMode="numeric"
+            />
+          )}
+
+          {formType === 'Hospital' && (
+            <TextField
+              name="dischargeDate"
+              label="Discharge Date"
+              variant="outlined"
+              size="small"
+              required
+            />
+          )}
+          {formType === 'Hospital' && (
+            <TextField
+              name="dischargeCriteria"
+              label="Discharge Criteria"
+              variant="outlined"
+              size="small"
+              required
+            />
+          )}
+
+          {formType === 'OccupationalHealthcare' && (
+            <TextField
+              name="employerName"
+              label="Employer Name"
+              variant="outlined"
+              size="small"
+              required
+            />
+          )}
+          {formType === 'OccupationalHealthcare' && (
+            <TextField
+              name="startDate"
+              label="Start Date"
+              variant="outlined"
+              size="small"
+            />
+          )}
+          {formType === 'OccupationalHealthcare' && (
+            <TextField
+              name="endDate"
+              label="End Date"
+              variant="outlined"
+              size="small"
+            />
+          )}
+          {formType === 'OccupationalHealthcare' && (
+            <TextField
+              name="sickLeaveStartDate"
+              label="Sick Leave Start Date"
+              variant="outlined"
+              size="small"
+              required
+            />
+          )}
+          {formType === 'OccupationalHealthcare' && (
+            <TextField
+              name="sickLeaveEndDate"
+              label="Sick Leave End Date"
+              variant="outlined"
+              size="small"
+              required
             />
           )}
         </Box>
