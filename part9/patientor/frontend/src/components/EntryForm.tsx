@@ -1,7 +1,7 @@
 import { Box, Typography, Button, TextField, MenuItem } from '@mui/material';
 
 import React, { useState } from 'react';
-import type { NewEntry, NotificationType } from '../types';
+import type { NewEntry, NotificationType, Patient } from '../types';
 import Notification from './Notification';
 import patientsService from '../services/patients';
 import { AxiosError } from 'axios';
@@ -9,10 +9,11 @@ import type { $ZodIssue } from 'zod/v4/core';
 import { parseCommaList } from '../helpers';
 
 interface Props {
-  patientId: string;
+  patient: Patient;
+  setPatient: React.Dispatch<React.SetStateAction<Patient>>;
 }
 
-const EntryForm = ({ patientId }: Props) => {
+const EntryForm = ({ patient, setPatient }: Props) => {
   const [showForm, setShowForm] = useState(false);
 
   return (
@@ -26,7 +27,11 @@ const EntryForm = ({ patientId }: Props) => {
           Add entry
         </Button>
       ) : (
-        <Form patientId={patientId} onCancel={() => setShowForm(false)} />
+        <Form
+          patient={patient}
+          setPatient={setPatient}
+          onCancel={() => setShowForm(false)}
+        />
       )}
     </Box>
   );
@@ -34,7 +39,8 @@ const EntryForm = ({ patientId }: Props) => {
 
 interface FormProps {
   onCancel: () => void;
-  patientId: string;
+  patient: Patient;
+  setPatient: React.Dispatch<React.SetStateAction<Patient>>;
 }
 
 const ENTRY_TYPES = [
@@ -44,7 +50,7 @@ const ENTRY_TYPES = [
 ] as const;
 type EntryTypes = (typeof ENTRY_TYPES)[number];
 
-const Form = ({ patientId, onCancel }: FormProps) => {
+const Form = ({ patient, setPatient, onCancel }: FormProps) => {
   const [formType, setFormType] = useState<EntryTypes>('HealthCheck');
   const [notification, setNotification] = useState<NotificationType>({
     type: null,
@@ -62,8 +68,14 @@ const Form = ({ patientId, onCancel }: FormProps) => {
         diagnosisCodes: parseCommaList(raw.diagnosisCodes),
         healthCheckRating: Number(raw.healthCheckRating)
       };
-      const response = await patientsService.addEntry(patientId, payload);
-      console.log(response);
+      const response = await patientsService.addEntry(patient.id, payload);
+      setPatient(prev => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          entries: prev.entries.concat(response)
+        };
+      });
       event.target.reset();
     } catch (error: unknown) {
       if (error instanceof AxiosError) {
@@ -147,7 +159,7 @@ const Form = ({ patientId, onCancel }: FormProps) => {
               variant="outlined"
               size="small"
               required
-              inputMode='numeric'
+              inputMode="numeric"
             />
           )}
         </Box>
