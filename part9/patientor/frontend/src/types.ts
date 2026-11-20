@@ -25,14 +25,14 @@ export type NonSensitivePatient = Omit<Patient, 'ssn' | 'entries'>;
 export type PatientFormValues = Omit<Patient, 'id' | 'entries'>;
 
 interface BaseEntry {
-  id: string;
+  // id: string;
   description: string;
   date: string;
   specialist: string;
   diagnosisCodes?: Array<Diagnosis['code']>;
 }
 
-const HealthCheckRating = {
+export const HealthCheckRating = {
   Healthy: 0,
   LowRisk: 1,
   HighRisk: 2,

@@ -20,7 +20,7 @@ const getOne = async (id: string) => {
   return data;
 };
 
-const addEntry = async (id: string, object: NewEntry) => {
+const addEntry = async (id: string, object: unknown) => {
   const { data } = await axios.post<NewEntry>(
     `${apiBaseUrl}/patients/${id}/entries`,
     object

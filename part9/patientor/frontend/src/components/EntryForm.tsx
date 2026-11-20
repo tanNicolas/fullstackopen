@@ -10,7 +10,7 @@ import { simpleFormParser } from '../helpers';
 
 interface Props {
   patient: Patient;
-  setPatient: React.Dispatch<React.SetStateAction<Patient>>;
+  setPatient: React.Dispatch<React.SetStateAction<Patient | undefined>>;
 }
 
 const EntryForm = ({ patient, setPatient }: Props) => {
@@ -40,7 +40,7 @@ const EntryForm = ({ patient, setPatient }: Props) => {
 interface FormProps {
   onCancel: () => void;
   patient: Patient;
-  setPatient: React.Dispatch<React.SetStateAction<Patient>>;
+  setPatient: React.Dispatch<React.SetStateAction<Patient | undefined>>;
 }
 
 const ENTRY_TYPES = [

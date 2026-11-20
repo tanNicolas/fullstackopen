@@ -21,7 +21,7 @@ const PatientInfo = () => {
       try {
         const response = await patientsService.getOne(id);
         setPatient(response);
-      } catch (e: unknown) {
+      } catch {
         setError('Patient not found');
       }
     };
@@ -62,7 +62,7 @@ const PatientInfo = () => {
           </Typography>
         )}
         {patient.entries.length > 0 && <Entries entries={patient.entries} />}
-        <EntryForm patientId={patient.id} patient={patient} setPatient={setPatient}/>
+        <EntryForm patient={patient} setPatient={setPatient} />
       </Box>
     </>
   );
