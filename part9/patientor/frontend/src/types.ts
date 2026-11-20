@@ -25,7 +25,7 @@ export type NonSensitivePatient = Omit<Patient, 'ssn' | 'entries'>;
 export type PatientFormValues = Omit<Patient, 'id' | 'entries'>;
 
 interface BaseEntry {
-  // id: string;
+  id: string;
   description: string;
   date: string;
   specialist: string;
