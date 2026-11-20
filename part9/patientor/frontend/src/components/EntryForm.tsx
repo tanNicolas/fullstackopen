@@ -1,12 +1,12 @@
 import { Box, Typography, Button, TextField, MenuItem } from '@mui/material';
 
 import React, { useState } from 'react';
-import type { NewEntry, NotificationType, Patient } from '../types';
+import type { NotificationType, Patient } from '../types';
 import Notification from './Notification';
 import patientsService from '../services/patients';
 import { AxiosError } from 'axios';
 import type { $ZodIssue } from 'zod/v4/core';
-import { parseCommaList } from '../helpers';
+import { simpleFormParser } from '../helpers';
 
 interface Props {
   patient: Patient;
@@ -61,14 +61,9 @@ const Form = ({ patient, setPatient, onCancel }: FormProps) => {
     event.preventDefault();
     try {
       const formData = new FormData(event.currentTarget);
-      console.log(formData);
       const raw = Object.fromEntries(formData);
-      const payload = {
-        ...raw,
-        diagnosisCodes: parseCommaList(raw.diagnosisCodes),
-        healthCheckRating: Number(raw.healthCheckRating)
-      };
-      const response = await patientsService.addEntry(patient.id, payload);
+      const parsed = simpleFormParser(raw);
+      const response = await patientsService.addEntry(patient.id, parsed);
       setPatient(prev => {
         if (!prev) return prev;
         return {
@@ -76,6 +71,7 @@ const Form = ({ patient, setPatient, onCancel }: FormProps) => {
           entries: prev.entries.concat(response)
         };
       });
+      setNotification({ type: null, message: null });
       event.target.reset();
     } catch (error: unknown) {
       if (error instanceof AxiosError) {
