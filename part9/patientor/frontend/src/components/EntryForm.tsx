@@ -44,9 +44,9 @@ interface FormProps {
 }
 
 const ENTRY_TYPES = [
-  'HealthCheck'
-  // 'Hospital',
-  // 'OccupationalHealthcare'
+  'HealthCheck',
+  'Hospital',
+  'OccupationalHealthcare'
 ] as const;
 type EntryTypes = (typeof ENTRY_TYPES)[number];
 
