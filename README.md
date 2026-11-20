@@ -29,3 +29,9 @@ Nicolás Gaete Tan
 - Part 8: GraphQL [Validation Link](https://courses.mooc.fi/certificates/validate/874gfym5im524jy)
 
 ![Part 8 Certificate](./course-certificates/part8.png)
+
+---
+
+- Part 9: Typescript [Validation Link](https://courses.mooc.fi/certificates/validate/ywbimaqjcv9jtmm)
+
+![Part 9 Certificate](./course-certificates/part9.png)
