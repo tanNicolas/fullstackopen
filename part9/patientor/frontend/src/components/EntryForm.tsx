@@ -123,10 +123,11 @@ const Form = ({ patient, setPatient, onCancel }: FormProps) => {
           </TextField>
           <TextField
             name="date"
-            label="Date"
+            // label="Date"
             variant="outlined"
             size="small"
             required
+            type="date"
           />
           <TextField
             name="description"
@@ -151,13 +152,20 @@ const Form = ({ patient, setPatient, onCancel }: FormProps) => {
 
           {formType === 'HealthCheck' && (
             <TextField
+              select
               name="healthCheckRating"
               label="Healthcheck Rating"
               variant="outlined"
               size="small"
               required
               inputMode="numeric"
-            />
+              value={0}
+            >
+              <MenuItem value={0}>0 — Healthy</MenuItem>
+              <MenuItem value={1}>1 — Low Risk</MenuItem>
+              <MenuItem value={2}>2 — High Risk</MenuItem>
+              <MenuItem value={3}>3 — Critical Risk</MenuItem>
+            </TextField>
           )}
 
           {formType === 'Hospital' && (
