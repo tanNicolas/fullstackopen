@@ -24,7 +24,7 @@ const EntryForm = ({ patient, setPatient }: Props) => {
           variant="contained"
           sx={{ marginY: 2 }}
         >
-          Add entry
+          Add New Entry
         </Button>
       ) : (
         <Form
@@ -123,7 +123,7 @@ const Form = ({ patient, setPatient, onCancel }: FormProps) => {
           </TextField>
           <TextField
             name="date"
-            // label="Date"
+            label="Date"
             variant="outlined"
             size="small"
             required
