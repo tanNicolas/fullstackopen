@@ -8,6 +8,7 @@ on:
 jobs:
   simple_deployment_pipeline:
     runs-on: ubuntu-latest
+    working-directory: part11/fs-pokedex-main
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
