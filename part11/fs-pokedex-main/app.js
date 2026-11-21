@@ -1,11 +1,11 @@
-const express = require("express");
-const app = express();
+const express = require('express')
+const app = express()
 
 // get the port from env variable
-const PORT = process.env.PORT || 5001;
+const PORT = process.env.PORT || 5001
 
 // Change to trigger the gh action part11-pipeline
-app.use(express.static("dist"));
+app.use(express.static('dist'))
 
 const start = async () => {
   await app.listen(PORT)
