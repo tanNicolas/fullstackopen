@@ -2,9 +2,9 @@
 
 My responses to [Full Stack Open](https://fullstackopen.com/en): **A Deep Dive Into Modern Web Development**. Taught by [The University of Helsinki](https://www.helsinki.fi/fi) in colaboration with [The Finnish Houston Inc.](https://www.houston-inc.com/).
 
-## Developer
+## Deployments
 
-Nicolás Gaete Tan
+- [Part 11 Pokedex](https://fso-part11-pokedex.fly.dev/)
 
 ## Certificates
 
