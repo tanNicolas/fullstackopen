@@ -4,7 +4,7 @@ const app = express()
 // get the port from env variable
 const PORT = process.env.PORT || 5001
 
-// change to trigger the gh action part11-pipeline
+// Change to trigger the gh action part11-pipeline
 app.use(express.static('dist'))
 
 const start = async () => {
