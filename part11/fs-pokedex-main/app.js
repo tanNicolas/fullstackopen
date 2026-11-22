@@ -7,6 +7,10 @@ const PORT = process.env.PORT || 5001
 // Change to trigger the gh action part11-pipeline
 app.use(express.static('dist'))
 
+app.get('/healthcheck', (_req, res) => {
+  res.send('ok')
+})
+
 const start = async () => {
   await app.listen(PORT)
   console.log(`server started on port ${PORT}`)
