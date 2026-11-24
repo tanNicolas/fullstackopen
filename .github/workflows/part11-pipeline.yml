@@ -48,17 +48,17 @@ jobs:
         run: npm run test:e2e
 
       - name: Setup flyctl
-        if: ${{ github.event_name == 'push' && needs.check_skip_deployment.outputs.skip_deploy == 'true' }}
+        if: ${{ github.event_name == 'push' && needs.check_skip_deployment.outputs.skip_deploy == 'false' }}
         uses: superfly/flyctl-actions/setup-flyctl@master
 
       - name: Deployment
-        if: ${{ github.event_name == 'push' && needs.check_skip_deployment.outputs.skip_deploy == 'true' }}
+        if: ${{ github.event_name == 'push' && needs.check_skip_deployment.outputs.skip_deploy == 'false' }}
         run: flyctl deploy --remote-only
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
 
   tag_release:
-    if: ${{ github.event_name == 'push' && needs.check_skip_deployment.outputs.skip_deploy == 'true' }}
+    if: ${{ github.event_name == 'push' && needs.check_skip_deployment.outputs.skip_deploy == 'false' }}
     needs: [deployment_pipeline]
     runs-on: ubuntu-latest
     steps:
