@@ -10,6 +10,7 @@ on:
 
 jobs:
   check_skip_deployment:
+    runs-on: ubuntu-latest
     outputs:
       skip_deploy: ${{ steps.set_skip.outputs.value }}
     steps:
