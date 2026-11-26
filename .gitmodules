@@ -1,0 +1,6 @@
+[submodule "part11/patientor"]
+	path = part11/patientor
+	url = git@github.com:tanNicolas/fullstackopen-part11-patientor.git
+[submodule "part11/pokedex"]
+	path = part11/pokedex
+	url = git@github.com:tanNicolas/fullstackopen-part11-pokedex.git
