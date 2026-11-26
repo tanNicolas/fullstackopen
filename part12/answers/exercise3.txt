@@ -1,0 +1,7 @@
+root@452c152f519f:/# nano /usr/src/app/index.js
+console.log('Hello World')
+ctrl+x
+Save modified buffer?
+y
+Write to File: index.js
+Enter
