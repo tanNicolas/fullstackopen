@@ -1,0 +1,9 @@
+root@452c152f519f:/# apt-get -y install curl
+root@452c152f519f:/# curl -sL https://deb.nodesource.com/setup_24.x | bash
+root@452c152f519f:/# apt install -y nodejs
+Please select the geographic area in which you live. Subsequent configuration questions will narrow this down by presenting a list of cities,
+representing the time zones in which they are located.
+2. America
+Time zone: 133 Santiago
+root@452c152f519f:/# node /usr/src/app/index.js
+Hello World
