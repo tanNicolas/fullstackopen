@@ -12,15 +12,15 @@ router.get('/', async (_, res) => {
 /* POST todo to listing. */
 router.post('/', async (req, res) => {
   let addedTodos = await get('addedTodos');
-  const todo = await Todo.create({
-    text: req.body.text,
-    done: false
-  })
   if (addedTodos === null) {
     const todosCount = await Todo.countDocuments();
     await set('addedTodos', todosCount);
     addedTodos = await get('addedTodos');
   }
+  const todo = await Todo.create({
+    text: req.body.text,
+    done: false
+  })
   await set('addedTodos', Number(addedTodos) + 1);
   res.send(todo);
 });

@@ -1,0 +1,21 @@
+docker ps
+
+CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS          PORTS                                           NAMES
+bf63f10df509   redis     "docker-entrypoint.s…"   20 minutes ago   Up 20 minutes   0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp     todo-backend-redis-1
+8b7be566c278   mongo     "docker-entrypoint.s…"   20 minutes ago   Up 20 minutes   0.0.0.0:3456->27017/tcp, [::]:3456->27017/tcp   todo-backend-mongo-1
+
+docker exec -it todo-backend-redis-1 bash
+
+root@bf63f10df509:/data# redis-cli
+
+127.0.0.1:6379> KEYS *
+1) "addedTodos"
+
+127.0.0.1:6379> GET addedTodos
+"3"
+
+127.0.0.1:6379> SET addedTodos 9001
+OK
+
+127.0.0.1:6379> DEL addedTodos
+(integer) 1
