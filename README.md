@@ -35,3 +35,9 @@ My responses to [Full Stack Open](https://fullstackopen.com/en): **A Deep Dive I
 - Part 9: Typescript [Validation Link](https://courses.mooc.fi/certificates/validate/ywbimaqjcv9jtmm)
 
 ![Part 9 Certificate](./course-certificates/part9.png)
+
+---
+
+- Part 11: Continuous integration [Validation Link](https://courses.mooc.fi/certificates/validate/jhctvzdm4hxafmc)
+
+![Part 11 Certificate](./course-certificates/part11.png)
