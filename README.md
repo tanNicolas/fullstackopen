@@ -4,7 +4,9 @@ My responses to [Full Stack Open](https://fullstackopen.com/en): **A Deep Dive I
 
 ## Deployments
 
+- [Part 3 Phonebook](https://fso-part3-phonebook-9a8bdf8f3198.herokuapp.com/)
 - [Part 11 Pokedex](https://fso-part11-pokedex.fly.dev/)
+- [Part 11 Patientor](https://fso-part11-patientor-26edd5214e7a.herokuapp.com/)
 
 ## Certificates
 
