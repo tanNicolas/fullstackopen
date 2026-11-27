@@ -1,6 +1,7 @@
 const express = require('express');
 const { Todo } = require('../mongo')
 const router = express.Router();
+const { get, set } = require('../redis/index');
 
 /* GET todos listing. */
 router.get('/', async (_, res) => {
@@ -10,10 +11,17 @@ router.get('/', async (_, res) => {
 
 /* POST todo to listing. */
 router.post('/', async (req, res) => {
+  let addedTodos = await get('addedTodos');
   const todo = await Todo.create({
     text: req.body.text,
     done: false
   })
+  if (addedTodos === null) {
+    const todosCount = await Todo.countDocuments();
+    await set('addedTodos', todosCount);
+    addedTodos = await get('addedTodos');
+  }
+  await set('addedTodos', Number(addedTodos) + 1);
   res.send(todo);
 });
 
@@ -29,7 +37,8 @@ const findByIdMiddleware = async (req, res, next) => {
 
 /* DELETE todo. */
 singleRouter.delete('/', async (req, res) => {
-  await req.todo.delete();
+  await Todo.findByIdAndDelete(req.todo.id);
+  // await req.todo.delete();
   res.sendStatus(200);
 });
 
