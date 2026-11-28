@@ -6,9 +6,8 @@ const { Todo } = require('../mongo');
 router.get('/', async (_req, res) => {
   let addedTodos = await get('addedTodos');
   if (addedTodos === null) {
-    const todosCount = await Todo.countDocuments();
-    await set('addedTodos', todosCount);
-    addedTodos = await get('addedTodos');
+    await set('addedTodos', 0);
+    addedTodos = 0;
   }
   res.json({
     added_todos: Number(addedTodos)

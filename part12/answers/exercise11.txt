@@ -12,7 +12,7 @@ root@bf63f10df509:/data# redis-cli
 1) "addedTodos"
 
 127.0.0.1:6379> GET addedTodos
-"3"
+"1"
 
 127.0.0.1:6379> SET addedTodos 9001
 OK

@@ -13,9 +13,8 @@ router.get('/', async (_, res) => {
 router.post('/', async (req, res) => {
   let addedTodos = await get('addedTodos');
   if (addedTodos === null) {
-    const todosCount = await Todo.countDocuments();
-    await set('addedTodos', todosCount);
-    addedTodos = await get('addedTodos');
+    await set('addedTodos', 0);
+    addedTodos = 0;
   }
   const todo = await Todo.create({
     text: req.body.text,

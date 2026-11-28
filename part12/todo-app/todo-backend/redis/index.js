@@ -21,11 +21,6 @@ if (!REDIS_URL) {
 
   client.connect().then(async () => {
     console.log('Connected to Redis')
-    const totalTodos = await Todo.countDocuments()
-    const todosCounter = await get('addedTodos')
-    if (todosCounter === null) {
-      await set('addedTodos', totalTodos)
-    }
   })
 
   get = (...args) => client.get(...args)
