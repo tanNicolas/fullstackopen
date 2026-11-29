@@ -2,6 +2,10 @@ services:
   
   app:
     image: todo-front-dev
+    build:
+      context: ./todo-frontend
+      dockerfile: dev.Dockerfile
+
     volumes:
       - ./todo-frontend:/usr/src/app
     # ports:
@@ -42,6 +46,9 @@ services:
 
   server:
     image: todo-back-dev
+    build:
+      context: ./todo-frontend
+      dockerfile: dev.Dockerfile
     volumes:
       - ./todo-backend/:/usr/src/app
     # ports:
