@@ -1,4 +1,4 @@
-name: bloglist tests
+name: Part 7 - Bloglist tests
 
 on:
   push:

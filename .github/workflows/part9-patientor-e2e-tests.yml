@@ -1,4 +1,4 @@
-name: Patientor E2E Tests
+name: Part 9 - Patientor E2E Tests
 
 on:
   push:

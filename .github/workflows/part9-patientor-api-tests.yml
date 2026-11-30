@@ -1,4 +1,4 @@
-name: Patientor API Tests
+name: Part 9 - Patientor API Tests
 
 on:
   push:

@@ -1,4 +1,4 @@
-name: Query anecdotes tests 2
+name: Part 6 - Query anecdotes tests 2
 
 on:
   push:

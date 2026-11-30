@@ -1,4 +1,4 @@
-name: Anecdotes tests check
+name: Part 6 - Anecdotes tests check
 
 on:
   push:

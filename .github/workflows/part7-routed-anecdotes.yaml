@@ -1,4 +1,4 @@
-name: routed anecdotes tests
+name: Part 7 - Routed anecdotes tests
 
 on:
   push:

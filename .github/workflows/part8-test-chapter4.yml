@@ -1,4 +1,4 @@
-name: Test library-backend
+name: Part 8 - Test library-backend
 
 on:
   push:

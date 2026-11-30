@@ -1,4 +1,4 @@
-name: Unicafe tests
+name: Part 6 - Unicafe tests
 
 on:
   push:
