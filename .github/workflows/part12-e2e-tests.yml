@@ -1,4 +1,4 @@
-name: Part 9 - E2E Tests
+name: Part 12 - E2E Tests
 
 on:
   push:
