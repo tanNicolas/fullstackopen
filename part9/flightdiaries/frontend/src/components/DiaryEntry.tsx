@@ -74,7 +74,6 @@ const DiaryEntry = ({
                   checked={visibility === value}
                   onChange={event => setVisibility(event.target.value)}
                   required
-                  name={value}
                 />
                 <label htmlFor={value}>{key}</label>
               </div>
@@ -93,7 +92,6 @@ const DiaryEntry = ({
                   checked={weather === value}
                   onChange={event => setWeather(event.target.value)}
                   required
-                  name={value}
                 />
                 <label htmlFor={value}>{key}</label>
               </div>
