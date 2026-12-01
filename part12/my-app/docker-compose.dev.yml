@@ -1,4 +1,4 @@
-name: my-app-dev
+name: flightdiaries-dev
 
 services:
   backend:

@@ -1,14 +1,14 @@
-name: my-app-prod
+name: flightdiaries-prod
 
 services:
   backend:
-    image: my-app-backend
+    image: flightdiaries-backend
     build:
       context: ./backend
       dockerfile: Dockerfile
 
   nginx:
-    image: my-app-front
+    image: flightdiaries-front
     build:
       context: ./frontend
       dockerfile: Dockerfile
