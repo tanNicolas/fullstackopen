@@ -3,7 +3,7 @@
     "target": "esnext",
     "noEmit": false,
     "rewriteRelativeImportExtensions": true,
-    "outDir": "./build",
+    "outDir": "./dist",
     "rootDir": "./",
     "module": "nodenext",
     "esModuleInterop": true,

@@ -4,3 +4,5 @@
 *docker-compose*
 node_modules
 .env
+build
+dist
