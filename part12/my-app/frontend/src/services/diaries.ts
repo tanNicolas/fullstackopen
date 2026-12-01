@@ -1,6 +1,6 @@
 import type { Diary, NewDiary, ValidationError } from '../types.ts';
 
-const apiBaseUrl = 'http://localhost:3000/api';
+const apiBaseUrl = '/api';
 
 const getAll = async (): Promise<Diary[]> => {
   const response = await fetch(`${apiBaseUrl}/diaries`);

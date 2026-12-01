@@ -1,0 +1,30 @@
+name: my-app-dev
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: dev.Dockerfile
+    # ports:
+    #   - 3000:3000
+    volumes:
+      - ./backend/:/usr/src/app
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: dev.Dockerfile
+    # ports:
+    #   - 5173:5173
+    volumes:
+      - ./frontend/:/usr/src/app
+
+  nginx:
+    image: nginx:1.29
+    volumes:
+      - ./nginx.dev.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - 8080:80
+    depends_on:
+      - frontend
+      - backend
