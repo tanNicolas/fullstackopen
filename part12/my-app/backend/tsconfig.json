@@ -1,14 +1,17 @@
 {
   "compilerOptions": {
     "target": "esnext",
-    "noEmit": true,
+    "noEmit": false,
+    "rewriteRelativeImportExtensions": true,
+    "outDir": "./build",
+    "rootDir": "./",
     "module": "nodenext",
     "esModuleInterop": true,
     "allowImportingTsExtensions": true,
-    "strict" : true,
+    "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
+    "noFallthroughCasesInSwitch": true
   }
 }
