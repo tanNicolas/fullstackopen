@@ -1,4 +1,4 @@
-import { Blog } from './models/blog.js';
+import { Blog } from './models/index.js';
 import { sequelize } from './utils/db.js';
 
 const main = async () => {
