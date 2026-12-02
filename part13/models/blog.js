@@ -1,5 +1,5 @@
 import { DataTypes, Model } from 'sequelize';
-import { sequelize } from './db.js';
+import { sequelize } from '../utils/db.js';
 
 export class Blog extends Model {}
 Blog.init(

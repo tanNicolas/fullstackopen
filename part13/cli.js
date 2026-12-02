@@ -1,5 +1,5 @@
-import { Blog } from './models.js';
-import { sequelize } from './db.js';
+import { Blog } from './models/blog.js';
+import { sequelize } from './utils/db.js';
 
 const main = async () => {
   try {
