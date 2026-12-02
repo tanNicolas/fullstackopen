@@ -47,3 +47,7 @@ My responses to [Full Stack Open](https://fullstackopen.com/en): **A Deep Dive I
 - Part 11: Continuous integration [Validation Link](https://courses.mooc.fi/certificates/validate/jhctvzdm4hxafmc)
 
 ![Part 11 Certificate](./course-certificates/part11.png)
+
+- Part 12: Containers [Validation Link](https://courses.mooc.fi/certificates/validate/wrve85gi4vguew8)
+
+![Part 12 Certificate](./course-certificates/part12.png)
