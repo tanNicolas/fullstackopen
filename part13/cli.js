@@ -8,7 +8,7 @@ const main = async () => {
     blogs.forEach(blog =>
       console.log(`${blog.author}: ${blog.title}, ${blog.likes} likes`)
     );
-    sequelize.close();
+    await sequelize.close();
   } catch (error) {
     console.error('Unable to connect to the database:', error);
   }

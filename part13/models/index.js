@@ -1,5 +1,5 @@
 import { Blog } from './blog.js';
 
-Blog.sync({ logging: false });
+await Blog.sync({ logging: false });
 
 export { Blog };

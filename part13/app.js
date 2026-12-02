@@ -9,7 +9,7 @@ try {
   console.log('Connected to the database.');
 } catch (err) {
   console.error('Connection failed:', err);
-  throw err;
+  process.exit(1);
 }
 
 app.use(express.json());
