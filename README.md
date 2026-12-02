@@ -2,15 +2,15 @@
 
 My responses to [Full Stack Open](https://fullstackopen.com/en): **A Deep Dive Into Modern Web Development**. Taught by [The University of Helsinki](https://www.helsinki.fi/fi) in colaboration with [The Finnish Houston Inc.](https://www.houston-inc.com/).
 
-## Containers
-
-- [Part 12 Flightdiaries](./part12/my-app/)
-
 ## Deployments
 
 - [Part 3 Phonebook](https://fso-part3-phonebook-9a8bdf8f3198.herokuapp.com/)
 - [Part 11 Pokedex](https://fso-part11-pokedex.fly.dev/)
 - [Part 11 Patientor](https://fso-part11-patientor-26edd5214e7a.herokuapp.com/)
+
+## Containers
+
+- [Part 12 Flightdiaries](https://github.com/tanNicolas/fullstackopen-part12-flightdiaries)
 
 ## Certificates
 
