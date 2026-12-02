@@ -1,4 +1,5 @@
 {
+  "type": "module",
   "name": "part13",
   "version": "1.0.0",
   "description": "FSO Relational DBs",
