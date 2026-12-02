@@ -9,12 +9,8 @@ blogsRouter.get('/', async (req, res) => {
 });
 
 blogsRouter.post('/', async (req, res) => {
-  try {
-    const createdBlog = await Blog.create({ ...req.body });
-    return res.json(createdBlog);
-  } catch (error) {
-    return res.status(400).json({ error });
-  }
+  const createdBlog = await Blog.create({ ...req.body });
+  return res.json(createdBlog);
 });
 
 blogsRouter.delete('/:id', async (req, res) => {
@@ -30,6 +26,9 @@ blogsRouter.put('/:id', async (req, res) => {
   const blogToUpdate = await Blog.findByPk(req.params.id);
   if (!blogToUpdate) {
     return res.status(404).end();
+  }
+  if (!req.body.likes) {
+    throw new Error('No likes provided');
   }
   blogToUpdate.likes = req.body.likes;
   const updatedBlog = await blogToUpdate.save();
