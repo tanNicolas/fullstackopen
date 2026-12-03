@@ -2,14 +2,25 @@ import { Router } from 'express';
 import { Blog } from '../models/blog.js';
 import { tokenExtractor } from '../utils/middlewares.js';
 import { User } from '../models/user.js';
+import { Op } from 'sequelize';
 
 const blogsRouter = Router();
 
 blogsRouter.get('/', async (req, res) => {
+  let where = {};
+  if (req.query.search) {
+    where = {
+      [Op.or]: [
+        { title: { [Op.iLike]: `${req.query.search}%` } },
+        { author: { [Op.iLike]: `${req.query.search}%` } }
+      ]
+    };
+  }
   const blogs = await Blog.findAll({
     include: {
       model: User
-    }
+    },
+    where
   });
   res.json(blogs);
 });

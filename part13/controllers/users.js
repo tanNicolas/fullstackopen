@@ -6,17 +6,10 @@ import { Op } from 'sequelize';
 const usersRouter = Router();
 
 usersRouter.get('/', async (req, res) => {
-  const where = {};
-  if (req.query.search) {
-    where.title = {
-      [Op.iLike]: req.query.search
-    };
-  }
   const users = await User.findAll({
     include: {
       model: Blog
-    },
-    where
+    }
   });
   res.json(users);
 });
