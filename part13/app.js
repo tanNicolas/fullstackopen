@@ -6,6 +6,8 @@ import authorsRouter from './controllers/authors.js';
 import { errorHandler } from './utils/middlewares.js';
 import loginRouter from './controllers/login.js';
 import { syncModels } from './models/index.js';
+import { User } from './models/user.js';
+import { Blog } from './models/blog.js';
 
 const app = express();
 
@@ -19,8 +21,12 @@ try {
 }
 
 app.use(express.json());
-app.get('/healthcheck', (_, res) => {
-  res.send('Healthy');
+app.get('/', (_, res) => {
+  return res.status(200).end;
+});
+app.use('/api/reset', async (req, res) => {
+  await User.truncate();
+  await Blog.truncate();
 });
 app.use('/api/blogs', blogsRouter);
 app.use('/api/users', usersRouter);
