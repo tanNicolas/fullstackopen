@@ -5,8 +5,8 @@ User.hasMany(Blog);
 Blog.belongsTo(User);
 
 const syncModels = async () => {
-  await Blog.sync({ logging: false, alter: true });
   await User.sync({ logging: false, alter: true });
+  await Blog.sync({ logging: false, alter: true });
 };
 
 export { Blog, User, syncModels };

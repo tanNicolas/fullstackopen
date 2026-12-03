@@ -26,4 +26,17 @@ usersRouter.get('/:id', async (req, res) => {
   }
 });
 
+usersRouter.put('/:username', async (req, res) => {
+  const user = await User.findOne({ username: req.params.username });
+  if (!user) {
+    return res.status(404).end();
+  }
+  if (!req.body.name) {
+    throw new Error('No name provided');
+  }
+  user.name = req.body.name;
+  const updatedUser = await user.save();
+  return res.json(updatedUser);
+});
+
 export default usersRouter;
