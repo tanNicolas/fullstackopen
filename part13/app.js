@@ -1,6 +1,7 @@
 import express from 'express';
 import { sequelize } from './utils/db.js';
 import blogsRouter from './controllers/blogs.js';
+import usersRouter from './controllers/users.js';
 import { errorHandler } from './utils/middlewares.js';
 
 const app = express();
@@ -18,6 +19,7 @@ app.get('/healthcheck', (_, res) => {
   res.send('Healthy');
 });
 app.use('/api/blogs', blogsRouter);
+app.user('/api/users', usersRouter);
 app.use(errorHandler);
 
 export default app;
