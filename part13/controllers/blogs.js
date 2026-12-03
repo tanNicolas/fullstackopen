@@ -6,7 +6,11 @@ import { User } from '../models/user.js';
 const blogsRouter = Router();
 
 blogsRouter.get('/', async (req, res) => {
-  const blogs = await Blog.findAll();
+  const blogs = await Blog.findAll({
+    include: {
+      model: User
+    }
+  });
   res.json(blogs);
 });
 
