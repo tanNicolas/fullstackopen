@@ -9,12 +9,12 @@ usersRouter.get('/', async (req, res) => {
 });
 
 usersRouter.post('/', async (req, res) => {
-  try {
+  // try {
     const user = await User.create(req.body);
     res.json(user);
-  } catch (error) {
-    return res.status(400).json({ error });
-  }
+  // } catch (error) {
+  //   return res.status(400).json({ error });
+  // }
 });
 
 usersRouter.get('/:id', async (req, res) => {
