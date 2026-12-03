@@ -1,4 +1,6 @@
 import logger from './logger.js';
+import { SECRET } from './config.js';
+import jwt from 'jsonwebtoken';
 
 export const errorHandler = (error, req, res, next) => {
   logger.error(error.message);
@@ -8,4 +10,18 @@ export const errorHandler = (error, req, res, next) => {
     return res.status(400).json({ error: 'Provide a likes number' });
   }
   next(error);
+};
+
+export const tokenExtractor = (req, res, next) => {
+  const authorization = req.get('Authorization');
+  if (authorization && authorization.toLowerCase().startsWith('bearer ')) {
+    try {
+      req.decodedToken = jwt.verify(authorization.substring(7), SECRET);
+    } catch {
+      return res.status(401).json({ error: 'token invalid' });
+    }
+  } else {
+    return res.status(401).json({ error: 'token missing' });
+  }
+  next();
 };

@@ -1,5 +1,7 @@
 import { Router } from 'express';
 import { Blog } from '../models/blog.js';
+import { tokenExtractor } from '../utils/middlewares.js';
+import { User } from '../models/user.js';
 
 const blogsRouter = Router();
 
@@ -8,8 +10,9 @@ blogsRouter.get('/', async (req, res) => {
   res.json(blogs);
 });
 
-blogsRouter.post('/', async (req, res) => {
-  const createdBlog = await Blog.create({ ...req.body });
+blogsRouter.post('/', tokenExtractor, async (req, res) => {
+  const user = await User.findByPk(req.decodedToken.id);
+  const createdBlog = await Blog.create({ ...req.body, userId: user.id });
   return res.json(createdBlog);
 });
 
