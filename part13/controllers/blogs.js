@@ -16,10 +16,14 @@ blogsRouter.post('/', tokenExtractor, async (req, res) => {
   return res.json(createdBlog);
 });
 
-blogsRouter.delete('/:id', async (req, res) => {
+blogsRouter.delete('/:id', tokenExtractor, async (req, res) => {
+  const user = await User.findByPk(req.decodedToken.id);
   const blogToDelete = await Blog.findByPk(req.params.id);
   if (!blogToDelete) {
     return res.status(404).end();
+  }
+  if (blogToDelete.userId != user.id) {
+    return res.status(403).end();
   }
   await blogToDelete.destroy();
   return res.status(204).end();
