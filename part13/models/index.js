@@ -1,7 +1,12 @@
 import { Blog } from './blog.js';
 import { User } from './user.js';
 
-await Blog.sync({ logging: false });
-await User.sync({ logging: false });
+User.hasMany(Blog);
+Blog.belongsTo(User);
 
-export { Blog, User };
+const syncModels = async () => {
+  await Blog.sync({ logging: false, alter: true });
+  await User.sync({ logging: false, alter: true });
+};
+
+export { Blog, User, syncModels };
