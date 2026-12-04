@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import { User } from '../models/index.js';
 import { Blog } from '../models/index.js';
-import { Op } from 'sequelize';
 
 const usersRouter = Router();
 
