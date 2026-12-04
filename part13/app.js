@@ -22,11 +22,12 @@ try {
 
 app.use(express.json());
 app.get('/', (_, res) => {
-  return res.status(200).end;
+  return res.status(200).end();
 });
 app.use('/api/reset', async (req, res) => {
-  await User.truncate();
-  await Blog.truncate();
+  await Blog.truncate({ cascade: true, restartIdentity: true });
+  await User.truncate({ cascade: true, restartIdentity: true });
+  return res.status(200).end();
 });
 app.use('/api/blogs', blogsRouter);
 app.use('/api/users', usersRouter);
