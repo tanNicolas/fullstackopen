@@ -14,11 +14,12 @@ loginRouter.post('/', async (request, response) => {
     }
   });
 
-  const passwordCorrect = body.password === SECRET;
+  // const passwordCorrect = body.password === SECRET;
+  // simply ignore passwords
 
-  if (!(user && passwordCorrect)) {
+  if (!user) {
     return response.status(401).json({
-      error: 'invalid username or password'
+      error: 'invalid username'
     });
   }
 
