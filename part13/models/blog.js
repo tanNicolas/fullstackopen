@@ -1,6 +1,8 @@
 import { DataTypes, Model } from 'sequelize';
 import { sequelize } from '../utils/db.js';
 
+const currentYear = new Date().getFullYear();
+
 export class Blog extends Model {}
 Blog.init(
   {
@@ -23,12 +25,26 @@ Blog.init(
     likes: {
       type: DataTypes.INTEGER,
       defaultValue: 0
+    },
+    year: {
+      type: DataTypes.INTEGER,
+      validate: {
+        isInt: 'Year must be an integer',
+        min: {
+          args: [1991],
+          msg: 'Year must 1991 or later'
+        },
+        max: {
+          args: currentYear,
+          msg: `Year must be ${currentYear} or earlier`
+        }
+      }
     }
   },
   {
     sequelize,
     underscored: true,
-    timestamps: false,
+    timestamps: true,
     modelName: 'blog'
   }
 );
