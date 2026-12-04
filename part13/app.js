@@ -1,5 +1,5 @@
 import express from 'express';
-import { sequelize } from './utils/db.js';
+import { sequelize, runMigrations } from './utils/db.js';
 import blogsRouter from './controllers/blogs.js';
 import usersRouter from './controllers/users.js';
 import authorsRouter from './controllers/authors.js';
@@ -14,7 +14,8 @@ const app = express();
 try {
   await sequelize.authenticate();
   console.log('Connected to the database.');
-  await syncModels();
+  // await syncModels();
+  await runMigrations();
 } catch (err) {
   console.error('Connection failed:', err);
   process.exit(1);

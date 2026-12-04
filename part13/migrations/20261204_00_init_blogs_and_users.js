@@ -47,6 +47,11 @@ export const up = async ({ context: queryInterface }) => {
       type: DataTypes.INTEGER,
       defaultValue: 0
     },
+    user_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: { model: 'users', key: 'id' }
+    },
     created_at: {
       type: DataTypes.DATE
     },
