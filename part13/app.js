@@ -5,9 +5,9 @@ import usersRouter from './controllers/users.js';
 import authorsRouter from './controllers/authors.js';
 import { errorHandler } from './utils/middlewares.js';
 import loginRouter from './controllers/login.js';
-import { syncModels } from './models/index.js';
 import { User } from './models/user.js';
 import { Blog } from './models/blog.js';
+import readingListsRouter from './controllers/readinglists.js';
 
 const app = express();
 
@@ -34,6 +34,7 @@ app.use('/api/blogs', blogsRouter);
 app.use('/api/users', usersRouter);
 app.use('/api/login', loginRouter);
 app.use('/api/authors', authorsRouter);
+app.use('/api/readinglists', readingListsRouter);
 app.use(errorHandler);
 
 export default app;

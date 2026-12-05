@@ -1,7 +1,7 @@
 import { DataTypes } from 'sequelize';
 
 export const up = async ({ context: queryInterface }) => {
-  await queryInterface.createTable('reading_list', {
+  await queryInterface.createTable('reading_lists', {
     id: {
       type: DataTypes.INTEGER,
       primaryKey: true,
@@ -22,8 +22,12 @@ export const up = async ({ context: queryInterface }) => {
       defaultValue: false
     }
   });
+  await queryInterface.addIndex('reading_lists', ['user_id', 'blog_id'], {
+    unique: true,
+    name: 'unique_reading'
+  });
 };
 
 export const down = async ({ context: queryInterface }) => {
-  await queryInterface.dropTable('reading_list');
+  await queryInterface.dropTable('reading_lists');
 };

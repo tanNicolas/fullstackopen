@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { User } from '../models/index.js';
 import { Blog } from '../models/index.js';
+import { ReadingList } from '../models/readingList.js';
 
 const usersRouter = Router();
 
@@ -19,7 +20,16 @@ usersRouter.post('/', async (req, res) => {
 });
 
 usersRouter.get('/:id', async (req, res) => {
-  const user = await User.findByPk(req.params.id);
+  const user = await User.findByPk(req.params.id, {
+    include: {
+      model: Blog,
+      as: 'readings',
+      attributes: {
+        exclude: ['reading_list', 'createdAt', 'updatedAt', 'userId']
+      },
+      through: { attributes: [] }
+    }
+  });
   if (user) {
     res.json(user);
   } else {
