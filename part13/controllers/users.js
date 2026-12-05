@@ -25,9 +25,13 @@ usersRouter.get('/:id', async (req, res) => {
       model: Blog,
       as: 'readings',
       attributes: {
-        exclude: ['reading_list', 'createdAt', 'updatedAt', 'userId']
+        exclude: ['createdAt', 'updatedAt', 'userId']
       },
-      through: { attributes: [] }
+      through: {
+        attributes: {
+          exclude: ['userId', 'blogId']
+        }
+      }
     }
   });
   if (user) {
