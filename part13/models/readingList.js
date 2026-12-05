@@ -9,12 +9,12 @@ ReadingList.init(
       primaryKey: true,
       autoIncrement: true
     },
-    user_id: {
+    userId: {
       type: DataTypes.INTEGER,
       allowNull: false,
       references: { model: 'users', key: 'id' }
     },
-    blog_id: {
+    blogId: {
       type: DataTypes.INTEGER,
       allowNull: false,
       references: { model: 'blogs', key: 'id' }
@@ -27,6 +27,13 @@ ReadingList.init(
   {
     sequelize,
     underscored: true,
-    timestamps: false
+    timestamps: false,
+    modelName: 'reading_list',
+    indexes: [
+      {
+        unique: true,
+        fields: ['user_id', 'blog_id']
+      }
+    ]
   }
 );
