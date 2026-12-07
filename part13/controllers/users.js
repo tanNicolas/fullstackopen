@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import { User } from '../models/index.js';
 import { Blog } from '../models/index.js';
-import { ReadingList } from '../models/readingList.js';
 
 const usersRouter = Router();
 
@@ -20,6 +19,12 @@ usersRouter.post('/', async (req, res) => {
 });
 
 usersRouter.get('/:id', async (req, res) => {
+  const throughWhere = {};
+  if (req.query.read === 'true') {
+    throughWhere.read = true;
+  } else if (req.query.read === 'false') {
+    throughWhere.read = false;
+  }
   const user = await User.findByPk(req.params.id, {
     include: {
       model: Blog,
@@ -30,7 +35,8 @@ usersRouter.get('/:id', async (req, res) => {
       through: {
         attributes: {
           exclude: ['userId', 'blogId']
-        }
+        },
+        where: throughWhere
       }
     }
   });
