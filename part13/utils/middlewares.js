@@ -19,8 +19,12 @@ export const tokenExtractor = (req, res, next) => {
   if (authorization && authorization.toLowerCase().startsWith('bearer ')) {
     try {
       req.decodedToken = jwt.verify(authorization.substring(7), SECRET);
-    } catch {
-      return res.status(401).json({ error: 'token invalid' });
+    } catch (error) {
+      if (error.name == 'TokenExpiredError') {
+        return res.status(401).json({ error: 'expired token' });
+      } else {
+        return res.status(401).json({ error: 'token invalid' });
+      }
     }
   } else {
     return res.status(401).json({ error: 'token missing' });
