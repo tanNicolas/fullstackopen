@@ -8,6 +8,7 @@ import loginRouter from './controllers/login.js';
 import { User } from './models/user.js';
 import { Blog } from './models/blog.js';
 import readingListsRouter from './controllers/readinglists.js';
+import logoutRouter from './controllers/logout.js';
 
 const app = express();
 
@@ -35,6 +36,7 @@ app.use('/api/users', usersRouter);
 app.use('/api/login', loginRouter);
 app.use('/api/authors', authorsRouter);
 app.use('/api/readinglists', readingListsRouter);
+app.use('/api/logout', logoutRouter);
 app.use(errorHandler);
 
 export default app;
