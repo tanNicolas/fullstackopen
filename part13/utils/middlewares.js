@@ -8,6 +8,8 @@ export const errorHandler = (error, req, res, next) => {
     return res.status(400).json({ error: error.errors.map(e => e.message) });
   } else if (error.message.includes('No likes provided')) {
     return res.status(400).json({ error: 'Provide a likes number' });
+  } else if (error.name === 'SequelizeUniqueConstraintError') {
+    return res.status(400).json({ error: error.errors.map(e => e.message) });
   }
   next(error);
 };
