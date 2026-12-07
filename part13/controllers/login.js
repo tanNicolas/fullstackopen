@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 import { Router } from 'express';
-import { SECRET } from '../utils/config.js';
+import { SECRET, TOKEN_EXPIRATION } from '../utils/config.js';
 import { User } from '../models/index.js';
 import { Session } from '../models/session.js';
 import { verifyToken } from '../utils/session.js';
@@ -38,12 +38,11 @@ loginRouter.post('/', async (request, response) => {
         name: user.name
       });
     } else {
-      console.log('Outdated token');
       userForToken = {
         username: user.username,
         id: user.id
       };
-      token = jwt.sign(userForToken, SECRET, { expiresIn: '10s' });
+      token = jwt.sign(userForToken, SECRET, { expiresIn: TOKEN_EXPIRATION });
       await existingSession.update({ token: token });
       return response.status(200).send({
         token: existingSession.toJSON().token,
@@ -57,7 +56,7 @@ loginRouter.post('/', async (request, response) => {
     username: user.username,
     id: user.id
   };
-  token = jwt.sign(userForToken, SECRET, { expiresIn: '10s' });
+  token = jwt.sign(userForToken, SECRET, { expiresIn: TOKEN_EXPIRATION });
   await Session.create({ user_id: user.id, token });
 
   response
