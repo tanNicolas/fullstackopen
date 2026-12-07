@@ -5,7 +5,7 @@
   "description": "FSO Relational DBs",
   "main": "index.js",
   "scripts": {
-    "test": "TESTING=true node --test --test-concurrency=1 tests/api_ch3.test.js",
+    "test": "TESTING=true node --test --test-concurrency=1",
     "dev": "node --watch index.js",
     "start": "node index.js",
     "start:test": "TESTING=true node index.js",

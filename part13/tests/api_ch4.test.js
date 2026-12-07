@@ -1,7 +1,7 @@
-const { describe, it, before, after } = require('node:test');
-const assert = require('node:assert');
-const axios = require('axios');
-const { baseUrl, resetAndSeed, createUser, login } = require('./helper');
+import { describe, it, before, after } from 'node:test';
+import assert, { ok, strictEqual } from 'node:assert';
+import axios from 'axios';
+import { baseUrl, resetAndSeed, createUser, login } from './helper.js';
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 

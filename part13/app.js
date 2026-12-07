@@ -9,6 +9,8 @@ import { User } from './models/user.js';
 import { Blog } from './models/blog.js';
 import readingListsRouter from './controllers/readinglists.js';
 import logoutRouter from './controllers/logout.js';
+import { ReadingList } from './models/readingList.js';
+import { Session } from './models/session.js';
 
 const app = express();
 
@@ -27,8 +29,10 @@ app.get('/', (_, res) => {
   return res.status(200).end();
 });
 app.use('/api/reset', async (req, res) => {
+  await ReadingList.truncate({ cascade: true, restartIdentity: true });
   await Blog.truncate({ cascade: true, restartIdentity: true });
   await User.truncate({ cascade: true, restartIdentity: true });
+  await Session.truncate();
   return res.status(200).end();
 });
 app.use('/api/blogs', blogsRouter);
