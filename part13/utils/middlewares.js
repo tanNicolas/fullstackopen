@@ -1,6 +1,7 @@
 import logger from './logger.js';
 import { SECRET } from './config.js';
 import jwt from 'jsonwebtoken';
+import { Session } from '../models/session.js';
 
 export const errorHandler = (error, req, res, next) => {
   logger.error(error.message);
@@ -14,11 +15,16 @@ export const errorHandler = (error, req, res, next) => {
   next(error);
 };
 
-export const tokenExtractor = (req, res, next) => {
+export const tokenExtractor = async (req, res, next) => {
   const authorization = req.get('Authorization');
   if (authorization && authorization.toLowerCase().startsWith('bearer ')) {
     try {
-      req.decodedToken = jwt.verify(authorization.substring(7), SECRET);
+      const token = authorization.substring(7);
+      req.decodedToken = jwt.verify(token, SECRET);
+      const activeSession = await Session.findOne({ where: { token } });
+      if (!activeSession) {
+        return res.status(401).json({ error: 'session not found' });
+      }
     } catch (error) {
       if (error.name == 'TokenExpiredError') {
         return res.status(401).json({ error: 'expired token' });
