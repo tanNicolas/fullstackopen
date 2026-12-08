@@ -3,7 +3,6 @@ import { Router } from 'express';
 import { SECRET, TOKEN_EXPIRATION } from '../utils/config.js';
 import { User } from '../models/index.js';
 import { Session } from '../models/session.js';
-import { verifyToken } from '../utils/session.js';
 
 const loginRouter = Router();
 
@@ -25,23 +24,11 @@ loginRouter.post('/', async (request, response) => {
     });
   }
 
-  const existingSession = await Session.findOne({ where: { user_id: user.id } });
-  let userForToken;
-  let token;
-  const validToken = existingSession ? verifyToken(existingSession.token, SECRET) : false;
-  if (validToken) {
-    return response.status(200).send({
-      token: existingSession.toJSON().token,
-      username: user.username,
-      name: user.name
-    });
-  } 
-  
-  userForToken = {
+  const userForToken = {
     username: user.username,
     id: user.id
   };
-  token = jwt.sign(userForToken, SECRET, { expiresIn: TOKEN_EXPIRATION });
+  const token = jwt.sign(userForToken, SECRET, { expiresIn: TOKEN_EXPIRATION });
   await Session.create({ user_id: user.id, token });
 
   response
