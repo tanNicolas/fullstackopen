@@ -25,33 +25,18 @@ loginRouter.post('/', async (request, response) => {
     });
   }
 
-  const existingSession = await Session.findOne({ userId: user.id });
-  let validToken;
+  const existingSession = await Session.findOne({ where: { user_id: user.id } });
   let userForToken;
   let token;
-  if (existingSession) {
-    validToken = verifyToken(existingSession.token, SECRET);
-    if (validToken) {
-      return response.status(200).send({
-        token: existingSession.token,
-        username: user.username,
-        name: user.name
-      });
-    } else {
-      userForToken = {
-        username: user.username,
-        id: user.id
-      };
-      token = jwt.sign(userForToken, SECRET, { expiresIn: TOKEN_EXPIRATION });
-      await existingSession.update({ token: token });
-      return response.status(200).send({
-        token: existingSession.toJSON().token,
-        username: user.username,
-        name: user.name
-      });
-    }
-  }
-
+  const validToken = existingSession ? verifyToken(existingSession.token, SECRET) : false;
+  if (validToken) {
+    return response.status(200).send({
+      token: existingSession.toJSON().token,
+      username: user.username,
+      name: user.name
+    });
+  } 
+  
   userForToken = {
     username: user.username,
     id: user.id
