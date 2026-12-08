@@ -53,3 +53,9 @@ My responses to [Full Stack Open](https://fullstackopen.com/en): **A Deep Dive I
 - Part 12: Containers [Validation Link](https://courses.mooc.fi/certificates/validate/wrve85gi4vguew8)
 
 ![Part 12 Certificate](./course-certificates/part12.png)
+
+---
+
+- Part 13: Relational Databases [Validation Link](https://courses.mooc.fi/certificates/validate/y5jh7ed2z73uuik)
+
+![Part 13 Certificate](./course-certificates/part13.png)
