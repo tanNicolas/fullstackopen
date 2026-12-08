@@ -7,9 +7,8 @@ const logoutRouter = Router();
 
 logoutRouter.delete('/', tokenExtractor, async (req, res) => {
   const user = await User.findByPk(req.decodedToken.id);
-  const session = await Session.findOne({ user_id: user.id });
-  await session.destroy();
-  return res.status(200).end();
+  await Session.destroy({ where: { user_id: user.id } });
+  return res.status(204).end();
 });
 
 export default logoutRouter;
