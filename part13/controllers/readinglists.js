@@ -16,8 +16,10 @@ readingListsRouter.post('/', async (req, res) => {
   const user = await User.findByPk(req.body.userId);
   if (!user) return res.status(404).json({ error: 'User does not exist' });
   const inReadingList = await ReadingList.findOne({
-    blogId: req.body.blogId,
-    userId: req.body.userId
+    where: {
+      blogId: req.body.blogId,
+      userId: req.body.userId
+    }
   });
   if (inReadingList) {
     return res.status(400).json({ error: 'Already in reading list' });
