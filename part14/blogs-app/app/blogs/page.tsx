@@ -1,7 +1,8 @@
-import { getBlogs } from "@/services/blogs"
+import { getBlogs } from '@/services/blogs'
+import Link from 'next/link'
 
 const Blogs = () => {
-  const blogs = getBlogs();
+  const blogs = getBlogs()
   return (
     <div>
       <h2>Blogs</h2>
@@ -9,11 +10,15 @@ const Blogs = () => {
         {blogs.map(blog => (
           <li key={blog.id}>
             <div>
-              {blog.title} by {blog.author}
+              <Link href={`/blogs/${blog.id}`}>
+                {blog.title} by {blog.author}
+              </Link>
             </div>
             <div>{blog.likes} likes</div>
             <div>
-              <a href={blog.url} target="_blank">{blog.url}</a>
+              <a href={blog.url} target="_blank">
+                {blog.url}
+              </a>
             </div>
           </li>
         ))}
