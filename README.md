@@ -59,3 +59,9 @@ My responses to [Full Stack Open](https://fullstackopen.com/en): **A Deep Dive I
 - Part 13: Relational Databases [Validation Link](https://courses.mooc.fi/certificates/validate/y5jh7ed2z73uuik)
 
 ![Part 13 Certificate](./course-certificates/part13.png)
+
+---
+
+- Part 14: NextJS [Validation Link](https://courses.mooc.fi/certificates/validate/xisczakwpd5hyyt)
+
+![Part 14 Certificate](./course-certificates/part14.png)
