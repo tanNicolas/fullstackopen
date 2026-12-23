@@ -4,3 +4,6 @@
 [submodule "part11/pokedex"]
 	path = part11/pokedex
 	url = git@github.com:tanNicolas/fullstackopen-part11-pokedex.git
+[submodule "part14/blogs-app"]
+	path = part14/blogs-app
+	url = git@github.com:tanNicolas/fullstackopen-part14-blogs-app.git
