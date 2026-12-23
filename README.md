@@ -16,21 +16,21 @@ Since this is a study tracking repo to fully understand it follow along with the
 
 ## Syllabus
 
-- **Part 0:** Web Fundamentals
-- **Part 1:** React Basics
-- **Part 2:** Forms, Fetching & CSS
-- **Part 3:** Node.js, Express & MongoDB
-- **Part 4:** Backend Testing & Auth
-- **Part 5:** Frontend Testing & Token Auth
-- **Part 6:** State Management (Redux)
-- **Part 7:** Router, Hooks & Webpack
-- **Part 8:** GraphQL
-- **Part 9:** TypeScript
-- **Part 10:** React Native
-- **Part 11:** CI/CD (GitHub Actions)
-- **Part 12:** Containers (Docker)
-- **Part 13:** Relational Databases (PostgreSQL)
-- **Part 14:** NextJS
+- **Part 0:** [Web Fundamentals](https://fullstackopen.com/en/part0)
+- **Part 1:** [React Basics](https://fullstackopen.com/en/part1)
+- **Part 2:** [Forms, Fetching & CSS](https://fullstackopen.com/en/part2)
+- **Part 3:** [Node.js, Express & MongoDB](https://fullstackopen.com/en/part3)
+- **Part 4:** [Backend Testing & Auth](https://fullstackopen.com/en/part4/)
+- **Part 5:** [Frontend Testing & Token Auth](https://fullstackopen.com/en/part5)
+- **Part 6:** [State Management (Redux)](https://fullstackopen.com/en/part6)
+- **Part 7:** [Router, Hooks & Webpack](https://fullstackopen.com/en/part7)
+- **Part 8:** [GraphQL](https://fullstackopen.com/en/part8)
+- **Part 9:** [TypeScript](https://fullstackopen.com/en/part9)
+- **Part 10:** [React Native](https://fullstackopen.com/en/part10)
+- **Part 11:** [CI/CD (GitHub Actions)](https://fullstackopen.com/en/part11)
+- **Part 12:** [Containers (Docker)](https://fullstackopen.com/en/part12)
+- **Part 13:** [Relational Databases (PostgreSQL)](https://fullstackopen.com/en/part13/)
+- **Part 14:** [NextJS](https://fullstackopen.com/en/part14/)
 
 ## Certificates
 
