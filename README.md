@@ -1,7 +1,7 @@
 # Full Stack Open {() => fs}
 
-My responses to [Full Stack Open](https://fullstackopen.com/en): A Deep Dive Into Modern Web Development.  
-Taught by [The University of Helsinki](https://www.helsinki.fi/fi) in colaboration with [The Finnish Houston Inc.](https://www.houston-inc.com/).
+My responses to [Full Stack Open](https://fullstackopen.com/en): A Deep Dive Into Modern Web Development. Taught by [The University of Helsinki](https://www.helsinki.fi/fi) in colaboration with [The Finnish Houston Inc.](https://www.houston-inc.com/).  
+Since this is a study tracking repo to fully understand it follow along with the course itself.
 
 ## Deployments
 
@@ -13,6 +13,24 @@ Taught by [The University of Helsinki](https://www.helsinki.fi/fi) in colaborati
 ## Containers
 
 - [Part 12 Flightdiaries](https://github.com/tanNicolas/fullstackopen-part12-flightdiaries)
+
+## Syllabus
+
+- **Part 0:** Web Fundamentals
+- **Part 1:** React Basics
+- **Part 2:** Forms, Fetching & CSS
+- **Part 3:** Node.js, Express & MongoDB
+- **Part 4:** Backend Testing & Auth
+- **Part 5:** Frontend Testing & Token Auth
+- **Part 6:** State Management (Redux)
+- **Part 7:** Router, Hooks & Webpack
+- **Part 8:** GraphQL
+- **Part 9:** TypeScript
+- **Part 10:** React Native
+- **Part 11:** CI/CD (GitHub Actions)
+- **Part 12:** Containers (Docker)
+- **Part 13:** Relational Databases (PostgreSQL)
+- **Part 14:** NextJS
 
 ## Certificates
 
